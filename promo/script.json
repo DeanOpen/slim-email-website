@@ -1,0 +1,201 @@
+{
+ "duration": 60,
+ "voice": {
+  "id": "JBFqnCBsd6RMkjVDRZzb",
+  "name": "George",
+  "model": "eleven_v4",
+  "stability": 0.6,
+  "similarity_boost": 0.75
+ },
+ "music": {
+  "prompt": "Minimal, premium product film score for a calm software launch. Soft warm synth pads, gentle felt piano motif, a light pulse around 92 BPM, airy and optimistic, clean and modern, lots of space for a voiceover. Builds a little in the middle and resolves softly at the end. No vocals.",
+  "volume": 0.32
+ },
+ "sfx": {
+  "key": {
+   "prompt": "A single soft, crisp press of a premium low-profile keyboard key, close up, clean studio recording",
+   "seconds": 0.5,
+   "volume": 0.55
+  },
+  "whoosh": {
+   "prompt": "A soft, airy whoosh of a light object gliding past, subtle and smooth",
+   "seconds": 1.0,
+   "volume": 0.35
+  },
+  "flap": {
+   "prompt": "The paper flap of an envelope folding open, soft and clean",
+   "seconds": 0.8,
+   "volume": 0.5
+  },
+  "paper": {
+   "prompt": "A sheet of paper sliding smoothly out of an envelope, soft",
+   "seconds": 1.2,
+   "volume": 0.45
+  },
+  "drop": {
+   "prompt": "A soft, muted thud of a small object landing gently on a padded surface",
+   "seconds": 0.6,
+   "volume": 0.45
+  },
+  "send": {
+   "prompt": "A quick, light swoosh of a letter being sent away, bright and clean",
+   "seconds": 0.8,
+   "volume": 0.45
+  },
+  "chime": {
+   "prompt": "A gentle, warm two-note glass chime, positive and minimal",
+   "seconds": 1.6,
+   "volume": 0.4
+  }
+ },
+ "lines": [
+  {
+   "at": 1.2,
+   "text": "This is Slim.email."
+  },
+  {
+   "at": 6.0,
+   "text": "Your mail lives on your computer, so every email opens instantly."
+  },
+  {
+   "at": 10.5,
+   "text": "A split inbox puts important mail first."
+  },
+  {
+   "at": 15.6,
+   "text": "Every action is one key. Done. Snooze. Undo."
+  },
+  {
+   "at": 21.2,
+   "text": "Command K runs anything, by name."
+  },
+  {
+   "at": 25.5,
+   "text": "Ask your inbox, with Apple Intelligence on your Mac, or your own key."
+  },
+  {
+   "at": 30.6,
+   "text": "Search finds what you meant, not just what you typed."
+  },
+  {
+   "at": 35.0,
+   "text": "And your calendar is built in."
+  },
+  {
+   "at": 41.6,
+   "text": "Changed your mind? Undo send brings it back."
+  },
+  {
+   "at": 46.6,
+   "text": "No account. No telemetry. Nothing in between."
+  },
+  {
+   "at": 50.8,
+   "text": "It works with Gmail, Microsoft 365, iCloud, Fastmail, and any IMAP account."
+  },
+  {
+   "at": 55.2,
+   "text": "Slim.email. Free for Mac, Windows and Linux."
+  }
+ ],
+ "presses": [
+  [
+   "J",
+   16.6
+  ],
+  [
+   "J",
+   17.1
+  ],
+  [
+   "E",
+   17.8
+  ],
+  [
+   "H",
+   18.5
+  ],
+  [
+   "Z",
+   19.2
+  ],
+  [
+   "⌘K",
+   22.0
+  ],
+  [
+   "Z2",
+   43.2
+  ]
+ ],
+ "cues": [
+  {
+   "at": 0.2,
+   "sfx": "drop"
+  },
+  {
+   "at": 2.2,
+   "sfx": "flap"
+  },
+  {
+   "at": 3.0,
+   "sfx": "paper"
+  },
+  {
+   "at": 4.4,
+   "sfx": "whoosh"
+  },
+  {
+   "at": 16.6,
+   "sfx": "key"
+  },
+  {
+   "at": 17.1,
+   "sfx": "key"
+  },
+  {
+   "at": 17.8,
+   "sfx": "key"
+  },
+  {
+   "at": 18.5,
+   "sfx": "key"
+  },
+  {
+   "at": 19.2,
+   "sfx": "key"
+  },
+  {
+   "at": 22.0,
+   "sfx": "key"
+  },
+  {
+   "at": 37.2,
+   "sfx": "whoosh"
+  },
+  {
+   "at": 39.6,
+   "sfx": "paper"
+  },
+  {
+   "at": 40.5,
+   "sfx": "flap"
+  },
+  {
+   "at": 41.8,
+   "sfx": "send"
+  },
+  {
+   "at": 43.2,
+   "sfx": "key"
+  },
+  {
+   "at": 43.35,
+   "sfx": "whoosh"
+  },
+  {
+   "at": 54.8,
+   "sfx": "chime"
+  }
+ ]
+}

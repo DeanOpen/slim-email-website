@@ -4,212 +4,399 @@
 <meta charset="utf-8" />
 <title>Slim.email promo</title>
 <!--
-  A 25 second promo for Slim.email in the website's look, drawn with CSS 3D. Open it in a browser to watch it loop, or render it to video with
-  promo/render.mjs, which steps the timeline frame by frame through window.renderAt(seconds).
+  A one minute promo for Slim.email, drawn in WebGL with three.js. A violet envelope opens, the app slides out as the
+  letter and walks through every feature, then goes home and the envelope does an undo send.
+  Run it through Vite (pnpm dev, then /promo/slim-email-promo.html) to watch it loop, or render it with promo/render.mjs,
+  which steps the timeline through window.renderAt(seconds). window.CUES lists the sound effects and window.LINES the
+  voiceover, with their times, for promo/audio.mjs.
 -->
 <style>
-  @font-face { font-family: "Geist"; src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
-  :root { --accent: #7747ff; --ink: #0c0c10; --muted: #63636e; --line: rgba(12,12,16,.1); }
+  @font-face { font-family: "Geist"; src: url("/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  :root { --ink: #0c0c10; --muted: #6b6b76; --line: rgba(12,12,16,.1); --accent: #6a3cf5; }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; background: #e9e9ec; overflow: hidden; }
   body { display: grid; place-items: center; font-family: "Geist", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
-  #frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center; background: #fafafa; }
-
-
-  .layer { position: absolute; inset: 0; }
-  .center { display: grid; place-items: center; align-content: center; justify-items: center; text-align: center; }
-  .scene3d { position: absolute; inset: 0; perspective: 1900px; perspective-origin: 50% 42%; }
-  .panel { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
-  .panel img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 50px 110px rgba(30,24,60,.20), 0 12px 30px rgba(30,24,60,.10), 0 0 0 1px var(--line); }
-  .shot { width: 1120px; margin: -350px 0 0 -560px; }
-  .ask { width: 760px; margin: -338px 0 0 -380px; }
-  .ring { width: 760px; margin: -238px 0 0 -380px; backface-visibility: hidden; }
-
-  .mark { display: block; width: 200px; height: 200px; border-radius: 48px; box-shadow: 0 30px 60px rgba(119,71,255,.28); }
-  .word { font-size: 150px; font-weight: 600; letter-spacing: -.045em; line-height: 1; }
-  .tag { margin-top: 28px; font-size: 46px; font-weight: 400; letter-spacing: -.02em; color: var(--muted); }
-
-  .caption { position: absolute; left: 0; right: 0; top: 86px; text-align: center; }
-  .caption h2 { font-size: 72px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
-  .caption p { margin-top: 18px; font-size: 34px; color: var(--muted); letter-spacing: -.01em; }
-
-  /* Keycaps with a visible side, pressed by moving the top down into it. */
-  .keys { position: absolute; left: 0; right: 0; bottom: 70px; display: flex; justify-content: center; gap: 26px; }
-  .key { position: relative; width: 118px; height: 118px; }
-  .key.wide { width: 150px; }
-  .key .side { position: absolute; inset: 14px 0 0; border-radius: 22px; background: #d4d4da; }
-  .key .top { position: absolute; inset: 0 0 14px; display: grid; place-items: center; border-radius: 22px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 50px; font-weight: 600; box-shadow: inset 0 -3px 0 rgba(0,0,0,.08); }
-  .key[data-hot] .top { border-color: transparent; background: var(--ink); color: #fff; }
-  .key[data-hot] .side { background: #2a2a31; }
-  .key .label { position: absolute; left: 50%; top: 128px; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); white-space: nowrap; font-size: 24px; color: var(--ink); }
-
-  .end .url { margin-top: 44px; display: inline-flex; align-items: center; gap: 14px; padding: 22px 40px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 34px; font-weight: 500; letter-spacing: -.01em; }
-  .end .pill { margin-top: 30px; display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 26px; color: var(--muted); }
-  .end .pill i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  #frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center; flex: none;
+    background: radial-gradient(90% 80% at 50% 38%, #ffffff 0%, #f6f6f8 55%, #ececf0 100%); }
+  #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+  /* The floor fades back into the backdrop under the words, so they always read. */
+  #fog { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: linear-gradient(to top, #eeeef1 0%, rgba(240,240,243,.92) 42%, rgba(244,244,247,0) 100%); pointer-events: none; }
+  .line { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; will-change: opacity, transform; }
+  .beat { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; opacity: 0; will-change: opacity, transform; }
+  .beat h2 { font-size: 56px; font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+  .beat p { margin: 14px auto 0; max-width: 1200px; font-size: 28px; color: var(--muted); letter-spacing: -.01em; }
+  .word { bottom: 150px; font-size: 104px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+  .sub { font-size: 32px; color: var(--muted); letter-spacing: -.015em; }
+  .fine { bottom: 46px; font-size: 22px; color: var(--muted); }
+  .fine b { font-weight: 500; color: var(--ink); }
+  #chips { position: absolute; left: 0; right: 0; bottom: 250px; display: flex; justify-content: center; gap: 18px; }
+  .chip { padding: 16px 30px; border-radius: 999px; border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 30px rgba(30,24,60,.08); font-size: 30px; font-weight: 500; letter-spacing: -.02em; opacity: 0; }
 </style>
 </head>
 <body>
 <div id="frame">
-
-  <!-- 1. Title -->
-  <div id="intro" class="layer center">
-    <div id="introLogo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7747ff"/><rect x="6.5" y="9.5" width="19" height="13" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M7.5 11.5 16 17l8.5-5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div id="introWord" class="word" style="margin-top:44px">Slim.email</div>
-    <div id="introTag" class="tag">Clear your inbox from the keyboard.</div>
-  </div>
-
-  <!-- 2 to 5. The app in 3D -->
-  <div class="scene3d">
-    <div id="pInbox" class="panel shot"><img src="../public/screens/inbox-light.webp" alt="" /></div>
-    <div id="pCommand" class="panel shot"><img src="../public/screens/command-light.webp" alt="" /></div>
-    <div id="pAsk" class="panel ask"><img src="../public/screens/ask-light.webp" alt="" /></div>
-    <div id="ring" class="panel" style="width:0;height:0">
-      <div class="panel ring" data-i="0"><img src="../public/screens/inbox-light.webp" alt="" /></div>
-      <div class="panel ring" data-i="1"><img src="../public/screens/conversation-light.webp" alt="" /></div>
-      <div class="panel ring" data-i="2"><img src="../public/screens/calendar-light.webp" alt="" /></div>
-      <div class="panel ring" data-i="3"><img src="../public/screens/command-light.webp" alt="" /></div>
-    </div>
-  </div>
-
-  <div id="cap1" class="caption"><h2>One key for every action</h2><p>Move, mark done, snooze and undo without the mouse.</p></div>
-  <div id="cap2" class="caption"><h2>⌘K runs anything</h2><p>Type the name of any action, view or setting.</p></div>
-  <div id="cap3" class="caption"><h2>Ask your inbox</h2><p>Answers link to the emails they came from. AI stays off until you turn it on.</p></div>
-  <div id="cap4" class="caption"><h2>Mac, Windows and Linux</h2><p>Gmail, Microsoft 365, iCloud, Fastmail and any IMAP account.</p></div>
-
-  <div id="keys1" class="keys">
-    <div class="key" id="kJ"><div class="side"></div><div class="top">J</div><div class="label">Next</div></div>
-    <div class="key" id="kK"><div class="side"></div><div class="top">K</div><div class="label">Previous</div></div>
-    <div class="key" id="kE"><div class="side"></div><div class="top">E</div><div class="label">Done</div></div>
-    <div class="key" id="kH"><div class="side"></div><div class="top">H</div><div class="label">Snooze</div></div>
-    <div class="key" id="kZ"><div class="side"></div><div class="top">Z</div><div class="label">Undo</div></div>
-  </div>
-  <div id="keys2" class="keys">
-    <div class="key wide" id="kCmd"><div class="side"></div><div class="top">⌘</div></div>
-    <div class="key" id="kKK"><div class="side"></div><div class="top">K</div></div>
-  </div>
-
-  <!-- 6. End card -->
-  <div id="end" class="layer center end">
-    <div id="endLogo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7747ff"/><rect x="6.5" y="9.5" width="19" height="13" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M7.5 11.5 16 17l8.5-5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    <div class="word" style="margin-top:36px;font-size:120px">Slim.email</div>
-    <div class="tag" style="margin-top:22px">Free for Mac, Windows and Linux. No account, no telemetry.</div>
-    <div class="url">Download at slim.email<span style="font-size:30px">→</span></div>
-    <div class="pill"><i></i>Formerly Comail</div>
-  </div>
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="fog"></div>
+  <div id="wordIn" class="line word">Slim.email</div>
+  <div class="beat" data-in="5.9" data-out="9.9"><h2>Your mail, on your computer.</h2><p>Every email opens instantly, even offline.</p></div>
+  <div class="beat" data-in="10.3" data-out="14.8"><h2>A split inbox.</h2><p>Important mail comes first. Rules keep newsletters and receipts in their own tabs.</p></div>
+  <div class="beat" data-in="15.4" data-out="20.6"><h2>One key for every action.</h2><p>J and K to move. E for done, H to snooze, Z to undo.</p></div>
+  <div class="beat" data-in="21.0" data-out="24.9"><h2>⌘K runs anything.</h2><p>Type the name of any action, view or setting.</p></div>
+  <div class="beat" data-in="25.3" data-out="30.0"><h2>Ask your inbox.</h2><p>Answers link to the emails they came from. Apple Intelligence on a Mac, or your own key.</p></div>
+  <div class="beat" data-in="30.4" data-out="34.4"><h2>Find it by meaning.</h2><p>Type what you remember. The search model runs on your computer.</p></div>
+  <div class="beat" data-in="34.8" data-out="38.6"><h2>A calendar, built in.</h2><p>Invites become events, and it syncs both ways.</p></div>
+  <div class="beat" data-in="41.4" data-out="46.0"><h2>Undo send. Send later.</h2><p>Mail waits a moment before it leaves, so you can take it back.</p></div>
+  <div class="beat" data-in="46.4" data-out="50.2"><h2>No account. No telemetry.</h2><p>It talks to your mail provider directly, with nothing in between.</p></div>
+  <div class="beat" data-in="50.6" data-out="54.6"><h2>Works with the mail you have.</h2><p>Every account in one place, each with its own color.</p></div>
+  <div id="chips"><span class="chip">Gmail</span><span class="chip">Microsoft 365</span><span class="chip">iCloud</span><span class="chip">Fastmail</span><span class="chip">Any IMAP</span></div>
+  <div id="wordOut" class="line word" style="bottom:196px">Slim.email</div>
+  <div id="subOut" class="line sub" style="bottom:132px">Free for Mac, Windows and Linux, in five languages.</div>
+  <div id="fineOut" class="line fine"><b>slim.email</b>&nbsp;&nbsp;·&nbsp;&nbsp;Formerly Comail</div>
 </div>
 
-<script>
-  const DURATION = 25;
-  const $ = id => document.getElementById(id);
-  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const p = (t, s, e) => clamp((t - s) / (e - s));
-  const out3 = x => 1 - Math.pow(1 - x, 3);
-  const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  const lerp = (a, b, x) => a + (b - a) * x;
-  /** 0 before s, rising to 1 over `fade`, holding, then falling to 0 by e. */
-  const env = (t, s, e, fade = .5) => Math.min(out3(p(t, s, s + fade)), 1 - inOut(p(t, e - fade, e)));
-  const set = (el, transform, opacity) => { el.style.transform = transform; el.style.opacity = opacity; el.style.visibility = opacity <= .001 ? "hidden" : "visible"; };
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+// Voiceover lines, key presses and sound cues, with their times; promo/audio.mjs reads the same file.
+import script from "./script.json";
 
-  /** A caption rises in, then drifts up and fades as the scene ends. */
-  function caption(el, t, s, e) {
-    const o = env(t, s, e, .55);
-    set(el, `translateY(${lerp(34, 0, out3(p(t, s, s + .7))) - 20 * inOut(p(t, e - .5, e))}px)`, o);
-  }
+const DURATION = script.duration;
+const RENDER = new URLSearchParams(location.search).has("render");
 
-  /** Keys press in a sequence of [key, time]: each press is a quick dip and spring back. */
-  function keys(row, t, s, e, presses) {
-    const o = env(t, s, e, .45);
-    set(row, `translateY(${lerp(60, 0, out3(p(t, s, s + .6)))}px)`, o);
-    for (const el of row.querySelectorAll(".key")) {
-      let depth = 0, hot = false;
-      for (const [id, at] of presses) {
-        if (id !== el.id) continue;
-        const d = t - at;
-        if (d >= 0 && d < .32) { depth = Math.max(depth, d < .08 ? d / .08 : 1 - (d - .08) / .24); hot = true; }
-        if (d >= 0 && d < .5) hot = true;
+const { lines: LINES, cues: CUES, presses: PRESSES } = script;
+
+// ── Timing helpers ────────────────────────────────────────────────────────────
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, s, e) => clamp((t - s) / (e - s));
+const out3 = x => 1 - Math.pow(1 - x, 3);
+const out5 = x => 1 - Math.pow(1 - x, 5);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const in3 = x => x * x * x;
+const lerp = (a, b, x) => a + (b - a) * x;
+const env = (t, s, e, fade = .6) => Math.min(out3(p(t, s, s + fade)), 1 - inOut(p(t, e - fade, e)));
+/** Keyframes [time, {values}]: holds before the first and after the last, eases between neighbours. */
+function track(keys) {
+  return t => {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      const [t1, b] = keys[i];
+      if (t <= t1) {
+        const [t0, a] = keys[i - 1];
+        const x = inOut(p(t, t0, t1));
+        const out = {};
+        for (const k in b) out[k] = lerp(a[k] ?? b[k], b[k], x);
+        return out;
       }
-      el.querySelector(".top").style.transform = `translateY(${12 * depth}px)`;
-      if (hot) el.dataset.hot = ""; else delete el.dataset.hot;
     }
+    return keys[keys.length - 1][1];
+  };
+}
+
+// ── Renderer, studio light ────────────────────────────────────────────────────
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(RENDER ? 1.5 : Math.min(devicePixelRatio, 2));
+renderer.setSize(1920, 1080, false);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .7;
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+keyLight.position.set(-3, 6, 6);
+scene.add(keyLight);
+const camera = new THREE.PerspectiveCamera(28, 1920 / 1080, .1, 100);
+
+// ── Materials ─────────────────────────────────────────────────────────────────
+const violet = new THREE.MeshPhysicalMaterial({ color: 0x6a3cf5, roughness: .3, clearcoat: 1, clearcoatRoughness: .1, sheen: .5, sheenColor: 0xc4b2ff, sheenRoughness: .5 });
+const violetLight = new THREE.MeshPhysicalMaterial({ color: 0x7d55ff, roughness: .28, clearcoat: 1, clearcoatRoughness: .08 });
+const paper = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .5, clearcoat: .3 });
+
+// ── The envelope ──────────────────────────────────────────────────────────────
+const W = 3.2, H = 2.1, D = .26;
+const envelope = new THREE.Group();
+scene.add(envelope);
+envelope.add(new THREE.Mesh(new RoundedBoxGeometry(W, H, D, 8, .12), violet));
+const flapShape = new THREE.Shape();
+flapShape.moveTo(-W / 2 + .1, 0);
+flapShape.lineTo(W / 2 - .1, 0);
+flapShape.lineTo(.16, -1.13);
+flapShape.quadraticCurveTo(0, -1.24, -.16, -1.13);
+flapShape.closePath();
+// The flap hinges on the top edge around the envelope's middle plane, so once open it sits behind the letter.
+const flapPivot = new THREE.Group();
+flapPivot.position.set(0, H / 2 - .06, 0);
+envelope.add(flapPivot);
+const flap = new THREE.Mesh(new THREE.ExtrudeGeometry(flapShape, { depth: .03, bevelEnabled: true, bevelThickness: .015, bevelSize: .02, bevelSegments: 4, curveSegments: 16 }), violetLight);
+flap.position.z = D / 2 + .005;
+flapPivot.add(flap);
+const anchor = new THREE.Object3D();
+envelope.add(anchor);
+const LETTER_SCALE = .41;
+
+// ── The app screen ────────────────────────────────────────────────────────────
+const SW = 6.4, SH = 4.0, SR = .11;
+function roundedRect(w, h, r) {
+  const s = new THREE.Shape();
+  s.moveTo(-w / 2 + r, -h / 2);
+  s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+  s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2);
+  s.lineTo(-w / 2 + r, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+  s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  return s;
+}
+const screen = new THREE.Group();
+scene.add(screen);
+const slabGeo = new THREE.ExtrudeGeometry(roundedRect(SW, SH, SR), { depth: .05, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 3, curveSegments: 12 });
+slabGeo.translate(0, 0, -.06);
+screen.add(new THREE.Mesh(slabGeo, paper));
+const faceGeo = new THREE.ShapeGeometry(roundedRect(SW, SH, SR), 12);
+{
+  const pos = faceGeo.attributes.position, uv = faceGeo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + SW / 2) / SW, (pos.getY(i) + SH / 2) / SH);
+}
+const FACES = ["inbox", "command", "ask", "conversation", "calendar"];
+const faces = {};
+FACES.forEach((name, i) => {
+  const mesh = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, opacity: 0, depthWrite: false }));
+  mesh.position.z = .004 + i * .001;
+  screen.add(mesh);
+  faces[name] = mesh;
+});
+/** Which screenshot shows when; each fades in over the one before it. */
+const FACE_TIMES = [[0, "inbox"], [22.05, "command"], [25.2, "ask"], [30.2, "conversation"], [34.6, "calendar"], [37.6, "inbox"]];
+
+// ── Keycaps ───────────────────────────────────────────────────────────────────
+function glyphTexture(text, color) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 512;
+  const g = c.getContext("2d");
+  g.fillStyle = color;
+  g.font = `600 ${text.length > 1 ? 190 : 230}px Geist`;
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(text, 256, 268);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+const white = new THREE.Color(0xffffff), ink = new THREE.Color(0x141418);
+function keyRow(defs) {
+  const group = new THREE.Group();
+  scene.add(group);
+  const caps = defs.map(([id, label, width, x]) => {
+    const g = new THREE.Group();
+    g.position.x = x;
+    const mat = paper.clone();
+    g.add(new THREE.Mesh(new RoundedBoxGeometry(width, 1.1, .56, 6, .2), mat));
+    const glyphs = ["#0c0c10", "#ffffff"].map((color, i) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, opacity: i ? 0 : 1, depthWrite: false }));
+      m.position.z = .285;
+      g.add(m);
+      return m;
+    });
+    group.add(g);
+    return { id, label, g, mat, glyphs };
+  });
+  return { group, caps };
+}
+const rows = {
+  triage: keyRow([["J", "J", 1.1, -1.95], ["E", "E", 1.1, -.65], ["H", "H", 1.1, .65], ["Z", "Z", 1.1, 1.95]]),
+  command: keyRow([["⌘K", "⌘K", 1.62, 0]]),
+  undo: keyRow([["Z2", "Z", 1.1, 0]]),
+};
+function pressRow(row, t) {
+  for (const k of row.caps) {
+    let depth = 0, hot = 0;
+    for (const [id, at] of PRESSES) {
+      if (id !== k.id) continue;
+      const d = t - at;
+      if (d >= 0 && d < .4) depth = Math.max(depth, d < .09 ? out3(d / .09) : 1 - inOut((d - .09) / .31));
+      hot = Math.max(hot, d < 0 ? 0 : d < .1 ? d / .1 : 1 - clamp((d - .45) / .35));
+    }
+    k.g.position.z = -.2 * depth;
+    k.mat.color.lerpColors(white, ink, hot);
+    k.glyphs[0].material.opacity = 1 - hot;
+    k.glyphs[1].material.opacity = hot;
   }
+}
+/** A row drops in, tilted toward the camera, and falls away. Returns how present it is (0 to 1). */
+function placeRow(row, t, s, e, x, y, z, scale) {
+  const kIn = out5(p(t, s, s + 1.2)), kOut = in3(p(t, e - .7, e));
+  row.group.position.set(x, lerp(4.5, y, kIn) - 5.5 * kOut, z);
+  row.group.rotation.set(-.95 + .25 * (1 - kIn), -.06 * Math.sign(x) + .05 * Math.sin(t * .6), .03);
+  row.group.scale.setScalar(scale);
+  row.group.visible = kIn > .001 && kOut < .999;
+  pressRow(row, t);
+  return row.group.visible ? kIn * (1 - kOut) : 0;
+}
 
-  function renderAt(t) {
+// ── Soft contact shadows ──────────────────────────────────────────────────────
+const shadowTex = (() => {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  grad.addColorStop(0, "rgba(30,24,60,.55)"); grad.addColorStop(.5, "rgba(30,24,60,.18)"); grad.addColorStop(1, "rgba(30,24,60,0)");
+  g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+})();
+const FLOOR = -2.05;
+const makeShadow = () => {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }));
+  m.rotation.x = -Math.PI / 2;
+  scene.add(m);
+  return m;
+};
+const shadows = { envelope: makeShadow(), screen: makeShadow(), keys: makeShadow() };
+function placeShadow(shadow, x, z, height, width, depth, strength) {
+  const lift = clamp((height - FLOOR) / 6);
+  shadow.position.set(x, FLOOR, z);
+  shadow.scale.set(width * (1 + lift * .6), depth * (1 + lift * .6), 1);
+  shadow.material.opacity = strength * (1 - lift * .75);
+  shadow.visible = shadow.material.opacity > .002;
+}
 
-    // 1. Title: the icon swings in from the side and comes forward.
-    const iIn = out3(p(t, .1, 1.5)), iOut = inOut(p(t, 2.7, 3.25));
-    $("intro").style.opacity = 1 - iOut;
-    $("intro").style.visibility = iOut >= 1 ? "hidden" : "visible";
-    $("intro").style.transform = `translateY(${-80 * iOut}px) scale(${1 - .12 * iOut})`;
-    set($("introLogo"), `perspective(1200px) translateZ(${lerp(-700, 0, iIn)}px) rotateY(${lerp(-110, 0, iIn)}deg) rotateX(${lerp(25, 0, iIn)}deg)`, p(t, .1, .6));
-    set($("introWord"), `translateY(${lerp(40, 0, out3(p(t, .9, 1.7)))}px)`, out3(p(t, .9, 1.6)));
-    set($("introTag"), `translateY(${lerp(30, 0, out3(p(t, 1.4, 2.2)))}px)`, out3(p(t, 1.4, 2.1)));
+// ── Text ──────────────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+function text(el, t, s, e, rise = 26) {
+  el.style.opacity = env(t, s, e, .6);
+  el.style.transform = `translateY(${lerp(rise, 0, out3(p(t, s, s + .9)))}px)`;
+}
+const beats = [...document.querySelectorAll(".beat")].map(el => ({ el, s: +el.dataset.in, e: +el.dataset.out }));
+const chips = [...document.querySelectorAll(".chip")];
 
-    // 2. Inbox: rises from lying flat and keeps turning slowly.
-    {
-      const s = 3.3, e = 9.4;
-      const rise = out3(p(t, s, s + 1.6)), back = inOut(p(t, 8.6, e));
-      const drift = (t - s) * 1.6;
-      const rx = lerp(62, 14, rise) - 4 * back, ry = -12 + drift + 20 * back;
-      const z = lerp(-500, -60, rise) - 650 * back, x = -260 * back, y = lerp(240, 70, rise);
-      set($("pInbox"), `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`, Math.min(out3(p(t, s, s + .8)), 1 - .75 * back) * (1 - inOut(p(t, 12.6, 13.2))));
-      caption($("cap1"), t, s + .5, 9.2);
-      keys($("keys1"), t, s + 1.2, 9.2, [["kJ", 5.2], ["kJ", 5.7], ["kK", 6.25], ["kE", 6.9], ["kH", 7.5], ["kZ", 8.1]]);
-    }
+// ── Where the screen sits while it's out of the envelope ──────────────────────
+const hero = track([
+  [6.4, { x: 0, y: .42, z: 0, rx: .06, ry: 0, s: 1 }],
+  [9.9, { x: 0, y: .42, z: 0, rx: .06, ry: -.08, s: 1 }],
+  [11.2, { x: 0, y: -.55, z: 2.4, rx: .12, ry: .06, s: 1 }],      // close in on the inbox tabs
+  [14.6, { x: .25, y: -.55, z: 2.4, rx: .1, ry: -.06, s: 1 }],
+  [15.8, { x: -1.05, y: .82, z: -1.1, rx: .05, ry: .34, s: 1 }],  // aside for the triage keys
+  [20.4, { x: -1.05, y: .82, z: -1.1, rx: .05, ry: .3, s: 1 }],
+  [21.3, { x: -1.0, y: .8, z: -1.0, rx: .05, ry: .3, s: 1 }],      // beside the ⌘K key
+  [24.8, { x: -1.0, y: .8, z: -1.0, rx: .05, ry: .24, s: 1 }],
+  [25.8, { x: 0, y: .42, z: 0, rx: .04, ry: -.14, s: 1 }],
+  [29.8, { x: 0, y: .42, z: 0, rx: .04, ry: .1, s: 1 }],
+  [30.8, { x: .1, y: .42, z: .3, rx: .05, ry: -.1, s: 1 }],
+  [34.2, { x: .1, y: .42, z: .3, rx: .05, ry: .06, s: 1 }],
+  [35.2, { x: -.1, y: .42, z: 0, rx: .06, ry: .14, s: 1 }],
+  [38.2, { x: -.1, y: .42, z: 0, rx: .06, ry: 0, s: 1 }],
+]);
 
-    // 3. Command menu: comes in from the right, past the inbox, and settles in front.
-    {
-      const s = 8.9, e = 13.4;
-      const inn = out3(p(t, s, s + 1.4)), leave = inOut(p(t, e - .7, e));
-      const x = lerp(1300, 0, inn) - 1500 * leave, z = lerp(-300, -80, inn), ry = lerp(-38, -10, inn) + (t - s) * 1.2 + 20 * leave;
-      set($("pCommand"), `translate3d(${x}px, 70px, ${z}px) rotateX(10deg) rotateY(${ry}deg)`, Math.min(inn * 1.4, 1) * (1 - leave));
-      caption($("cap2"), t, s + .5, e - .2);
-      keys($("keys2"), t, s + .7, e - .2, [["kCmd", 10.2], ["kKK", 10.35], ["kCmd", 11.8], ["kKK", 11.95]]);
-    }
+// ── The timeline ──────────────────────────────────────────────────────────────
+const tmpPos = new THREE.Vector3(), tmpQuat = new THREE.Quaternion(), tmpScale = new THREE.Vector3();
+const heroQuat = new THREE.Quaternion(), euler = new THREE.Euler();
 
-    // 4. Ask AI: flips up to face the camera and sways.
-    {
-      const s = 13.0, e = 17.8;
-      const inn = out3(p(t, s, s + 1.4)), leave = inOut(p(t, e - .7, e));
-      const rx = lerp(-70, 6, inn) + 3 * Math.sin((t - s) * 1.2), ry = 10 * Math.sin((t - s) * .7);
-      set($("pAsk"), `translate3d(0px, ${lerp(220, 120, inn)}px, ${lerp(-600, 0, inn) - 800 * leave}px) rotateX(${rx}deg) rotateY(${ry}deg)`, Math.min(inn * 1.4, 1) * (1 - leave));
-      caption($("cap3"), t, s + .5, e - .2);
-    }
+function renderAt(t) {
+  camera.position.set(.35 * Math.sin(t * .17), .85 + .12 * Math.sin(t * .13), 12.5);
+  camera.lookAt(0, .15, 0);
 
-    // 5. Every screen on a turning ring.
-    {
-      const s = 17.4, e = 21.9;
-      const inn = out3(p(t, s, s + 1.4)), leave = inOut(p(t, e - .7, e));
-      const radius = lerp(160, 560, inn), turn = (t - s) * 26;
-      const ring = $("ring");
-      const o = Math.min(inn * 1.5, 1) * (1 - leave);
-      ring.style.visibility = o <= .001 ? "hidden" : "visible";
-      ring.style.transform = `translate3d(0, 110px, ${-1250 - 700 * leave}px) rotateX(-10deg) rotateY(${turn}deg)`;
-      // Opacity on the turning parent would flatten it, so each screen fades on its own.
-      for (const el of ring.children) { el.style.transform = `rotateY(${el.dataset.i * 90}deg) translateZ(${radius}px)`; el.style.opacity = o; }
-      caption($("cap4"), t, s + .5, e - .2);
-    }
+  // Envelope: drops in and opens; leaves (backward) while the app is out; comes back from behind for the letter.
+  const enter = out5(p(t, .15, 2.0)), leave = in3(p(t, 5.0, 6.1)), back = out5(p(t, 37.4, 39.0));
+  const away = leave * (1 - back);
+  // Undo send: it flies off to the right and comes back when Z is pressed.
+  const sent = in3(p(t, 41.8, 42.5)) * (1 - out5(p(t, 43.35, 44.4)));
+  // It rises to make room for the account chips.
+  const lift = inOut(p(t, 50.2, 51.0)) * (1 - inOut(p(t, 54.4, 55.2)));
+  envelope.position.set(10 * sent, lerp(3.6, .3, enter) - 6.2 * away + .75 * lift + .06 * Math.sin(t * 1.1), -2.5 * away - 1.5 * lift);
+  envelope.rotation.set(
+    lerp(-.7, .12, enter) + .2 * away + .04 * Math.sin(t * .8),
+    lerp(-1.6, 0, enter) + .32 * Math.sin(t * .45) + .25 * away + .6 * sent,
+    lerp(.25, 0, enter) + .05 * Math.sin(t * .6) - .35 * sent);
+  envelope.visible = away < .999 && sent < .999;
+  const open = inOut(p(t, 2.3, 3.4)) * (1 - inOut(p(t, 40.5, 41.3)));
+  flapPivot.rotation.x = -Math.PI * open;
 
-    // 6. End card.
-    {
-      const s = 21.7;
-      const inn = out3(p(t, s, s + 1.2));
-      set($("end"), `translateY(${lerp(50, 0, inn)}px)`, inn * (1 - p(t, DURATION - .35, DURATION)));
-      $("endLogo").style.transform = `perspective(1000px) rotateY(${lerp(-90, 0, out3(p(t, s, s + 1.4))) + 8 * Math.sin((t - s) * 1.4) * inn}deg)`;
-    }
-  }
-  window.renderAt = renderAt;
-  window.DURATION = DURATION;
+  // Letter rises out, and sinks back in.
+  const rise = inOut(p(t, 3.1, 4.6)) * (1 - inOut(p(t, 39.6, 40.5)));
+  anchor.position.set(0, 1.72 * rise, 0);
 
-  // Fit the 1920 × 1080 frame in the window, and loop in real time unless a renderer drives it.
-  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById("frame").style.transform = `scale(${k})`; };
-  if (!new URLSearchParams(location.search).has("render")) {
-    addEventListener("resize", fit); fit();
-    const start = performance.now();
-    const tick = now => { renderAt(((now - start) / 1000) % DURATION); requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  } else {
-    renderAt(0);
-  }
+  // The screen between the envelope (0) and its place in the frame (1).
+  const fly = inOut(p(t, 4.4, 6.4)) * (1 - inOut(p(t, 37.8, 39.6)));
+  envelope.updateMatrixWorld(true);
+  anchor.matrixWorld.decompose(tmpPos, tmpQuat, tmpScale);
+  const h = hero(t);
+  const sway = .03 * Math.sin(t * .5);
+  euler.set(h.rx + sway, h.ry + sway, 0);
+  heroQuat.setFromEuler(euler);
+  screen.position.set(lerp(tmpPos.x, h.x, fly), lerp(tmpPos.y, h.y, fly), lerp(tmpPos.z, h.z, fly) + 1.2 * Math.sin(Math.PI * fly));
+  screen.quaternion.copy(tmpQuat).slerp(heroQuat, fly);
+  screen.scale.setScalar(lerp(LETTER_SCALE, h.s, fly));
+  screen.rotateY(.5 * Math.sin(Math.PI * fly) * (t < 20 ? 1 : -1));
+  screen.visible = rise > .001 || fly > .001;
+
+  // Screenshots: the current one fades in over the one before it.
+  let current = 0;
+  FACE_TIMES.forEach(([at], i) => { if (t >= at) current = i; });
+  const fade = p(t, FACE_TIMES[current][0], FACE_TIMES[current][0] + .45);
+  for (const name of FACES) { faces[name].material.opacity = 0; faces[name].renderOrder = 0; }
+  const now = faces[FACE_TIMES[current][1]], before = current > 0 ? faces[FACE_TIMES[current - 1][1]] : null;
+  if (before && before !== now) { before.material.opacity = 1; before.renderOrder = 1; }
+  now.material.opacity = before ? fade : 1;
+  now.renderOrder = 2;
+
+  // Keys.
+  const k1 = placeRow(rows.triage, t, 15.6, 20.9, 2.0, -.5, 1.9, .62);
+  const k2 = placeRow(rows.command, t, 20.9, 24.9, 3.2, -.35, 1.9, .8);
+  const k3 = placeRow(rows.undo, t, 42.3, 45.8, -3.3, -.35, 1.6, .8);
+
+  // Shadows.
+  placeShadow(shadows.envelope, envelope.position.x, envelope.position.z, envelope.position.y - H / 2, 4.6, 1.5, .55 * (1 - away) * (1 - sent));
+  placeShadow(shadows.screen, screen.position.x, screen.position.z, screen.position.y - SH / 2 * screen.scale.x, 7.5 * screen.scale.x, 1.7, .5 * fly);
+  const [row, presence, width] = k1 ? [rows.triage, k1, 4.6] : k2 ? [rows.command, k2, 1.6] : [rows.undo, k3, 1.2];
+  placeShadow(shadows.keys, row.group.position.x, row.group.position.z, row.group.position.y - .5, width, 1.2, .45 * presence);
+
+  // Words.
+  text($("wordIn"), t, 1.0, 4.8);
+  for (const b of beats) text(b.el, t, b.s, b.e);
+  chips.forEach((chip, i) => {
+    const s = 51.0 + i * .14;
+    chip.style.opacity = env(t, s, 54.6, .45);
+    chip.style.transform = `translateY(${lerp(30, 0, out3(p(t, s, s + .6)))}px)`;
+  });
+  text($("wordOut"), t, 55.0, DURATION + 1);
+  text($("subOut"), t, 55.5, DURATION + 1);
+  text($("fineOut"), t, 56.0, DURATION + 1);
+  $("frame").style.opacity = 1 - p(t, DURATION - .5, DURATION);
+
+  renderer.render(scene, camera);
+}
+
+// ── Start ─────────────────────────────────────────────────────────────────────
+const loadImage = url => new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = url; });
+/** Every screenshot drawn onto a 16:10 card, so a squarer one (Ask AI) sits centred on white. */
+async function screenTexture(name) {
+  const img = await loadImage(`/screens/${name}-light.webp`);
+  const c = document.createElement("canvas");
+  c.width = 2400; c.height = 1500;
+  const g = c.getContext("2d");
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
+  const k = Math.min(c.width / img.width, c.height / img.height);
+  g.drawImage(img, (c.width - img.width * k) / 2, (c.height - img.height * k) / 2, img.width * k, img.height * k);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return tex;
+}
+await document.fonts.load("600 100px Geist");
+const textures = await Promise.all(FACES.map(screenTexture));
+FACES.forEach((name, i) => { faces[name].material.map = textures[i]; });
+for (const r of Object.values(rows)) for (const k of r.caps) k.glyphs.forEach((g, i) => { g.material.map = glyphTexture(k.label, i ? "#ffffff" : "#0c0c10"); });
+
+Object.assign(window, { renderAt, DURATION, LINES, CUES });
+renderAt(0);
+renderer.compile(scene, camera);
+if (!RENDER) {
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $("frame").style.transform = `scale(${k})`; };
+  addEventListener("resize", fit); fit();
+  const start = performance.now();
+  const tick = now => { renderAt(((now - start) / 1000) % DURATION); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+window.promoReady = true;
 </script>
 </body>
 </html>
