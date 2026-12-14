@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState } from "react";
 import { InboxDemo, demoKeys } from "./InboxDemo";
-import { Laptop, Monitor, Terminal } from "lucide-react";
+import { ArrowDownToLine, Laptop, Monitor, Terminal } from "lucide-react";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { brewCommand, links, platforms, type Platform } from "./links";
+import { brewCommand, links, megabytes, type Platform } from "./links";
+import type { Installer, Installers } from "../../shared/stats";
 import styles from "./site.module.css";
 
 /** A product screenshot that follows the light or dark theme. */
@@ -124,22 +125,32 @@ export function WorksWith() {
 
 const platformIcon: Record<Platform, typeof Laptop> = { mac: Laptop, windows: Monitor, linux: Terminal };
 
-/** The download card beside the closing call to action. */
-export function DownloadCard({ platform }: { platform: Platform }) {
+/** The download card beside the closing call to action: each platform links straight to its installer. */
+export function DownloadCard({ platform, installers }: { platform: Platform; installers?: Installers }) {
+  const rows: { id: Platform; name: string; files: { label: string; installer?: Installer }[] }[] = [
+    { id: "mac", name: "macOS", files: [{ label: "Universal .dmg for Apple silicon and Intel", installer: installers?.mac }] },
+    { id: "windows", name: "Windows", files: [{ label: "Setup .exe", installer: installers?.windows }] },
+    { id: "linux", name: "Linux", files: [{ label: ".AppImage", installer: installers?.appImage }, { label: ".deb", installer: installers?.deb }] },
+  ];
   return (
     <div className={styles.downloadCard}>
       <ul className={styles.platforms}>
-        {platforms.map(entry => {
-          const Icon = platformIcon[entry.id];
+        {rows.map(row => {
+          const Icon = platformIcon[row.id];
+          const [main, ...more] = row.files;
           return (
-            <li key={entry.id}>
-              <a className={styles.platform} href={links.releases} data-current={entry.id === platform ? "" : undefined}>
+            <li key={row.id} className={styles.platformRow} data-current={row.id === platform ? "" : undefined}>
+              <a className={styles.platform} href={main.installer?.url ?? links.releases} download>
                 <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 <span className={styles.platformText}>
-                  <span>{entry.name}</span>
-                  <span>{entry.detail}</span>
+                  <span>{row.name}</span>
+                  <span>{main.label}{main.installer ? ` · ${megabytes(main.installer.size)} · v${main.installer.version}` : ""}</span>
                 </span>
+                <ArrowDownToLine className={styles.platformArrow} size={16} strokeWidth={1.75} aria-hidden="true" />
               </a>
+              {more.map(file => file.installer && (
+                <a key={file.label} className={styles.platformAlt} href={file.installer.url} download>{file.label} · {megabytes(file.installer.size)}</a>
+              ))}
             </li>
           );
         })}

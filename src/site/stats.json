@@ -1,4 +1,30 @@
 {
+  "installers": {
+    "mac": {
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.64/Comail_0.2.64_universal.dmg",
+      "version": "0.2.64",
+      "size": 124169652,
+      "name": "Comail_0.2.64_universal.dmg"
+    },
+    "windows": {
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.65/Comail_0.2.65_x64-setup.exe",
+      "version": "0.2.65",
+      "size": 76380698,
+      "name": "Comail_0.2.65_x64-setup.exe"
+    },
+    "deb": {
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.65/Comail_0.2.65_amd64.deb",
+      "version": "0.2.65",
+      "size": 99137264,
+      "name": "Comail_0.2.65_amd64.deb"
+    },
+    "appImage": {
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.65/Comail_0.2.65_amd64.AppImage",
+      "version": "0.2.65",
+      "size": 178100728,
+      "name": "Comail_0.2.65_amd64.AppImage"
+    }
+  },
   "downloads": 1426,
   "updates": 315,
   "stars": 207,
@@ -18,5 +44,5 @@
     2
   ],
   "firstRelease": "2026-07-13T08:06:38Z",
-  "fetchedAt": "2026-12-14T10:54:19.678Z"
+  "fetchedAt": "2026-12-14T10:58:57.531Z"
 }

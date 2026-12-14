@@ -3,7 +3,9 @@ import { ChangelogFeed, type ChangelogEntry, type ChangelogMonth } from "@/compo
 import type { ReleaseNote } from "../../shared/changelog";
 import notes from "./changelog.json";
 import { Footer, Header } from "./Chrome";
-import { links } from "./links";
+import { useEffect, useState } from "react";
+import { detectPlatform, installerFor, links, platforms, type Platform } from "./links";
+import { useStats } from "./useStats";
 import { SitePalette } from "./SitePalette";
 import styles from "./site.module.css";
 
@@ -39,6 +41,11 @@ const first = releases[releases.length - 1];
 const versions = new Set(releases.map(note => note.version)).size;
 
 export function ChangelogPage() {
+  const stats = useStats();
+  const [platform, setPlatform] = useState<Platform>("mac");
+  useEffect(() => setPlatform(detectPlatform()), []);
+  const platformName = platforms.find(entry => entry.id === platform)?.name ?? "macOS";
+  const installer = installerFor(stats.installers, platform);
   return (
     <div className={styles.page}>
       <Header current="changelog" />
@@ -55,7 +62,7 @@ export function ChangelogPage() {
           Full notes for every version live in the <a href={links.changelog}>changelog on GitHub</a>.
         </p>
       </main>
-      <SitePalette platformName="your computer" />
+      <SitePalette platformName={platformName} downloadUrl={installer?.url} />
       <Footer />
     </div>
   );

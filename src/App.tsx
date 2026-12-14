@@ -4,7 +4,7 @@ import { FeatureBento } from "@/components/arc/blocks/feature-bento/feature-bent
 import { FaqSection } from "@/components/arc/blocks/faq-section/faq-section";
 import { CtaSection } from "@/components/arc/blocks/cta-section/cta-section";
 import { Footer, Header } from "@/site/Chrome";
-import { detectPlatform, links, platforms, type Platform } from "@/site/links";
+import { detectPlatform, installerFor, links, platforms, type Platform } from "@/site/links";
 import { AiSection, DownloadCard, Keyboard, Screens, WorksWith } from "@/site/sections";
 import { ComparisonTable } from "@/components/arc/blocks/comparison-table/comparison-table";
 import { HeroSlim } from "@/site/HeroSlim";
@@ -41,7 +41,9 @@ export default function App() {
   const [platform, setPlatform] = useState<Platform>("mac");
   useEffect(() => setPlatform(detectPlatform()), []);
   const platformName = platforms.find(entry => entry.id === platform)?.name ?? "macOS";
-  const download = { label: `Download for ${platformName}`, href: "#download" };
+  const installer = installerFor(stats.installers, platform);
+  const downloadUrl = installer?.url ?? links.releases;
+  const download = { label: `Download for ${platformName}`, href: downloadUrl };
 
   return (
     <div id="top" className={styles.page}>
@@ -125,14 +127,14 @@ export default function App() {
             variant="split"
             title="Get Slim.email"
             description="Download it for your computer. It keeps itself up to date and asks before it installs anything."
-            primaryAction={{ label: `Download for ${platformName}`, href: links.releases }}
+            primaryAction={{ label: `Download for ${platformName}`, href: downloadUrl }}
             secondaryAction={{ label: "See what's new", href: "/changelog/" }}
             points={["Mac, Windows and Linux", "Free and open source", "Updates itself, with your OK"]}
-            visual={<DownloadCard platform={platform} />}
+            visual={<DownloadCard platform={platform} installers={stats.installers} />}
           />
         </div>
       </main>
-      <SitePalette platformName={platformName} />
+      <SitePalette platformName={platformName} downloadUrl={downloadUrl} />
       <Footer />
     </div>
   );

@@ -11,11 +11,12 @@ const ICON = { size: 16, strokeWidth: 1.75 } as const;
 const go = (id: string) => { const node = document.getElementById(id); if (node) node.scrollIntoView({ behavior: "smooth", block: "start" }); else window.location.href = `/#${id}`; };
 const open = (url: string) => window.open(url, "_blank", "noopener");
 
-function buildItems(platformName: string): (CommandItem & { run: () => void })[] {
+function buildItems(platformName: string, downloadUrl: string): (CommandItem & { run: () => void })[] {
   return [
-    { id: "download", group: "Get it", label: `Download for ${platformName}`, keywords: ["install", "dmg", "exe", "deb"], icon: <ArrowDownToLine {...ICON} />, shortcut: "D", run: () => go("download") },
+    { id: "download", group: "Get it", label: `Download for ${platformName}`, description: "Starts the download", keywords: ["install", "dmg", "exe", "deb", "appimage"], icon: <ArrowDownToLine {...ICON} />, run: () => { window.location.href = downloadUrl; } },
+    { id: "downloads", group: "Get it", label: "Go to downloads", description: "Every platform", keywords: ["windows", "linux", "mac"], icon: <LayoutGrid {...ICON} />, shortcut: "D", run: () => go("download") },
     { id: "brew", group: "Get it", label: "Copy the Homebrew command", description: brewCommand, keywords: ["brew", "mac", "terminal"], icon: <Copy {...ICON} />, run: () => void navigator.clipboard?.writeText(brewCommand) },
-    { id: "releases", group: "Get it", label: "All downloads on GitHub", keywords: ["release", "windows", "linux"], icon: <LayoutGrid {...ICON} />, run: () => open(links.releases) },
+    { id: "releases", group: "Get it", label: "Releases on GitHub", keywords: ["release", "older versions"], icon: <Code2 {...ICON} />, run: () => open(links.releases) },
     { id: "features", group: "Go to", label: "Features", icon: <Sparkles {...ICON} />, run: () => go("features") },
     { id: "screens", group: "Go to", label: "Take the tour", keywords: ["screenshots", "calendar"], icon: <Search {...ICON} />, run: () => go("screens") },
     { id: "ai", group: "Go to", label: "AI", keywords: ["apple intelligence", "ask"], icon: <Bot {...ICON} />, run: () => go("ai") },
@@ -32,10 +33,10 @@ function buildItems(platformName: string): (CommandItem & { run: () => void })[]
  * Cmd K (Ctrl K) anywhere on the page opens a command palette, like the app's. The floating bar at the bottom opens it too,
  * and D jumps to the downloads.
  */
-export function SitePalette({ platformName }: { platformName: string }) {
+export function SitePalette({ platformName, downloadUrl = links.releases }: { platformName: string; downloadUrl?: string }) {
   const [isOpen, setOpen] = useState(false);
   const reduced = !!useReducedMotion();
-  const items = buildItems(platformName);
+  const items = buildItems(platformName, downloadUrl);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -56,7 +57,7 @@ export function SitePalette({ platformName }: { platformName: string }) {
         <Search size={15} strokeWidth={1.75} aria-hidden="true" />
         <span className={styles.barText}>Search or run a command</span>
         <span className={styles.barKeys}><kbd>⌘</kbd><kbd>K</kbd></span>
-        <span className={styles.barHint}>Download <kbd>D</kbd></span>
+        <span className={styles.barHint}>Downloads <kbd>D</kbd></span>
       </button>
       <AnimatePresence>
         {isOpen && (

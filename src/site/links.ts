@@ -1,3 +1,4 @@
+import type { Installer, Installers } from "../../shared/stats";
 /** Where the project lives. Change it here when the repository moves. */
 export const REPO = "https://github.com/NextOSP/comail";
 
@@ -28,3 +29,13 @@ export function detectPlatform(): Platform {
   if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) return "linux";
   return "mac";
 }
+
+
+/** The installer to offer on this platform: the .dmg, the Windows setup, or the AppImage on Linux. */
+export function installerFor(installers: Installers | undefined, platform: Platform): Installer | undefined {
+  if (platform === "mac") return installers?.mac;
+  if (platform === "windows") return installers?.windows;
+  return installers?.appImage ?? installers?.deb;
+}
+
+export const megabytes = (bytes: number) => `${Math.round(bytes / 1_000_000)} MB`;

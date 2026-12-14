@@ -4,7 +4,19 @@
  */
 export const REPO_PATH = "NextOSP/comail";
 
+export interface Installer { url: string; version: string; size: number; name: string }
+
+/** The newest installer for each platform. Each comes from the newest release that has it, so a release still
+ *  building one platform never leaves that platform without a download. */
+export interface Installers {
+  mac?: Installer;
+  windows?: Installer;
+  deb?: Installer;
+  appImage?: Installer;
+}
+
 export interface ProjectStats {
+  installers?: Installers;
   /** Installer downloads: .dmg, .exe, .msi, .deb, .rpm and .AppImage, every release. */
   downloads: number;
   /** Update bundles the app downloaded to update itself. */
@@ -18,7 +30,7 @@ export interface ProjectStats {
   fetchedAt: string;
 }
 
-interface Asset { name: string; download_count: number }
+interface Asset { name: string; download_count: number; browser_download_url: string; size: number }
 interface Release { tag_name: string; published_at: string | null; draft: boolean; assets: Asset[] }
 
 const INSTALLER = /\.(dmg|exe|msi|deb|rpm|AppImage)$/i;
@@ -28,7 +40,20 @@ export function summarize(releases: Release[], stars: number, now = new Date()):
   const published = releases.filter(release => !release.draft && release.published_at).sort((a, b) => a.published_at!.localeCompare(b.published_at!));
   const installs = (release: Release) => release.assets.filter(asset => INSTALLER.test(asset.name)).reduce((sum, asset) => sum + asset.download_count, 0);
   const updates = published.reduce((sum, release) => sum + release.assets.filter(asset => UPDATE.test(asset.name)).reduce((s, asset) => s + asset.download_count, 0), 0);
+  const pick = (pattern: RegExp): Installer | undefined => {
+    for (const release of [...published].reverse()) {
+      const asset = release.assets.find(entry => pattern.test(entry.name));
+      if (asset) return { url: asset.browser_download_url, version: release.tag_name.replace(/^v/, ""), size: asset.size, name: asset.name };
+    }
+    return undefined;
+  };
   return {
+    installers: {
+      mac: pick(/\.dmg$/i),
+      windows: pick(/setup\.exe$/i) ?? pick(/\.msi$/i),
+      deb: pick(/\.deb$/i),
+      appImage: pick(/\.AppImage$/i),
+    },
     downloads: published.reduce((sum, release) => sum + installs(release), 0),
     updates,
     stars,
