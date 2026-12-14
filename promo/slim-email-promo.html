@@ -138,6 +138,8 @@ flapTri.moveTo(-.67, .44); flapTri.lineTo(.67, .44); flapTri.lineTo(0, -.04); fl
 const flapGeo = new THREE.ShapeGeometry(flapTri);
 flapGeo.translate(0, 0, .027);
 const pileFlap = new THREE.InstancedMesh(flapGeo, new THREE.MeshStandardMaterial({ color: 0xe6e6ee, roughness: .6, side: THREE.DoubleSide }), PILE);
+// The instances move every frame, so a bounding sphere measured once would cull the whole heap.
+pileBody.frustumCulled = pileFlap.frustumCulled = false;
 scene.add(pileBody, pileFlap);
 const tints = [0xffffff, 0xfbfbfd, 0xf3f3f7, 0xfff9ef, 0xf0f5ff];
 const rand = seeded(7);

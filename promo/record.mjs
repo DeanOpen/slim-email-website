@@ -43,7 +43,8 @@ const clips = {
     [1.3, () => page.getByText("Q3 roadmap review", { exact: false }).first().click()],
     [3.4, () => page.keyboard.press("Escape")],
   ] },
-  tabs: { seconds: 4.6, steps: [
+  // Visits each tab once first, so none shows its loading placeholder on camera.
+  tabs: { seconds: 4.6, warm: async () => { for (const tab of ["GitHub", "News", "Important"]) { await clickTab(tab); await page.waitForTimeout(900); } }, steps: [
     [.9, () => clickTab("GitHub")],
     [2.0, () => clickTab("News")],
     [3.3, () => clickTab("Important")],
@@ -83,6 +84,7 @@ for (const [name, clip] of Object.entries(clips)) {
   if (only.length && !only.includes(name)) continue;
   await page.goto(APP);
   await page.waitForTimeout(2500);
+  if (clip.warm) { await clip.warm(); await page.waitForTimeout(600); }
   await page.mouse.move(1430, 890);
 
   const frames = [];
