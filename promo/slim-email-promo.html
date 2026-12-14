@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Slim.email promo</title>
+<!--
+  A 25 second promo for Slim.email in the website's look, drawn with CSS 3D. Open it in a browser to watch it loop, or render it to video with
+  promo/render.mjs, which steps the timeline frame by frame through window.renderAt(seconds).
+-->
+<style>
+  @font-face { font-family: "Geist"; src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  :root { --accent: #7747ff; --ink: #0c0c10; --muted: #63636e; --line: rgba(12,12,16,.1); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #e9e9ec; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Geist", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #frame { position: relative; width: 1920px; height: 1080px; overflow: hidden; transform-origin: center; background: #fafafa; }
+
+
+  .layer { position: absolute; inset: 0; }
+  .center { display: grid; place-items: center; align-content: center; justify-items: center; text-align: center; }
+  .scene3d { position: absolute; inset: 0; perspective: 1900px; perspective-origin: 50% 42%; }
+  .panel { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+  .panel img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 50px 110px rgba(30,24,60,.20), 0 12px 30px rgba(30,24,60,.10), 0 0 0 1px var(--line); }
+  .shot { width: 1120px; margin: -350px 0 0 -560px; }
+  .ask { width: 760px; margin: -338px 0 0 -380px; }
+  .ring { width: 760px; margin: -238px 0 0 -380px; backface-visibility: hidden; }
+
+  .mark { display: block; width: 200px; height: 200px; border-radius: 48px; box-shadow: 0 30px 60px rgba(119,71,255,.28); }
+  .word { font-size: 150px; font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+  .tag { margin-top: 28px; font-size: 46px; font-weight: 400; letter-spacing: -.02em; color: var(--muted); }
+
+  .caption { position: absolute; left: 0; right: 0; top: 86px; text-align: center; }
+  .caption h2 { font-size: 72px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; }
+  .caption p { margin-top: 18px; font-size: 34px; color: var(--muted); letter-spacing: -.01em; }
+
+  /* Keycaps with a visible side, pressed by moving the top down into it. */
+  .keys { position: absolute; left: 0; right: 0; bottom: 70px; display: flex; justify-content: center; gap: 26px; }
+  .key { position: relative; width: 118px; height: 118px; }
+  .key.wide { width: 150px; }
+  .key .side { position: absolute; inset: 14px 0 0; border-radius: 22px; background: #d4d4da; }
+  .key .top { position: absolute; inset: 0 0 14px; display: grid; place-items: center; border-radius: 22px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 50px; font-weight: 600; box-shadow: inset 0 -3px 0 rgba(0,0,0,.08); }
+  .key[data-hot] .top { border-color: transparent; background: var(--ink); color: #fff; }
+  .key[data-hot] .side { background: #2a2a31; }
+  .key .label { position: absolute; left: 50%; top: 128px; transform: translateX(-50%); padding: 4px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); white-space: nowrap; font-size: 24px; color: var(--ink); }
+
+  .end .url { margin-top: 44px; display: inline-flex; align-items: center; gap: 14px; padding: 22px 40px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 34px; font-weight: 500; letter-spacing: -.01em; }
+  .end .pill { margin-top: 30px; display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 26px; color: var(--muted); }
+  .end .pill i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+</style>
+</head>
+<body>
+<div id="frame">
+
+  <!-- 1. Title -->
+  <div id="intro" class="layer center">
+    <div id="introLogo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7747ff"/><rect x="6.5" y="9.5" width="19" height="13" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M7.5 11.5 16 17l8.5-5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div id="introWord" class="word" style="margin-top:44px">Slim.email</div>
+    <div id="introTag" class="tag">Clear your inbox from the keyboard.</div>
+  </div>
+
+  <!-- 2 to 5. The app in 3D -->
+  <div class="scene3d">
+    <div id="pInbox" class="panel shot"><img src="../public/screens/inbox-light.webp" alt="" /></div>
+    <div id="pCommand" class="panel shot"><img src="../public/screens/command-light.webp" alt="" /></div>
+    <div id="pAsk" class="panel ask"><img src="../public/screens/ask-light.webp" alt="" /></div>
+    <div id="ring" class="panel" style="width:0;height:0">
+      <div class="panel ring" data-i="0"><img src="../public/screens/inbox-light.webp" alt="" /></div>
+      <div class="panel ring" data-i="1"><img src="../public/screens/conversation-light.webp" alt="" /></div>
+      <div class="panel ring" data-i="2"><img src="../public/screens/calendar-light.webp" alt="" /></div>
+      <div class="panel ring" data-i="3"><img src="../public/screens/command-light.webp" alt="" /></div>
+    </div>
+  </div>
+
+  <div id="cap1" class="caption"><h2>One key for every action</h2><p>Move, mark done, snooze and undo without the mouse.</p></div>
+  <div id="cap2" class="caption"><h2>⌘K runs anything</h2><p>Type the name of any action, view or setting.</p></div>
+  <div id="cap3" class="caption"><h2>Ask your inbox</h2><p>Answers link to the emails they came from. AI stays off until you turn it on.</p></div>
+  <div id="cap4" class="caption"><h2>Mac, Windows and Linux</h2><p>Gmail, Microsoft 365, iCloud, Fastmail and any IMAP account.</p></div>
+
+  <div id="keys1" class="keys">
+    <div class="key" id="kJ"><div class="side"></div><div class="top">J</div><div class="label">Next</div></div>
+    <div class="key" id="kK"><div class="side"></div><div class="top">K</div><div class="label">Previous</div></div>
+    <div class="key" id="kE"><div class="side"></div><div class="top">E</div><div class="label">Done</div></div>
+    <div class="key" id="kH"><div class="side"></div><div class="top">H</div><div class="label">Snooze</div></div>
+    <div class="key" id="kZ"><div class="side"></div><div class="top">Z</div><div class="label">Undo</div></div>
+  </div>
+  <div id="keys2" class="keys">
+    <div class="key wide" id="kCmd"><div class="side"></div><div class="top">⌘</div></div>
+    <div class="key" id="kKK"><div class="side"></div><div class="top">K</div></div>
+  </div>
+
+  <!-- 6. End card -->
+  <div id="end" class="layer center end">
+    <div id="endLogo"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#7747ff"/><rect x="6.5" y="9.5" width="19" height="13" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M7.5 11.5 16 17l8.5-5.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="word" style="margin-top:36px;font-size:120px">Slim.email</div>
+    <div class="tag" style="margin-top:22px">Free for Mac, Windows and Linux. No account, no telemetry.</div>
+    <div class="url">Download at slim.email<span style="font-size:30px">→</span></div>
+    <div class="pill"><i></i>Formerly Comail</div>
+  </div>
+</div>
+
+<script>
+  const DURATION = 25;
+  const $ = id => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const p = (t, s, e) => clamp((t - s) / (e - s));
+  const out3 = x => 1 - Math.pow(1 - x, 3);
+  const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, x) => a + (b - a) * x;
+  /** 0 before s, rising to 1 over `fade`, holding, then falling to 0 by e. */
+  const env = (t, s, e, fade = .5) => Math.min(out3(p(t, s, s + fade)), 1 - inOut(p(t, e - fade, e)));
+  const set = (el, transform, opacity) => { el.style.transform = transform; el.style.opacity = opacity; el.style.visibility = opacity <= .001 ? "hidden" : "visible"; };
+
+  /** A caption rises in, then drifts up and fades as the scene ends. */
+  function caption(el, t, s, e) {
+    const o = env(t, s, e, .55);
+    set(el, `translateY(${lerp(34, 0, out3(p(t, s, s + .7))) - 20 * inOut(p(t, e - .5, e))}px)`, o);
+  }
+
+  /** Keys press in a sequence of [key, time]: each press is a quick dip and spring back. */
+  function keys(row, t, s, e, presses) {
+    const o = env(t, s, e, .45);
+    set(row, `translateY(${lerp(60, 0, out3(p(t, s, s + .6)))}px)`, o);
+    for (const el of row.querySelectorAll(".key")) {
+      let depth = 0, hot = false;
+      for (const [id, at] of presses) {
+        if (id !== el.id) continue;
+        const d = t - at;
+        if (d >= 0 && d < .32) { depth = Math.max(depth, d < .08 ? d / .08 : 1 - (d - .08) / .24); hot = true; }
+        if (d >= 0 && d < .5) hot = true;
+      }
+      el.querySelector(".top").style.transform = `translateY(${12 * depth}px)`;
+      if (hot) el.dataset.hot = ""; else delete el.dataset.hot;
+    }
+  }
+
+  function renderAt(t) {
+
+    // 1. Title: the icon swings in from the side and comes forward.
+    const iIn = out3(p(t, .1, 1.5)), iOut = inOut(p(t, 2.7, 3.25));
+    $("intro").style.opacity = 1 - iOut;
+    $("intro").style.visibility = iOut >= 1 ? "hidden" : "visible";
+    $("intro").style.transform = `translateY(${-80 * iOut}px) scale(${1 - .12 * iOut})`;
+    set($("introLogo"), `perspective(1200px) translateZ(${lerp(-700, 0, iIn)}px) rotateY(${lerp(-110, 0, iIn)}deg) rotateX(${lerp(25, 0, iIn)}deg)`, p(t, .1, .6));
+    set($("introWord"), `translateY(${lerp(40, 0, out3(p(t, .9, 1.7)))}px)`, out3(p(t, .9, 1.6)));
+    set($("introTag"), `translateY(${lerp(30, 0, out3(p(t, 1.4, 2.2)))}px)`, out3(p(t, 1.4, 2.1)));
+
+    // 2. Inbox: rises from lying flat and keeps turning slowly.
+    {
+      const s = 3.3, e = 9.4;
+      const rise = out3(p(t, s, s + 1.6)), back = inOut(p(t, 8.6, e));
+      const drift = (t - s) * 1.6;
+      const rx = lerp(62, 14, rise) - 4 * back, ry = -12 + drift + 20 * back;
+      const z = lerp(-500, -60, rise) - 650 * back, x = -260 * back, y = lerp(240, 70, rise);
+      set($("pInbox"), `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg)`, Math.min(out3(p(t, s, s + .8)), 1 - .75 * back) * (1 - inOut(p(t, 12.6, 13.2))));
+      caption($("cap1"), t, s + .5, 9.2);
+      keys($("keys1"), t, s + 1.2, 9.2, [["kJ", 5.2], ["kJ", 5.7], ["kK", 6.25], ["kE", 6.9], ["kH", 7.5], ["kZ", 8.1]]);
+    }
+
+    // 3. Command menu: comes in from the right, past the inbox, and settles in front.
+    {
+      const s = 8.9, e = 13.4;
+      const inn = out3(p(t, s, s + 1.4)), leave = inOut(p(t, e - .7, e));
+      const x = lerp(1300, 0, inn) - 1500 * leave, z = lerp(-300, -80, inn), ry = lerp(-38, -10, inn) + (t - s) * 1.2 + 20 * leave;
+      set($("pCommand"), `translate3d(${x}px, 70px, ${z}px) rotateX(10deg) rotateY(${ry}deg)`, Math.min(inn * 1.4, 1) * (1 - leave));
+      caption($("cap2"), t, s + .5, e - .2);
+      keys($("keys2"), t, s + .7, e - .2, [["kCmd", 10.2], ["kKK", 10.35], ["kCmd", 11.8], ["kKK", 11.95]]);
+    }
+
+    // 4. Ask AI: flips up to face the camera and sways.
+    {
+      const s = 13.0, e = 17.8;
+      const inn = out3(p(t, s, s + 1.4)), leave = inOut(p(t, e - .7, e));
+      const rx = lerp(-70, 6, inn) + 3 * Math.sin((t - s) * 1.2), ry = 10 * Math.sin((t - s) * .7);
+      set($("pAsk"), `translate3d(0px, ${lerp(220, 120, inn)}px, ${lerp(-600, 0, inn) - 800 * leave}px) rotateX(${rx}deg) rotateY(${ry}deg)`, Math.min(inn * 1.4, 1) * (1 - leave));
+      caption($("cap3"), t, s + .5, e - .2);
+    }
+
+    // 5. Every screen on a turning ring.
+    {
+      const s = 17.4, e = 21.9;
+      const inn = out3(p(t, s, s + 1.4)), leave = inOut(p(t, e - .7, e));
+      const radius = lerp(160, 560, inn), turn = (t - s) * 26;
+      const ring = $("ring");
+      const o = Math.min(inn * 1.5, 1) * (1 - leave);
+      ring.style.visibility = o <= .001 ? "hidden" : "visible";
+      ring.style.transform = `translate3d(0, 110px, ${-1250 - 700 * leave}px) rotateX(-10deg) rotateY(${turn}deg)`;
+      // Opacity on the turning parent would flatten it, so each screen fades on its own.
+      for (const el of ring.children) { el.style.transform = `rotateY(${el.dataset.i * 90}deg) translateZ(${radius}px)`; el.style.opacity = o; }
+      caption($("cap4"), t, s + .5, e - .2);
+    }
+
+    // 6. End card.
+    {
+      const s = 21.7;
+      const inn = out3(p(t, s, s + 1.2));
+      set($("end"), `translateY(${lerp(50, 0, inn)}px)`, inn * (1 - p(t, DURATION - .35, DURATION)));
+      $("endLogo").style.transform = `perspective(1000px) rotateY(${lerp(-90, 0, out3(p(t, s, s + 1.4))) + 8 * Math.sin((t - s) * 1.4) * inn}deg)`;
+    }
+  }
+  window.renderAt = renderAt;
+  window.DURATION = DURATION;
+
+  // Fit the 1920 × 1080 frame in the window, and loop in real time unless a renderer drives it.
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); document.getElementById("frame").style.transform = `scale(${k})`; };
+  if (!new URLSearchParams(location.search).has("render")) {
+    addEventListener("resize", fit); fit();
+    const start = performance.now();
+    const tick = now => { renderAt(((now - start) / 1000) % DURATION); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  } else {
+    renderAt(0);
+  }
+</script>
+</body>
+</html>

@@ -23,6 +23,16 @@ The stats band and the hero show real numbers from GitHub: installer downloads s
 
 `/changelog/` (its own entry, `changelog/index.html`) lists every release from the app's CHANGELOG.md, filterable by New, Improved and Fixed. `pnpm build` fetches and parses the changelog into `src/site/changelog.json` (`shared/changelog.ts`), so a deploy after each release picks it up. `pnpm data` refreshes both snapshots without building.
 
+## Promo video
+
+`promo/slim-email-promo.html` is a 25 second promo drawn with CSS 3D from the screenshots in `public/screens`. Open it in a browser to watch it loop. To make the MP4 (1920 × 1080, 30 fps; needs ffmpeg and Chrome):
+
+```sh
+PLAYWRIGHT_CORE=<path to playwright-core/index.mjs> CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node promo/render.mjs
+```
+
+It renders frame by frame to `promo/slim-email-promo.mp4` (not committed). `--stills 2,6.3,11 <dir>` saves single frames instead.
+
 ## Deploy to Cloudflare
 
 Either way serves the static `dist/` folder.
