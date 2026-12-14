@@ -1,0 +1,8 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--background); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

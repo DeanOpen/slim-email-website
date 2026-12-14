@@ -1,0 +1,24 @@
+/* What the Slim.email hero adds to the shared centered hero: an announcement pill and a real screenshot as the window. */
+.hero { min-height: 760px; }
+.announcement { display: inline-flex; min-height: 32px; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 4px var(--space-3); background: color-mix(in oklab, var(--surface) 72%, transparent); backdrop-filter: blur(8px); color: var(--text-secondary); font-size: var(--text-sm); text-decoration: none; transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard); }
+.announcement svg { transition: transform var(--duration-fast) var(--ease-standard); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+@media (hover: hover) and (pointer: fine) {
+  .announcement:hover { border-color: var(--border-strong); color: var(--foreground); }
+  .announcement:hover svg { transform: translateX(2px); }
+}
+.tilt { width: min(100%, 1200px); }
+.window { display: block; height: auto; box-shadow: var(--shadow-floating); }
+.window img { display: block; width: 100%; height: auto; }
+
+@container hero (max-width: 560px) {
+  .hero { min-height: 640px; }
+  .tilt { width: 640px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .announcement, .announcement svg { transition: none; }
+}
+
+/* The header is sticky and transparent at the top, so the light runs up behind it. */
+.hero { margin-top: calc(-1 * var(--site-header-height, 65px)); }
+.title { max-width: 13ch; font-size: clamp(2.75rem, 1.2rem + 5.4cqi, 5rem); }

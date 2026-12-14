@@ -1,0 +1,30 @@
+/** Where the project lives. Change it here when the repository moves. */
+export const REPO = "https://github.com/NextOSP/comail";
+
+export const links = {
+  repo: REPO,
+  releases: `${REPO}/releases/latest`,
+  changelog: `${REPO}/blob/master/CHANGELOG.md`,
+  issues: `${REPO}/issues`,
+  discussions: `${REPO}/discussions`,
+  license: `${REPO}/blob/master/LICENSE`,
+  proton: `${REPO}/blob/master/docs/proton-bridge.md`,
+};
+
+export const brewCommand = "brew install --cask nextosp/comail/comail";
+
+export type Platform = "mac" | "windows" | "linux";
+
+export const platforms: { id: Platform; name: string; detail: string }[] = [
+  { id: "mac", name: "macOS", detail: "Universal .dmg for Apple silicon and Intel" },
+  { id: "windows", name: "Windows", detail: "Setup .exe" },
+  { id: "linux", name: "Linux", detail: ".deb or .AppImage" },
+];
+
+/** The visitor's platform, read after the first render (never during it). */
+export function detectPlatform(): Platform {
+  const ua = navigator.userAgent;
+  if (/Windows/i.test(ua)) return "windows";
+  if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) return "linux";
+  return "mac";
+}
