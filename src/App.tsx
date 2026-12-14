@@ -14,12 +14,12 @@ import { SearchVisual, SplitInboxVisual, UndoSendVisual } from "@/site/visuals";
 import styles from "@/site/site.module.css";
 
 const features = [
-  { id: "split", title: "A split inbox that sorts itself", description: "Important mail gets its own tab. Newsletters, receipts and alerts wait in theirs.", visual: "sync" as const, size: "wide" as const },
-  { id: "command", title: "Everything is a keystroke away", description: "Cmd K runs any action by name, even plain language like archive everything from LinkedIn.", visual: "command" as const, size: "tall" as const },
-  { id: "search", title: "Search that finds what you meant", description: "Ask in your own words. The understanding happens on your computer.", visual: "chart" as const },
-  { id: "rules", title: "Rules that run on their own", description: "Send newsletters to a label and keep them out of the inbox for good.", visual: "flow" as const },
-  { id: "privacy", title: "Private by design", description: "No account and no telemetry. Your mailbox lives on your computer.", visual: "permissions" as const, size: "half" as const },
-  { id: "undo", title: "Undo send that really stops it", description: "Mail waits a few seconds before it leaves, so you can take it back. Or schedule it for later.", visual: "history" as const, size: "half" as const },
+  { id: "split", title: "Split inbox", description: "Important mail gets its own tab. Newsletters, receipts and alerts go to theirs, each with its own unread count.", visual: "sync" as const, size: "wide" as const },
+  { id: "command", title: "Command menu", description: "Press Cmd K and type the name of any action, view or setting. With AI on, you can also type a request like archive everything from LinkedIn.", visual: "command" as const, size: "tall" as const },
+  { id: "search", title: "Search by meaning", description: "Type what you remember, not the exact words. The search model runs on your computer.", visual: "chart" as const },
+  { id: "rules", title: "Rules", description: "Label newsletters and keep them out of the inbox. Rules run as new mail arrives.", visual: "flow" as const },
+  { id: "privacy", title: "No account, no telemetry", description: "The app talks to your mail provider directly. There is no server of ours in between.", visual: "permissions" as const, size: "half" as const },
+  { id: "undo", title: "Undo send and send later", description: "Mail waits a few seconds before it leaves, so Undo stops it. Or pick a time to send it.", visual: "history" as const, size: "half" as const },
 ];
 
 const faq = [
@@ -64,15 +64,15 @@ export default function App() {
           locale="en-US"
           stats={[
             { value: stats.downloads, label: "Downloads", detail: "Installers from GitHub releases", context: `Plus ${number.format(stats.updates)} automatic updates` },
-            { value: stats.stars, label: "GitHub stars", detail: "On the open source repository", context: "Star it to follow along" },
-            { value: stats.releases, label: "Releases shipped", detail: since(stats.firstRelease), context: "Each one installs itself, with your OK" },
-            { value: 5, label: "Languages", detail: "English, Spanish, French, Vietnamese and Chinese", context: "Translations welcome on GitHub" },
+            { value: stats.stars, label: "GitHub stars", detail: "On GitHub" },
+            { value: stats.releases, label: "Releases shipped", detail: since(stats.firstRelease) },
+            { value: 5, label: "Languages", detail: "English, Spanish, French, Vietnamese and Chinese" },
           ]}
         />
         <div id="features">
           <FeatureBento
-            title="Everything you do in email, faster"
-            description="Triage with single keys, find anything in seconds, and let rules keep the noise out of your inbox."
+            title="What's in the app"
+            description="The parts you use every day, each one a key or two away."
             features={features}
             visuals={{ split: <SplitInboxVisual />, search: <SearchVisual />, undo: <UndoSendVisual /> }}
           />
@@ -84,7 +84,7 @@ export default function App() {
         <div id="compare">
           <ComparisonTable
             title="A free alternative to Superhuman and Spark"
-            description="The speed and keyboard flow you'd pay a subscription for, on every desktop, with your mail kept on your computer."
+            description="Price, platforms, accounts and AI, side by side."
             columns={[
               { id: "slim", name: "Slim.email", caption: "Free, open source", highlight: true },
               { id: "superhuman", name: "Superhuman", caption: "Paid subscription" },
@@ -130,10 +130,10 @@ export default function App() {
           <CtaSection
             variant="split"
             title="Get Slim.email"
-            description="Download it for your computer. It keeps itself up to date and asks before it installs anything."
+            description="Free for Mac, Windows and Linux. It checks for updates and asks before installing one."
             primaryAction={{ label: `Download for ${platformName}`, href: downloadUrl }}
             secondaryAction={{ label: "See what's new", href: "/changelog/" }}
-            points={["Mac, Windows and Linux", "Free and open source", "Updates itself, with your OK"]}
+            points={["No account to create", "Source code on GitHub under AGPL-3.0"]}
             visual={<DownloadCard platform={platform} installers={stats.installers} />}
           />
         </div>

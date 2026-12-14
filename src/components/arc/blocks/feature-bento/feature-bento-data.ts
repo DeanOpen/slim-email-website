@@ -37,8 +37,8 @@ export const bentoSamples = {
   chart: { label: "Weekly active", value: "12,480", delta: "+24%", bars: [38, 46, 42, 55, 51, 63, 60, 78] },
   flow: ["From a newsletter", "Label as News", "Skip the inbox"],
   roles: [
-    { name: "Telemetry", access: "None, ever", on: false },
-    { name: "On-device search", access: "Nothing leaves your Mac", on: true },
+    { name: "Telemetry", access: "Off", on: false },
+    { name: "On-device search", access: "On this computer", on: true },
     { name: "Copy verification codes", access: "To the clipboard", on: false, flips: true },
   ],
   history: { current: "Launch on September 30", past: "Launch in early October", times: ["9:02", "Now"], viewing: "Viewing 10:14" },

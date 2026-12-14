@@ -31,7 +31,7 @@ export function Footer() {
     <SiteFooter
       variant="columns"
       brand={brand}
-      tagline="Email that keeps up with you."
+      tagline="A free, open source mail app for Mac, Windows and Linux."
       newsletter={null}
       status={null}
       year={2026}

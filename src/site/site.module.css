@@ -70,7 +70,7 @@
 }
 
 /* AI */
-.aiSection { background: linear-gradient(to bottom, var(--background), color-mix(in oklab, var(--accent) 6%, var(--background)) 50%, var(--background)); }
+
 .aiGrid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: var(--space-12); margin-top: var(--space-12); }
 .aiShot { min-width: 0; }
 .aiPoints { display: grid; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }

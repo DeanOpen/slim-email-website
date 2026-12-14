@@ -31,8 +31,8 @@ export function Screens() {
     <section id="screens" className={styles.section} aria-labelledby="screens-title">
       <div className={styles.inner}>
         <header className={styles.headerCentered}>
-          <h2 id="screens-title" className={styles.title}>Calm by default</h2>
-          <p className={styles.lead}>One column, no clutter. The shortcuts that matter right now float at the bottom of the window.</p>
+          <h2 id="screens-title" className={styles.title}>See the app</h2>
+          <p className={styles.lead}>Four screens from the current app, in light or dark to match your system.</p>
         </header>
         <div className={styles.viewSwitch}>
           <SegmentedControl label="Screen" options={views.map(({ value, label }) => ({ value, label }))} value={view} onValueChange={setView} />
@@ -71,8 +71,8 @@ export function Keyboard() {
       <div className={[styles.inner, styles.split].join(" ")}>
         <div className={styles.keyboardCopy}>
           <header className={styles.header}>
-            <h2 id="keyboard-title" className={styles.title}>Try it. Your hands never leave the keyboard</h2>
-            <p className={styles.lead}>This inbox is live. Press the keys on your keyboard, or tap them here. Every action in the app is one key, and you can rebind any of them.</p>
+            <h2 id="keyboard-title" className={styles.title}>Try the shortcuts</h2>
+            <p className={styles.lead}>This inbox works: press the keys on your keyboard, or tap them here. In the app you can change any shortcut in Settings.</p>
           </header>
           <div className={styles.keyPad} role="group" aria-label="Demo keys">
             {demoKeys.map(entry => (
@@ -166,19 +166,19 @@ export function DownloadCard({ platform, installers }: { platform: Platform; ins
 
 const aiPoints = [
   { title: "Ask your inbox", text: "\"What does Ana still need from me?\" Answers come with numbered sources you can open in one click." },
-  { title: "On your Mac, at no cost", text: "With Apple Intelligence on macOS 26 and Apple silicon, the model runs on your computer. No key, nothing leaves your machine." },
-  { title: "Or bring your own", text: "Connect the AI provider you already pay for with your own key. Nothing is billed through us." },
-  { title: "Summaries and plain language", text: "Summarize a long thread, or type \"lunch with Ana tuesday 12:30\" and get a calendar event, in any language." },
-  { title: "You stay in charge", text: "Anything that would change your mail waits for your approval. AI apps that support MCP can use your inbox the same way." },
+  { title: "Apple Intelligence on a Mac", text: "On macOS 26 with Apple silicon, the model runs on your computer. No key needed." },
+  { title: "Your own key", text: "Use a key from the AI provider you already pay. We don't bill you for AI." },
+  { title: "Summaries and quick events", text: "Summarize a long thread, or type \"lunch with Ana tuesday 12:30\" to make a calendar event." },
+  { title: "Changes wait for you", text: "If the AI wants to archive, label or send, you approve it first. Apps that support MCP work the same way." },
 ];
 
 export function AiSection() {
   return (
-    <section id="ai" className={[styles.section, styles.aiSection].join(" ")} aria-labelledby="ai-title">
+    <section id="ai" className={styles.section} aria-labelledby="ai-title">
       <div className={styles.inner}>
         <header className={styles.headerCentered}>
-          <h2 id="ai-title" className={styles.title}>AI that works for you, not on your data</h2>
-          <p className={styles.lead}>Optional, and private by default. Use the model on your Mac, or your own key, and keep every answer tied to the emails it came from.</p>
+          <h2 id="ai-title" className={styles.title}>AI, if you want it</h2>
+          <p className={styles.lead}>It stays off until you turn it on. Use Apple's model on a Mac, or a key from the provider you already use. Answers link to the emails they came from.</p>
         </header>
         <div className={styles.aiGrid}>
           <div className={styles.aiShot}><Screen name="ask" width={1620} height={1440} alt="Ask AI in Slim.email: a question about the roadmap deck and suggestions like What needs a reply from me today" /></div>

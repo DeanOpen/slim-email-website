@@ -12,7 +12,7 @@ const MAIL: Mail[] = [
   { id: 3, from: "Priya Raman", subject: "Offer letter to sign", snippet: "Legal needs your signature by Friday", time: "8:57", clip: true, unread: true },
   { id: 4, from: "Fieldnotes Coffee", subject: "Your receipt", snippet: "Flat white, pastel de nata", time: "8:30" },
   { id: 5, from: "Kenji Watanabe", subject: "Design crit, round 3", snippet: "Screens and a short walkthrough", time: "Yesterday", unread: true },
-  { id: 6, from: "Sofia Lindqvist", subject: "Lisbon in August?", snippet: "Two meals a day and he sits on the router", time: "Yesterday" },
+  { id: 6, from: "Sofia Lindqvist", subject: "Lisbon in August?", snippet: "Flights are cheaper the week after", time: "Yesterday" },
 ];
 
 type Action = "done" | "snooze";
