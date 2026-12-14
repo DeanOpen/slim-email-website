@@ -27,7 +27,6 @@ export function HeroSlim({ announcement, primaryAction, secondaryAction, downloa
       <section className={[shell.hero, shell.screen, lumen.hero, own.hero].join(" ")}>
         <motion.div className={lumen.copy} variants={heroGroup} initial="hidden" animate="shown">
           <motion.a variants={heroRise} className={own.announcement} href={announcement.href}>
-            <span className={own.dot} aria-hidden="true" />
             {announcement.label}
             <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
           </motion.a>
