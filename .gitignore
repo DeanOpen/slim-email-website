@@ -27,3 +27,4 @@ promo/*.mp4
 .env.*
 !.env.example
 promo/audio/
+promo/clips/

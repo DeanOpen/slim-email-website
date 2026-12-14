@@ -54,24 +54,24 @@
    "text": "This is Slim.email."
   },
   {
-   "at": 6.0,
-   "text": "Your mail lives on your computer, so every email opens instantly."
+   "at": 5.8,
+   "text": "Your mail lives on your computer. Everything opens instantly."
   },
   {
-   "at": 10.5,
+   "at": 10.8,
    "text": "A split inbox puts important mail first."
   },
   {
-   "at": 15.6,
+   "at": 15.4,
    "text": "Every action is one key. Done. Snooze. Undo."
   },
   {
-   "at": 21.2,
+   "at": 21.4,
    "text": "Command K runs anything, by name."
   },
   {
-   "at": 25.5,
-   "text": "Ask your inbox, with Apple Intelligence on your Mac, or your own key."
+   "at": 25.4,
+   "text": "Ask your inbox. On your Mac, or with your own key."
   },
   {
    "at": 30.6,
@@ -86,15 +86,15 @@
    "text": "Changed your mind? Undo send brings it back."
   },
   {
-   "at": 46.6,
+   "at": 46.4,
    "text": "No account. No telemetry. Nothing in between."
   },
   {
-   "at": 50.8,
-   "text": "It works with Gmail, Microsoft 365, iCloud, Fastmail, and any IMAP account."
+   "at": 50.6,
+   "text": "Gmail, Outlook, iCloud, or any IMAP account."
   },
   {
-   "at": 55.2,
+   "at": 55.0,
    "text": "Slim.email. Free for Mac, Windows and Linux."
   }
  ],
@@ -196,6 +196,36 @@
   {
    "at": 54.8,
    "sfx": "chime"
+  }
+ ],
+ "clips": [
+  {
+   "at": 5.9,
+   "name": "open"
+  },
+  {
+   "at": 10.3,
+   "name": "tabs"
+  },
+  {
+   "at": 15.4,
+   "name": "triage"
+  },
+  {
+   "at": 20.8,
+   "name": "command"
+  },
+  {
+   "at": 25.2,
+   "name": "ask"
+  },
+  {
+   "at": 30.2,
+   "name": "search"
+  },
+  {
+   "at": 34.6,
+   "name": "calendar"
   }
  ]
 }

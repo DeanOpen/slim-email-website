@@ -63,29 +63,50 @@ for (const [i, line] of lines.entries()) {
 }
 
 // Effects, one sound per kind.
+// A key without the Sound Effects permission still gets voice and music; the effects are left out.
 const sfx = {};
-for (const [name, def] of Object.entries(script.sfx)) {
-  sfx[name] = await generate(`sfx-${name}`, "/v1/sound-generation?output_format=mp3_44100_128", {
-    text: def.prompt, duration_seconds: def.seconds, prompt_influence: .6, model_id: "eleven_text_to_sound_v2",
-  });
+let cues = script.cues;
+try {
+  for (const [name, def] of Object.entries(script.sfx)) {
+    sfx[name] = await generate(`sfx-${name}`, "/v1/sound-generation?output_format=mp3_44100_128", {
+      text: def.prompt, duration_seconds: def.seconds, prompt_influence: .6, model_id: "eleven_text_to_sound_v2",
+    });
+  }
+} catch (error) {
+  if (!/missing the permission/.test(error.message)) throw error;
+  console.warn("No sound effects: the API key needs the Sound Effects permission. Mixing voice and music only.");
+  cues = [];
 }
 
 // Music bed, as long as the film.
-const music = await generate("music", "/v1/music?output_format=mp3_44100_128", {
-  prompt: script.music.prompt, music_length_ms: Math.round(script.duration * 1000), model_id: "music_v2_5", force_instrumental: true,
-});
+// Without the Music permission the film gets silence under the voice.
+let music;
+try {
+  music = await generate("music", "/v1/music?output_format=mp3_44100_128", {
+    prompt: script.music.prompt, music_length_ms: Math.round(script.duration * 1000), model_id: "music_v2_5", force_instrumental: true,
+  });
+} catch (error) {
+  if (!/missing the permission/.test(error.message)) throw error;
+  console.warn("No music: the API key needs the Music permission. Mixing without it.");
+  music = `${cache}silence.mp3`;
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", `anullsrc=r=44100:cl=stereo`, "-t", String(script.duration), music]);
+}
 
 // Mix: voice lines and effects placed on the timeline; music ducks under the voice and fades at both ends.
-const inputs = [music, ...lines.map(line => line.file), ...script.cues.map(cue => sfx[cue.sfx])];
+const inputs = [music, ...lines.map(line => line.file), ...cues.map(cue => sfx[cue.sfx])];
 const parts = [];
 const ms = s => Math.max(0, Math.round(s * 1000));
 lines.forEach((line, i) => parts.push(`[${i + 1}:a]adelay=${ms(line.at)}:all=1,volume=1.0[v${i}]`));
-script.cues.forEach((cue, i) => parts.push(`[${i + 1 + lines.length}:a]adelay=${ms(cue.at)}:all=1,volume=${script.sfx[cue.sfx].volume}[s${i}]`));
+cues.forEach((cue, i) => parts.push(`[${i + 1 + lines.length}:a]adelay=${ms(cue.at)}:all=1,volume=${script.sfx[cue.sfx].volume}[s${i}]`));
 parts.push(`${lines.map((_, i) => `[v${i}]`).join("")}amix=inputs=${lines.length}:normalize=0,apad=whole_dur=${script.duration},asplit=2[voice][key]`);
 parts.push(`[0:a]volume=${script.music.volume},afade=t=in:d=1.5,afade=t=out:st=${script.duration - 3}:d=3,apad=whole_dur=${script.duration}[bed]`);
 parts.push(`[bed][key]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=400[ducked]`);
-parts.push(`${script.cues.map((_, i) => `[s${i}]`).join("")}amix=inputs=${script.cues.length}:normalize=0,apad=whole_dur=${script.duration}[fx]`);
-parts.push(`[ducked][voice][fx]amix=inputs=3:normalize=0,atrim=0:${script.duration},loudnorm=I=-14:TP=-1.5:LRA=11[mix]`);
+if (cues.length) {
+  parts.push(`${cues.map((_, i) => `[s${i}]`).join("")}amix=inputs=${cues.length}:normalize=0,apad=whole_dur=${script.duration}[fx]`);
+  parts.push(`[ducked][voice][fx]amix=inputs=3:normalize=0,atrim=0:${script.duration},loudnorm=I=-14:TP=-1.5:LRA=11[mix]`);
+} else {
+  parts.push(`[ducked][voice]amix=inputs=2:normalize=0,atrim=0:${script.duration},loudnorm=I=-14:TP=-1.5:LRA=11[mix]`);
+}
 const soundtrack = `${cache}soundtrack.m4a`;
 execFileSync("ffmpeg", ["-y", "-v", "error", ...inputs.flatMap(file => ["-i", file]), "-filter_complex", parts.join(";"), "-map", "[mix]", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", soundtrack], { stdio: "inherit" });
 

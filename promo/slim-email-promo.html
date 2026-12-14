@@ -157,7 +157,9 @@ const faceGeo = new THREE.ShapeGeometry(roundedRect(SW, SH, SR), 12);
   const pos = faceGeo.attributes.position, uv = faceGeo.attributes.uv;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + SW / 2) / SW, (pos.getY(i) + SH / 2) / SH);
 }
-const FACES = ["inbox", "command", "ask", "conversation", "calendar"];
+// A still of the inbox for the envelope scenes, and a recording of the real app for each feature (promo/record.mjs).
+const CLIPS = script.clips;
+const FACES = ["inbox", ...CLIPS.map(clip => clip.name)];
 const faces = {};
 FACES.forEach((name, i) => {
   const mesh = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, opacity: 0, depthWrite: false }));
@@ -165,8 +167,21 @@ FACES.forEach((name, i) => {
   screen.add(mesh);
   faces[name] = mesh;
 });
-/** Which screenshot shows when; each fades in over the one before it. */
-const FACE_TIMES = [[0, "inbox"], [22.05, "command"], [25.2, "ask"], [30.2, "conversation"], [34.6, "calendar"], [37.6, "inbox"]];
+/** What the screen shows when; each fades in over the one before it. */
+const FACE_TIMES = [[0, "inbox"], ...CLIPS.map(clip => [clip.at, clip.name]), [37.6, "inbox"]];
+const videos = {};
+/** Puts a clip at its moment in the film and waits until that frame is ready. */
+function seek(name, t) {
+  const video = videos[name];
+  if (!video) return null;
+  const clip = CLIPS.find(c => c.name === name);
+  const time = clamp(t - clip.at, 0, video.duration - 1 / 60);
+  if (Math.abs(video.currentTime - time) < 1e-4 && video.readyState >= 2) return null;
+  return new Promise(resolve => {
+    video.addEventListener("seeked", () => { paint(name); resolve(); }, { once: true });
+    video.currentTime = time;
+  });
+}
 
 // ── Keycaps ───────────────────────────────────────────────────────────────────
 function glyphTexture(text, color) {
@@ -290,7 +305,7 @@ const hero = track([
 const tmpPos = new THREE.Vector3(), tmpQuat = new THREE.Quaternion(), tmpScale = new THREE.Vector3();
 const heroQuat = new THREE.Quaternion(), euler = new THREE.Euler();
 
-function renderAt(t) {
+async function renderAt(t) {
   camera.position.set(.35 * Math.sin(t * .17), .85 + .12 * Math.sin(t * .13), 12.5);
   camera.lookAt(0, .15, 0);
 
@@ -337,6 +352,8 @@ function renderAt(t) {
   if (before && before !== now) { before.material.opacity = 1; before.renderOrder = 1; }
   now.material.opacity = before ? fade : 1;
   now.renderOrder = 2;
+  const seeking = [FACE_TIMES[current][1], before && before !== now ? FACE_TIMES[current - 1][1] : null].map(name => name && seek(name, t)).filter(Boolean);
+  if (seeking.length) await Promise.all(seeking);
 
   // Keys.
   const k1 = placeRow(rows.triage, t, 15.6, 20.9, 2.0, -.5, 1.9, .62);
@@ -381,19 +398,46 @@ async function screenTexture(name) {
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return tex;
 }
+/** Video goes to WebGL through a canvas: a direct upload comes out black in headless Chrome. */
+const canvases = {};
+function paint(name) {
+  const c = canvases[name];
+  c.getContext("2d").drawImage(videos[name], 0, 0, c.width, c.height);
+  faces[name].material.map.needsUpdate = true;
+}
+function clipTexture(name) {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement("video");
+    Object.assign(video, { muted: true, playsInline: true, preload: "auto", crossOrigin: "anonymous", src: `/promo/clips/${name}.mp4` });
+    video.addEventListener("loadeddata", () => {
+      videos[name] = video;
+      const c = canvases[name] = document.createElement("canvas");
+      c.width = 1920; c.height = 1200;
+      c.getContext("2d").drawImage(video, 0, 0, c.width, c.height);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.generateMipmaps = false;
+      tex.minFilter = THREE.LinearFilter;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      tex.needsUpdate = true;
+      resolve(tex);
+    }, { once: true });
+    video.addEventListener("error", () => reject(new Error(`clip ${name} failed to load; run promo/record.mjs`)), { once: true });
+  });
+}
 await document.fonts.load("600 100px Geist");
-const textures = await Promise.all(FACES.map(screenTexture));
+const textures = await Promise.all(FACES.map(name => name === "inbox" ? screenTexture(name) : clipTexture(name)));
 FACES.forEach((name, i) => { faces[name].material.map = textures[i]; });
 for (const r of Object.values(rows)) for (const k of r.caps) k.glyphs.forEach((g, i) => { g.material.map = glyphTexture(k.label, i ? "#ffffff" : "#0c0c10"); });
 
 Object.assign(window, { renderAt, DURATION, LINES, CUES });
-renderAt(0);
+await renderAt(0);
 renderer.compile(scene, camera);
 if (!RENDER) {
   const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); $("frame").style.transform = `scale(${k})`; };
   addEventListener("resize", fit); fit();
   const start = performance.now();
-  const tick = now => { renderAt(((now - start) / 1000) % DURATION); requestAnimationFrame(tick); };
+  const tick = async now => { await renderAt(((now - start) / 1000) % DURATION); requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 }
 window.promoReady = true;
