@@ -1,14 +1,14 @@
 {
  "duration": 60,
  "voice": {
-  "id": "JBFqnCBsd6RMkjVDRZzb",
-  "name": "George",
+  "id": "9hb1f7xQcMLB90qbYSY3",
+  "name": "Noah",
   "model": "eleven_v4",
-  "stability": 0.6,
-  "similarity_boost": 0.75
+  "stability": 0.5,
+  "similarity_boost": 0.8
  },
  "music": {
-  "prompt": "Minimal, premium product film score for a calm software launch. Soft warm synth pads, gentle felt piano motif, a light pulse around 92 BPM, airy and optimistic, clean and modern, lots of space for a voiceover. Builds a little in the middle and resolves softly at the end. No vocals.",
+  "prompt": "Modern, premium product launch score. Opens tense and busy with a ticking, cluttered pulse for eight seconds, a short swell and drop at ten seconds, then a confident, bright and minimal groove with warm synths, plucked bass and crisp light percussion around 100 BPM. Lifts at fifty-two seconds and resolves cleanly at the end. No vocals.",
   "volume": 0.32
  },
  "sfx": {
@@ -18,7 +18,7 @@
    "volume": 0.55
   },
   "whoosh": {
-   "prompt": "A soft, airy whoosh of a light object gliding past, subtle and smooth",
+   "prompt": "A soft, airy whoosh of a light object swirling past, smooth and clean",
    "seconds": 1.0,
    "volume": 0.35
   },
@@ -33,9 +33,9 @@
    "volume": 0.45
   },
   "drop": {
-   "prompt": "A soft, muted thud of a small object landing gently on a padded surface",
-   "seconds": 0.6,
-   "volume": 0.45
+   "prompt": "Paper envelopes and letters falling onto a table and piling up, starting with a few soft drops and growing into a dense, rustling avalanche of paper",
+   "seconds": 7.5,
+   "volume": 0.5
   },
   "send": {
    "prompt": "A quick, light swoosh of a letter being sent away, bright and clean",
@@ -50,181 +50,193 @@
  },
  "lines": [
   {
-   "at": 1.2,
-   "text": "This is Slim.email."
+   "at": 0.5,
+   "text": "A hundred emails a day. Newsletters, receipts, alerts."
   },
   {
-   "at": 5.8,
-   "text": "Your mail lives on your computer. Everything opens instantly."
+   "at": 4.6,
+   "text": "And the one that matters is buried somewhere."
   },
   {
-   "at": 10.8,
-   "text": "A split inbox puts important mail first."
+   "at": 7.6,
+   "text": "Email shouldn't feel like this."
   },
   {
-   "at": 15.4,
+   "at": 10.7,
+   "text": "Meet Slim.email."
+  },
+  {
+   "at": 14.9,
+   "text": "Important mail comes first. The rest waits in its own tab."
+  },
+  {
+   "at": 19.6,
    "text": "Every action is one key. Done. Snooze. Undo."
   },
   {
-   "at": 21.4,
+   "at": 25.2,
    "text": "Command K runs anything, by name."
   },
   {
-   "at": 25.4,
-   "text": "Ask your inbox. On your Mac, or with your own key."
+   "at": 29.3,
+   "text": "Can't find it? Search by what you meant."
   },
   {
-   "at": 30.6,
-   "text": "Search finds what you meant, not just what you typed."
+   "at": 33.3,
+   "text": "Or just ask your inbox."
   },
   {
-   "at": 35.0,
-   "text": "And your calendar is built in."
+   "at": 37.9,
+   "text": "Your calendar is right there too."
   },
   {
-   "at": 41.6,
-   "text": "Changed your mind? Undo send brings it back."
+   "at": 43.6,
+   "text": "Sent it too soon? Take it back."
   },
   {
-   "at": 46.4,
-   "text": "No account. No telemetry. Nothing in between."
+   "at": 47.9,
+   "text": "No account. No telemetry. Your mail stays yours."
   },
   {
-   "at": 50.6,
-   "text": "Gmail, Outlook, iCloud, or any IMAP account."
+   "at": 52.0,
+   "text": "That's how you get to zero."
   },
   {
-   "at": 55.0,
+   "at": 55.4,
    "text": "Slim.email. Free for Mac, Windows and Linux."
   }
  ],
  "presses": [
   [
    "J",
-   16.6
+   20.4
   ],
   [
    "J",
-   17.1
+   20.9
   ],
   [
    "E",
-   17.8
+   21.6
   ],
   [
    "H",
-   18.5
+   22.3
   ],
   [
    "Z",
-   19.2
+   23.0
   ],
   [
    "⌘K",
-   22.0
+   26.0
   ],
   [
    "Z2",
-   43.2
+   44.9
   ]
  ],
  "cues": [
   {
-   "at": 0.2,
+   "at": 0.3,
    "sfx": "drop"
   },
   {
-   "at": 2.2,
-   "sfx": "flap"
-  },
-  {
-   "at": 3.0,
-   "sfx": "paper"
-  },
-  {
-   "at": 4.4,
+   "at": 9.8,
    "sfx": "whoosh"
   },
   {
-   "at": 16.6,
-   "sfx": "key"
+   "at": 10.7,
+   "sfx": "chime"
   },
   {
-   "at": 17.1,
-   "sfx": "key"
-  },
-  {
-   "at": 17.8,
-   "sfx": "key"
-  },
-  {
-   "at": 18.5,
-   "sfx": "key"
-  },
-  {
-   "at": 19.2,
-   "sfx": "key"
-  },
-  {
-   "at": 22.0,
-   "sfx": "key"
-  },
-  {
-   "at": 37.2,
-   "sfx": "whoosh"
-  },
-  {
-   "at": 39.6,
-   "sfx": "paper"
-  },
-  {
-   "at": 40.5,
+   "at": 12.2,
    "sfx": "flap"
   },
   {
-   "at": 41.8,
+   "at": 12.6,
+   "sfx": "paper"
+  },
+  {
+   "at": 13.6,
+   "sfx": "whoosh"
+  },
+  {
+   "at": 20.4,
+   "sfx": "key"
+  },
+  {
+   "at": 20.9,
+   "sfx": "key"
+  },
+  {
+   "at": 21.6,
+   "sfx": "key"
+  },
+  {
+   "at": 22.3,
+   "sfx": "key"
+  },
+  {
+   "at": 23.0,
+   "sfx": "key"
+  },
+  {
+   "at": 26.0,
+   "sfx": "key"
+  },
+  {
+   "at": 40.6,
+   "sfx": "whoosh"
+  },
+  {
+   "at": 42.2,
+   "sfx": "paper"
+  },
+  {
+   "at": 42.9,
+   "sfx": "flap"
+  },
+  {
+   "at": 43.7,
    "sfx": "send"
   },
   {
-   "at": 43.2,
+   "at": 44.9,
    "sfx": "key"
   },
   {
-   "at": 43.35,
+   "at": 45.0,
    "sfx": "whoosh"
   },
   {
-   "at": 54.8,
+   "at": 53.6,
    "sfx": "chime"
   }
  ],
  "clips": [
   {
-   "at": 5.9,
-   "name": "open"
-  },
-  {
-   "at": 10.3,
+   "at": 14.6,
    "name": "tabs"
   },
   {
-   "at": 15.4,
+   "at": 19.2,
    "name": "triage"
   },
   {
-   "at": 20.8,
+   "at": 24.8,
    "name": "command"
   },
   {
-   "at": 25.2,
-   "name": "ask"
-  },
-  {
-   "at": 30.2,
+   "at": 29.0,
    "name": "search"
   },
   {
-   "at": 34.6,
+   "at": 33.0,
+   "name": "ask"
+  },
+  {
+   "at": 37.6,
    "name": "calendar"
   }
  ]

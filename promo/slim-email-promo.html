@@ -4,11 +4,12 @@
 <meta charset="utf-8" />
 <title>Slim.email promo</title>
 <!--
-  A one minute promo for Slim.email, drawn in WebGL with three.js. A violet envelope opens, the app slides out as the
-  letter and walks through every feature, then goes home and the envelope does an undo send.
+  A one minute promo for Slim.email, drawn in WebGL with three.js, told as a problem and its answers:
+  a heap of mail piles up, collapses into one violet envelope, and the app comes out of it to answer each problem with a
+  recording of the real app. It ends at inbox zero.
   Run it through Vite (pnpm dev, then /promo/slim-email-promo.html) to watch it loop, or render it with promo/render.mjs,
-  which steps the timeline through window.renderAt(seconds). window.CUES lists the sound effects and window.LINES the
-  voiceover, with their times, for promo/audio.mjs.
+  which steps the timeline through window.renderAt(seconds). promo/script.json holds the voiceover, key presses, sound
+  cues and clip times; promo/audio.mjs reads the same file.
 -->
 <style>
   @font-face { font-family: "Geist"; src: url("/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
@@ -23,13 +24,19 @@
   #fog { position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: linear-gradient(to top, #eeeef1 0%, rgba(240,240,243,.92) 42%, rgba(244,244,247,0) 100%); pointer-events: none; }
   .line { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; will-change: opacity, transform; }
   .beat { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; opacity: 0; will-change: opacity, transform; }
-  .beat h2 { font-size: 56px; font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
-  .beat p { margin: 14px auto 0; max-width: 1200px; font-size: 28px; color: var(--muted); letter-spacing: -.01em; }
+  .beat .q { margin-bottom: 12px; font-size: 30px; color: var(--muted); letter-spacing: -.015em; }
+  .beat h2 { font-size: 60px; font-weight: 500; letter-spacing: -.04em; line-height: 1.1; }
+  .beat p { margin: 14px auto 0; max-width: 1200px; font-size: 27px; color: var(--muted); letter-spacing: -.01em; }
+  .big { bottom: 120px; }
+  .big h2 { font-size: 84px; font-weight: 600; letter-spacing: -.05em; }
+  #count { position: absolute; left: 0; right: 0; top: 70px; text-align: center; opacity: 0; }
+  #count b { display: block; font-size: 150px; font-weight: 600; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+  #count span { display: block; margin-top: 8px; font-size: 30px; color: var(--muted); letter-spacing: -.01em; }
   .word { bottom: 150px; font-size: 104px; font-weight: 600; letter-spacing: -.05em; line-height: 1; }
   .sub { font-size: 32px; color: var(--muted); letter-spacing: -.015em; }
   .fine { bottom: 46px; font-size: 22px; color: var(--muted); }
   .fine b { font-weight: 500; color: var(--ink); }
-  #chips { position: absolute; left: 0; right: 0; bottom: 250px; display: flex; justify-content: center; gap: 18px; }
+  #chips { position: absolute; left: 0; right: 0; bottom: 300px; display: flex; justify-content: center; gap: 18px; }
   .chip { padding: 16px 30px; border-radius: 999px; border: 1px solid var(--line); background: #fff; box-shadow: 0 12px 30px rgba(30,24,60,.08); font-size: 30px; font-weight: 500; letter-spacing: -.02em; opacity: 0; }
 </style>
 </head>
@@ -37,20 +44,22 @@
 <div id="frame">
   <canvas id="gl" width="1920" height="1080"></canvas>
   <div id="fog"></div>
-  <div id="wordIn" class="line word">Slim.email</div>
-  <div class="beat" data-in="5.9" data-out="9.9"><h2>Your mail, on your computer.</h2><p>Every email opens instantly, even offline.</p></div>
-  <div class="beat" data-in="10.3" data-out="14.8"><h2>A split inbox.</h2><p>Important mail comes first. Rules keep newsletters and receipts in their own tabs.</p></div>
-  <div class="beat" data-in="15.4" data-out="20.6"><h2>One key for every action.</h2><p>J and K to move. E for done, H to snooze, Z to undo.</p></div>
-  <div class="beat" data-in="21.0" data-out="24.9"><h2>⌘K runs anything.</h2><p>Type the name of any action, view or setting.</p></div>
-  <div class="beat" data-in="25.3" data-out="30.0"><h2>Ask your inbox.</h2><p>Answers link to the emails they came from. Apple Intelligence on a Mac, or your own key.</p></div>
-  <div class="beat" data-in="30.4" data-out="34.4"><h2>Find it by meaning.</h2><p>Type what you remember. The search model runs on your computer.</p></div>
-  <div class="beat" data-in="34.8" data-out="38.6"><h2>A calendar, built in.</h2><p>Invites become events, and it syncs both ways.</p></div>
-  <div class="beat" data-in="41.4" data-out="46.0"><h2>Undo send. Send later.</h2><p>Mail waits a moment before it leaves, so you can take it back.</p></div>
-  <div class="beat" data-in="46.4" data-out="50.2"><h2>No account. No telemetry.</h2><p>It talks to your mail provider directly, with nothing in between.</p></div>
-  <div class="beat" data-in="50.6" data-out="54.6"><h2>Works with the mail you have.</h2><p>Every account in one place, each with its own color.</p></div>
-  <div id="chips"><span class="chip">Gmail</span><span class="chip">Microsoft 365</span><span class="chip">iCloud</span><span class="chip">Fastmail</span><span class="chip">Any IMAP</span></div>
+  <div id="count"><b>0</b><span>unread</span></div>
+  <div class="beat big" data-in="7.4" data-out="10.0"><h2>Email shouldn't feel like this.</h2></div>
+  <div id="wordIn" class="line word" style="bottom:140px">Slim.email</div>
+  <div id="subIn" class="line sub" style="bottom:86px">The mail app that keeps your inbox small.</div>
+  <div class="beat" data-in="14.8" data-out="19.0"><div class="q">Important mail gets buried.</div><h2>A split inbox puts it first.</h2></div>
+  <div class="beat" data-in="19.4" data-out="24.6"><div class="q">Clicking through mail takes forever.</div><h2>One key for every action.</h2></div>
+  <div class="beat" data-in="25.0" data-out="28.8"><div class="q">Hunting through menus?</div><h2>⌘K runs anything.</h2></div>
+  <div class="beat" data-in="29.2" data-out="32.8"><div class="q">Can't find that email?</div><h2>Search by meaning.</h2></div>
+  <div class="beat" data-in="33.2" data-out="37.4"><div class="q">Too much to read?</div><h2>Ask your inbox.</h2><p>Apple Intelligence on a Mac, or your own key.</p></div>
+  <div class="beat" data-in="37.8" data-out="41.0"><div class="q">Jumping between apps for meetings?</div><h2>Your calendar, built in.</h2></div>
+  <div class="beat" data-in="43.4" data-out="47.6"><div class="q">Sent it too soon?</div><h2>Undo send.</h2><p>Or schedule it for later.</p></div>
+  <div class="beat" data-in="47.8" data-out="51.6"><div class="q">Who else reads your mail?</div><h2>No account. No telemetry.</h2><p>Your mail stays on your computer.</p></div>
+  <div id="chips"><span class="chip">Gmail</span><span class="chip">Outlook</span><span class="chip">iCloud</span><span class="chip">Fastmail</span><span class="chip">Any IMAP</span></div>
+  <div class="beat big" data-in="53.4" data-out="55.2"><h2>Inbox zero.</h2></div>
   <div id="wordOut" class="line word" style="bottom:196px">Slim.email</div>
-  <div id="subOut" class="line sub" style="bottom:132px">Free for Mac, Windows and Linux, in five languages.</div>
+  <div id="subOut" class="line sub" style="bottom:132px">Free for Mac, Windows and Linux.</div>
   <div id="fineOut" class="line fine"><b>slim.email</b>&nbsp;&nbsp;·&nbsp;&nbsp;Formerly Comail</div>
 </div>
 
@@ -58,13 +67,13 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-// Voiceover lines, key presses and sound cues, with their times; promo/audio.mjs reads the same file.
+// Voiceover lines, key presses, sound cues and clip times; promo/audio.mjs reads the same file.
 import script from "./script.json";
 
 const DURATION = script.duration;
 const RENDER = new URLSearchParams(location.search).has("render");
-
 const { lines: LINES, cues: CUES, presses: PRESSES } = script;
+const UNREAD = 1284;
 
 // ── Timing helpers ────────────────────────────────────────────────────────────
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -72,7 +81,9 @@ const p = (t, s, e) => clamp((t - s) / (e - s));
 const out3 = x => 1 - Math.pow(1 - x, 3);
 const out5 = x => 1 - Math.pow(1 - x, 5);
 const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const in2 = x => x * x;
 const in3 = x => x * x * x;
+const outBack = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const lerp = (a, b, x) => a + (b - a) * x;
 const env = (t, s, e, fade = .6) => Math.min(out3(p(t, s, s + fade)), 1 - inOut(p(t, e - fade, e)));
 /** Keyframes [time, {values}]: holds before the first and after the last, eases between neighbours. */
@@ -91,6 +102,10 @@ function track(keys) {
     }
     return keys[keys.length - 1][1];
   };
+}
+/** The same "random" numbers every run, so every render is identical. */
+function seeded(seed) {
+  return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
 }
 
 // ── Renderer, studio light ────────────────────────────────────────────────────
@@ -113,6 +128,69 @@ const camera = new THREE.PerspectiveCamera(28, 1920 / 1080, .1, 100);
 const violet = new THREE.MeshPhysicalMaterial({ color: 0x6a3cf5, roughness: .3, clearcoat: 1, clearcoatRoughness: .1, sheen: .5, sheenColor: 0xc4b2ff, sheenRoughness: .5 });
 const violetLight = new THREE.MeshPhysicalMaterial({ color: 0x7d55ff, roughness: .28, clearcoat: 1, clearcoatRoughness: .08 });
 const paper = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .5, clearcoat: .3 });
+
+// ── The heap: plain mail that piles up, then collapses into the one envelope ──
+const FLOOR = -2.05;
+const PILE = 170;
+const pileBody = new THREE.InstancedMesh(new RoundedBoxGeometry(1.4, .92, .05, 3, .025), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .55, clearcoat: .2 }), PILE);
+const flapTri = new THREE.Shape();
+flapTri.moveTo(-.67, .44); flapTri.lineTo(.67, .44); flapTri.lineTo(0, -.04); flapTri.closePath();
+const flapGeo = new THREE.ShapeGeometry(flapTri);
+flapGeo.translate(0, 0, .027);
+const pileFlap = new THREE.InstancedMesh(flapGeo, new THREE.MeshStandardMaterial({ color: 0xe6e6ee, roughness: .6, side: THREE.DoubleSide }), PILE);
+scene.add(pileBody, pileFlap);
+const tints = [0xffffff, 0xfbfbfd, 0xf3f3f7, 0xfff9ef, 0xf0f5ff];
+const rand = seeded(7);
+const gauss = () => (rand() + rand() + rand() - 1.5) / 1.5;
+const pile = Array.from({ length: PILE }, (_, i) => {
+  const order = i / PILE;
+  const x = clamp(gauss() * 3.4, -5.2, 5.2);
+  const height = 1.9 * Math.exp(-(x * x) / (2 * 1.9 * 1.9)) * (.25 + .75 * order);
+  const tint = new THREE.Color(tints[Math.floor(rand() * tints.length)]);
+  pileBody.setColorAt(i, tint);
+  return {
+    drop: .3 + 6.2 * Math.pow(order, .85) + rand() * .15,
+    from: new THREE.Vector3(x + (rand() - .5) * 1.5, 6.5 + rand() * 2.5, -1 + (rand() - .5) * 2),
+    to: new THREE.Vector3(x, FLOOR + .06 + height + rand() * .15, -1.1 + gauss() * 1.1),
+    rot: new THREE.Euler(-Math.PI / 2 + .25 + (rand() - .5) * .5, (rand() - .5) * .5, (rand() - .5) * 2.6),
+    spin: (rand() - .5) * 8,
+    phase: rand() * 10,
+  };
+});
+const dummy = new THREE.Object3D();
+const HEART = new THREE.Vector3(0, .3, 0);
+function placePile(t) {
+  const shake = env(t, 7.4, 9.9, .4);
+  const pull = in3(p(t, 9.6, 10.75));
+  let shown = 0;
+  pile.forEach((m, i) => {
+    const fall = p(t, m.drop, m.drop + .6);
+    if (fall <= 0 || pull >= 1) { dummy.scale.setScalar(0); dummy.updateMatrix(); pileBody.setMatrixAt(i, dummy.matrix); pileFlap.setMatrixAt(i, dummy.matrix); return; }
+    shown++;
+    // Falls with gravity, lands with a small settle.
+    const g = in2(fall);
+    const settle = fall >= 1 ? .04 * Math.exp(-(t - m.drop - .6) * 9) * Math.sin((t - m.drop - .6) * 30) : 0;
+    dummy.position.lerpVectors(m.from, m.to, g);
+    dummy.position.y += settle;
+    // The heap trembles, then everything is pulled into the middle in a swirl.
+    dummy.position.x += shake * .035 * Math.sin(t * 47 + m.phase);
+    dummy.position.y += shake * .03 * Math.sin(t * 53 + m.phase * 2);
+    const swirl = pull * 3.2;
+    const dx = dummy.position.x, dz = dummy.position.z;
+    dummy.position.x = lerp(dx * Math.cos(swirl) - dz * Math.sin(swirl), HEART.x, pull);
+    dummy.position.z = lerp(dx * Math.sin(swirl) + dz * Math.cos(swirl), HEART.z, pull);
+    dummy.position.y = lerp(dummy.position.y, HEART.y, pull);
+    dummy.rotation.set(lerp(-.2, m.rot.x, g) + m.spin * (1 - g) * .3 + pull * 6, m.rot.y + pull * 4, m.rot.z);
+    dummy.scale.setScalar(1 - pull);
+    dummy.updateMatrix();
+    pileBody.setMatrixAt(i, dummy.matrix);
+    pileFlap.setMatrixAt(i, dummy.matrix);
+  });
+  pileBody.instanceMatrix.needsUpdate = true;
+  pileFlap.instanceMatrix.needsUpdate = true;
+  pileBody.visible = pileFlap.visible = shown > 0;
+  return shown / PILE;
+}
 
 // ── The envelope ──────────────────────────────────────────────────────────────
 const W = 3.2, H = 2.1, D = .26;
@@ -168,8 +246,14 @@ FACES.forEach((name, i) => {
   faces[name] = mesh;
 });
 /** What the screen shows when; each fades in over the one before it. */
-const FACE_TIMES = [[0, "inbox"], ...CLIPS.map(clip => [clip.at, clip.name]), [37.6, "inbox"]];
-const videos = {};
+const FACE_TIMES = [[0, "inbox"], ...CLIPS.map(clip => [clip.at, clip.name]), [40.8, "inbox"]];
+const videos = {}, canvases = {};
+/** Video goes to WebGL through a canvas: a direct upload comes out black in headless Chrome. */
+function paint(name) {
+  const c = canvases[name];
+  c.getContext("2d").drawImage(videos[name], 0, 0, c.width, c.height);
+  faces[name].material.map.needsUpdate = true;
+}
 /** Puts a clip at its moment in the film and waits until that frame is ready. */
 function seek(name, t) {
   const video = videos[name];
@@ -206,7 +290,7 @@ function keyRow(defs) {
     g.position.x = x;
     const mat = paper.clone();
     g.add(new THREE.Mesh(new RoundedBoxGeometry(width, 1.1, .56, 6, .2), mat));
-    const glyphs = ["#0c0c10", "#ffffff"].map((color, i) => {
+    const glyphs = [0, 1].map(i => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, opacity: i ? 0 : 1, depthWrite: false }));
       m.position.z = .285;
       g.add(m);
@@ -239,7 +323,7 @@ function pressRow(row, t) {
 }
 /** A row drops in, tilted toward the camera, and falls away. Returns how present it is (0 to 1). */
 function placeRow(row, t, s, e, x, y, z, scale) {
-  const kIn = out5(p(t, s, s + 1.2)), kOut = in3(p(t, e - .7, e));
+  const kIn = out5(p(t, s, s + 1.0)), kOut = in3(p(t, e - .6, e));
   row.group.position.set(x, lerp(4.5, y, kIn) - 5.5 * kOut, z);
   row.group.rotation.set(-.95 + .25 * (1 - kIn), -.06 * Math.sign(x) + .05 * Math.sin(t * .6), .03);
   row.group.scale.setScalar(scale);
@@ -258,14 +342,13 @@ const shadowTex = (() => {
   g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(c);
 })();
-const FLOOR = -2.05;
 const makeShadow = () => {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }));
   m.rotation.x = -Math.PI / 2;
   scene.add(m);
   return m;
 };
-const shadows = { envelope: makeShadow(), screen: makeShadow(), keys: makeShadow() };
+const shadows = { pile: makeShadow(), envelope: makeShadow(), screen: makeShadow(), keys: makeShadow() };
 function placeShadow(shadow, x, z, height, width, depth, strength) {
   const lift = clamp((height - FLOOR) / 6);
   shadow.position.set(x, FLOOR, z);
@@ -277,28 +360,28 @@ function placeShadow(shadow, x, z, height, width, depth, strength) {
 // ── Text ──────────────────────────────────────────────────────────────────────
 const $ = id => document.getElementById(id);
 function text(el, t, s, e, rise = 26) {
-  el.style.opacity = env(t, s, e, .6);
-  el.style.transform = `translateY(${lerp(rise, 0, out3(p(t, s, s + .9)))}px)`;
+  el.style.opacity = env(t, s, e, .5);
+  el.style.transform = `translateY(${lerp(rise, 0, out3(p(t, s, s + .8)))}px)`;
 }
 const beats = [...document.querySelectorAll(".beat")].map(el => ({ el, s: +el.dataset.in, e: +el.dataset.out }));
 const chips = [...document.querySelectorAll(".chip")];
+const number = new Intl.NumberFormat("en-US");
 
 // ── Where the screen sits while it's out of the envelope ──────────────────────
 const hero = track([
-  [6.4, { x: 0, y: .42, z: 0, rx: .06, ry: 0, s: 1 }],
-  [9.9, { x: 0, y: .42, z: 0, rx: .06, ry: -.08, s: 1 }],
-  [11.2, { x: 0, y: -.55, z: 2.4, rx: .12, ry: .06, s: 1 }],      // close in on the inbox tabs
-  [14.6, { x: .25, y: -.55, z: 2.4, rx: .1, ry: -.06, s: 1 }],
-  [15.8, { x: -1.05, y: .82, z: -1.1, rx: .05, ry: .34, s: 1 }],  // aside for the triage keys
-  [20.4, { x: -1.05, y: .82, z: -1.1, rx: .05, ry: .3, s: 1 }],
-  [21.3, { x: -1.0, y: .8, z: -1.0, rx: .05, ry: .3, s: 1 }],      // beside the ⌘K key
-  [24.8, { x: -1.0, y: .8, z: -1.0, rx: .05, ry: .24, s: 1 }],
-  [25.8, { x: 0, y: .42, z: 0, rx: .04, ry: -.14, s: 1 }],
-  [29.8, { x: 0, y: .42, z: 0, rx: .04, ry: .1, s: 1 }],
-  [30.8, { x: .1, y: .42, z: .3, rx: .05, ry: -.1, s: 1 }],
-  [34.2, { x: .1, y: .42, z: .3, rx: .05, ry: .06, s: 1 }],
-  [35.2, { x: -.1, y: .42, z: 0, rx: .06, ry: .14, s: 1 }],
-  [38.2, { x: -.1, y: .42, z: 0, rx: .06, ry: 0, s: 1 }],
+  [15.2, { x: 0, y: .42, z: 0, rx: .06, ry: 0 }],
+  [16.0, { x: 0, y: .4, z: 1.7, rx: .1, ry: .06 }],    // close in on the inbox tabs
+  [18.8, { x: .25, y: .4, z: 1.7, rx: .08, ry: -.06 }],
+  [19.7, { x: -1.05, y: .82, z: -1.1, rx: .05, ry: .34 }], // aside for the triage keys
+  [24.4, { x: -1.05, y: .82, z: -1.1, rx: .05, ry: .3 }],
+  [25.2, { x: -1.0, y: .8, z: -1.0, rx: .05, ry: .3 }],     // beside the ⌘K key
+  [28.6, { x: -1.0, y: .8, z: -1.0, rx: .05, ry: .24 }],
+  [29.4, { x: 0, y: .3, z: .9, rx: .04, ry: -.12 }],
+  [32.8, { x: 0, y: .3, z: .9, rx: .04, ry: .1 }],
+  [33.4, { x: .1, y: .42, z: .3, rx: .05, ry: -.1 }],
+  [37.2, { x: .1, y: .42, z: .3, rx: .05, ry: .06 }],
+  [38.0, { x: -.1, y: .42, z: 0, rx: .06, ry: .14 }],
+  [40.6, { x: -.1, y: .42, z: 0, rx: .06, ry: 0 }],
 ]);
 
 // ── The timeline ──────────────────────────────────────────────────────────────
@@ -306,31 +389,38 @@ const tmpPos = new THREE.Vector3(), tmpQuat = new THREE.Quaternion(), tmpScale =
 const heroQuat = new THREE.Quaternion(), euler = new THREE.Euler();
 
 async function renderAt(t) {
-  camera.position.set(.35 * Math.sin(t * .17), .85 + .12 * Math.sin(t * .13), 12.5);
-  camera.lookAt(0, .15, 0);
+  // Camera: wide on the heap, pushes in as the envelope arrives, then drifts.
+  const push = inOut(p(t, 8.5, 11.5));
+  camera.position.set(.35 * Math.sin(t * .17) + lerp(-.6, 0, push), lerp(3.4, .85, push) + .12 * Math.sin(t * .13), lerp(11.5 + 1.5 * p(t, 0, 7), 12.5, push));
+  camera.lookAt(0, lerp(-.9, .15, push), 0);
 
-  // Envelope: drops in and opens; leaves (backward) while the app is out; comes back from behind for the letter.
-  const enter = out5(p(t, .15, 2.0)), leave = in3(p(t, 5.0, 6.1)), back = out5(p(t, 37.4, 39.0));
+  // The heap.
+  const heap = placePile(t);
+  placeShadow(shadows.pile, 0, -1.1, FLOOR, 11 * heap, 4, .5 * heap * (1 - p(t, 9.6, 10.6)));
+
+  // Envelope: pops out of the collapse, opens; leaves (backward) while the app is out; comes back for the letter.
+  const born = outBack(p(t, 10.55, 11.35));
+  const leave = in3(p(t, 13.9, 14.9)), back = out5(p(t, 40.2, 41.8));
   const away = leave * (1 - back);
-  // Undo send: it flies off to the right and comes back when Z is pressed.
-  const sent = in3(p(t, 41.8, 42.5)) * (1 - out5(p(t, 43.35, 44.4)));
-  // It rises to make room for the account chips.
-  const lift = inOut(p(t, 50.2, 51.0)) * (1 - inOut(p(t, 54.4, 55.2)));
-  envelope.position.set(10 * sent, lerp(3.6, .3, enter) - 6.2 * away + .75 * lift + .06 * Math.sin(t * 1.1), -2.5 * away - 1.5 * lift);
+  const sent = in3(p(t, 43.7, 44.3)) * (1 - out5(p(t, 45.0, 45.9)));
+  const lift = inOut(p(t, 47.8, 48.6)) * (1 - inOut(p(t, 51.4, 52.0)));
+  const hop = p(t, 53.4, 54.4);
+  envelope.scale.setScalar(Math.max(born, .0001));
+  envelope.position.set(10 * sent, .3 - 6.2 * away + .75 * lift + .7 * Math.sin(Math.PI * hop) + .06 * Math.sin(t * 1.1), -2.5 * away - 1.5 * lift);
   envelope.rotation.set(
-    lerp(-.7, .12, enter) + .2 * away + .04 * Math.sin(t * .8),
-    lerp(-1.6, 0, enter) + .32 * Math.sin(t * .45) + .25 * away + .6 * sent,
-    lerp(.25, 0, enter) + .05 * Math.sin(t * .6) - .35 * sent);
-  envelope.visible = away < .999 && sent < .999;
-  const open = inOut(p(t, 2.3, 3.4)) * (1 - inOut(p(t, 40.5, 41.3)));
+    .12 + .2 * away + .04 * Math.sin(t * .8) + (1 - born) * .8,
+    .32 * Math.sin(t * .45) + .25 * away + .6 * sent + Math.PI * 2 * inOut(hop) + (1 - p(t, 10.55, 11.6)) * 2.4,
+    .05 * Math.sin(t * .6) - .35 * sent);
+  envelope.visible = t > 10.55 && away < .999 && sent < .999;
+  const open = inOut(p(t, 12.2, 12.9)) * (1 - inOut(p(t, 42.9, 43.5)));
   flapPivot.rotation.x = -Math.PI * open;
 
   // Letter rises out, and sinks back in.
-  const rise = inOut(p(t, 3.1, 4.6)) * (1 - inOut(p(t, 39.6, 40.5)));
+  const rise = inOut(p(t, 12.6, 13.6)) * (1 - inOut(p(t, 42.2, 42.9)));
   anchor.position.set(0, 1.72 * rise, 0);
 
   // The screen between the envelope (0) and its place in the frame (1).
-  const fly = inOut(p(t, 4.4, 6.4)) * (1 - inOut(p(t, 37.8, 39.6)));
+  const fly = inOut(p(t, 13.6, 15.2)) * (1 - inOut(p(t, 40.6, 42.2)));
   envelope.updateMatrixWorld(true);
   anchor.matrixWorld.decompose(tmpPos, tmpQuat, tmpScale);
   const h = hero(t);
@@ -339,14 +429,14 @@ async function renderAt(t) {
   heroQuat.setFromEuler(euler);
   screen.position.set(lerp(tmpPos.x, h.x, fly), lerp(tmpPos.y, h.y, fly), lerp(tmpPos.z, h.z, fly) + 1.2 * Math.sin(Math.PI * fly));
   screen.quaternion.copy(tmpQuat).slerp(heroQuat, fly);
-  screen.scale.setScalar(lerp(LETTER_SCALE, h.s, fly));
-  screen.rotateY(.5 * Math.sin(Math.PI * fly) * (t < 20 ? 1 : -1));
+  screen.scale.setScalar(lerp(LETTER_SCALE * born, 1, fly));
+  screen.rotateY(.5 * Math.sin(Math.PI * fly) * (t < 25 ? 1 : -1));
   screen.visible = rise > .001 || fly > .001;
 
-  // Screenshots: the current one fades in over the one before it.
+  // What the screen shows: the current clip fades in over the one before it.
   let current = 0;
   FACE_TIMES.forEach(([at], i) => { if (t >= at) current = i; });
-  const fade = p(t, FACE_TIMES[current][0], FACE_TIMES[current][0] + .45);
+  const fade = p(t, FACE_TIMES[current][0], FACE_TIMES[current][0] + .4);
   for (const name of FACES) { faces[name].material.opacity = 0; faces[name].renderOrder = 0; }
   const now = faces[FACE_TIMES[current][1]], before = current > 0 ? faces[FACE_TIMES[current - 1][1]] : null;
   if (before && before !== now) { before.material.opacity = 1; before.renderOrder = 1; }
@@ -356,27 +446,36 @@ async function renderAt(t) {
   if (seeking.length) await Promise.all(seeking);
 
   // Keys.
-  const k1 = placeRow(rows.triage, t, 15.6, 20.9, 2.0, -.5, 1.9, .62);
-  const k2 = placeRow(rows.command, t, 20.9, 24.9, 3.2, -.35, 1.9, .8);
-  const k3 = placeRow(rows.undo, t, 42.3, 45.8, -3.3, -.35, 1.6, .8);
+  const k1 = placeRow(rows.triage, t, 19.4, 24.6, 2.0, -.5, 1.9, .62);
+  const k2 = placeRow(rows.command, t, 24.9, 28.8, 3.2, -.35, 1.9, .8);
+  const k3 = placeRow(rows.undo, t, 44.0, 47.5, -3.3, -.35, 1.6, .8);
 
   // Shadows.
-  placeShadow(shadows.envelope, envelope.position.x, envelope.position.z, envelope.position.y - H / 2, 4.6, 1.5, .55 * (1 - away) * (1 - sent));
+  placeShadow(shadows.envelope, envelope.position.x, envelope.position.z, envelope.position.y - H / 2 * born, 4.6 * born, 1.5, .55 * (1 - away) * (1 - sent) * (t > 10.55 ? 1 : 0));
   placeShadow(shadows.screen, screen.position.x, screen.position.z, screen.position.y - SH / 2 * screen.scale.x, 7.5 * screen.scale.x, 1.7, .5 * fly);
   const [row, presence, width] = k1 ? [rows.triage, k1, 4.6] : k2 ? [rows.command, k2, 1.6] : [rows.undo, k3, 1.2];
   placeShadow(shadows.keys, row.group.position.x, row.group.position.z, row.group.position.y - .5, width, 1.2, .45 * presence);
 
+  // The unread count: climbs with the heap, and runs back to zero near the end.
+  const up = out3(p(t, .3, 7.0)), down = inOut(p(t, 52.0, 53.3));
+  const count = Math.round(UNREAD * up * (1 - down));
+  $("count").querySelector("b").textContent = number.format(count);
+  const countOn = Math.max(env(t, .3, 9.8, .5), env(t, 51.8, 53.6, .4));
+  $("count").style.opacity = countOn;
+  $("count").style.transform = `scale(${1 + .04 * Math.sin(Math.min(t, 7) * 9) * (t < 7 ? 1 : 0)})`;
+
   // Words.
-  text($("wordIn"), t, 1.0, 4.8);
+  text($("wordIn"), t, 11.0, 14.0);
+  text($("subIn"), t, 11.4, 14.0);
   for (const b of beats) text(b.el, t, b.s, b.e);
   chips.forEach((chip, i) => {
-    const s = 51.0 + i * .14;
-    chip.style.opacity = env(t, s, 54.6, .45);
-    chip.style.transform = `translateY(${lerp(30, 0, out3(p(t, s, s + .6)))}px)`;
+    const s = 48.4 + i * .12;
+    chip.style.opacity = env(t, s, 51.6, .4);
+    chip.style.transform = `translateY(${lerp(30, 0, out3(p(t, s, s + .5)))}px)`;
   });
-  text($("wordOut"), t, 55.0, DURATION + 1);
-  text($("subOut"), t, 55.5, DURATION + 1);
-  text($("fineOut"), t, 56.0, DURATION + 1);
+  text($("wordOut"), t, 55.2, DURATION + 1);
+  text($("subOut"), t, 55.7, DURATION + 1);
+  text($("fineOut"), t, 56.2, DURATION + 1);
   $("frame").style.opacity = 1 - p(t, DURATION - .5, DURATION);
 
   renderer.render(scene, camera);
@@ -384,7 +483,6 @@ async function renderAt(t) {
 
 // ── Start ─────────────────────────────────────────────────────────────────────
 const loadImage = url => new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = url; });
-/** Every screenshot drawn onto a 16:10 card, so a squarer one (Ask AI) sits centred on white. */
 async function screenTexture(name) {
   const img = await loadImage(`/screens/${name}-light.webp`);
   const c = document.createElement("canvas");
@@ -397,13 +495,6 @@ async function screenTexture(name) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return tex;
-}
-/** Video goes to WebGL through a canvas: a direct upload comes out black in headless Chrome. */
-const canvases = {};
-function paint(name) {
-  const c = canvases[name];
-  c.getContext("2d").drawImage(videos[name], 0, 0, c.width, c.height);
-  faces[name].material.map.needsUpdate = true;
 }
 function clipTexture(name) {
   return new Promise((resolve, reject) => {
@@ -419,7 +510,6 @@ function clipTexture(name) {
       tex.generateMipmaps = false;
       tex.minFilter = THREE.LinearFilter;
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      tex.needsUpdate = true;
       resolve(tex);
     }, { once: true });
     video.addEventListener("error", () => reject(new Error(`clip ${name} failed to load; run promo/record.mjs`)), { once: true });
