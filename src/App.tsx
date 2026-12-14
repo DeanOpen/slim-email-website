@@ -36,6 +36,10 @@ const number = new Intl.NumberFormat("en-US");
 const month = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const since = (iso: string | null) => (iso ? `Since ${month.format(new Date(iso))}` : "And counting");
 
+/** The rename happens on 31 December 2026: until then the pill announces it, after that it states it. */
+const RENAME_DAY = Date.UTC(2026, 11, 31);
+const renameLabel = (now = Date.now()) => now >= RENAME_DAY ? "Comail is now Slim.email" : "Comail becomes Slim.email on December 31";
+
 export default function App() {
   const stats = useStats();
   const [platform, setPlatform] = useState<Platform>("mac");
@@ -50,7 +54,7 @@ export default function App() {
       <Header />
       <main>
         <HeroSlim
-          announcement={{ label: "Comail is now Slim.email", href: "#faq" }}
+          announcement={{ label: renameLabel(), href: "#faq" }}
           primaryAction={download}
           secondaryAction={{ label: "Take the tour", href: "#screens" }}
           downloads={stats.downloads}
