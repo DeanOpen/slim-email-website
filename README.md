@@ -19,6 +19,10 @@ The stats band and the hero show real numbers from GitHub: installer downloads s
 - On Cloudflare, the Worker in `worker/index.ts` answers `/api/stats` with fresh numbers, cached for an hour, and the page swaps them in.
 - Optional: `pnpm wrangler secret put GITHUB_TOKEN` (a read-only token) so the GitHub rate limit isn't shared with other sites.
 
+## What's new page
+
+`/changelog/` (its own entry, `changelog/index.html`) lists every release from the app's CHANGELOG.md, filterable by New, Improved and Fixed. `pnpm build` fetches and parses the changelog into `src/site/changelog.json` (`shared/changelog.ts`), so a deploy after each release picks it up. `pnpm data` refreshes both snapshots without building.
+
 ## Deploy to Cloudflare
 
 Either way serves the static `dist/` folder.

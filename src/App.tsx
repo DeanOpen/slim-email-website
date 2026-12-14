@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
-import { SiteHeader } from "@/components/arc/blocks/site-header/site-header";
 import { StatsBand } from "@/components/arc/blocks/stats-band/stats-band";
 import { FeatureBento } from "@/components/arc/blocks/feature-bento/feature-bento";
 import { FaqSection } from "@/components/arc/blocks/faq-section/faq-section";
 import { CtaSection } from "@/components/arc/blocks/cta-section/cta-section";
-import { SiteFooter } from "@/components/arc/blocks/site-footer/site-footer";
-import { Logo } from "@/site/Logo";
+import { Footer, Header } from "@/site/Chrome";
 import { detectPlatform, links, platforms, type Platform } from "@/site/links";
 import { AiSection, DownloadCard, Keyboard, Screens, WorksWith } from "@/site/sections";
 import { ComparisonTable } from "@/components/arc/blocks/comparison-table/comparison-table";
@@ -14,8 +12,6 @@ import { useStats } from "@/site/useStats";
 import { SitePalette } from "@/site/SitePalette";
 import { SearchVisual, SplitInboxVisual, UndoSendVisual } from "@/site/visuals";
 import styles from "@/site/site.module.css";
-
-const brand = { name: "Slim.email", href: "#top", mark: <Logo className={styles.mark} /> };
 
 const features = [
   { id: "split", title: "A split inbox that sorts itself", description: "Important mail gets its own tab. Newsletters, receipts and alerts wait in theirs.", visual: "sync" as const, size: "wide" as const },
@@ -49,19 +45,7 @@ export default function App() {
 
   return (
     <div id="top" className={styles.page}>
-      <SiteHeader
-        variant="simple"
-        brand={brand}
-        items={[
-          { value: "features", label: "Features", href: "#features" },
-          { value: "screens", label: "Tour", href: "#screens" },
-          { value: "ai", label: "AI", href: "#ai" },
-          { value: "compare", label: "Compare", href: "#compare" },
-          { value: "faq", label: "FAQ", href: "#faq" },
-        ]}
-        secondaryAction={{ label: "GitHub", href: links.repo }}
-        primaryAction={{ label: "Download", href: "#download" }}
-      />
+      <Header />
       <main>
         <HeroSlim
           announcement={{ label: "Comail is now Slim.email", href: "#faq" }}
@@ -142,28 +126,14 @@ export default function App() {
             title="Get Slim.email"
             description="Download it for your computer. It keeps itself up to date and asks before it installs anything."
             primaryAction={{ label: `Download for ${platformName}`, href: links.releases }}
-            secondaryAction={{ label: "See what's new", href: links.changelog }}
+            secondaryAction={{ label: "See what's new", href: "/changelog/" }}
             points={["Mac, Windows and Linux", "Free and open source", "Updates itself, with your OK"]}
             visual={<DownloadCard platform={platform} />}
           />
         </div>
       </main>
       <SitePalette platformName={platformName} />
-      <SiteFooter
-        variant="columns"
-        brand={brand}
-        tagline="Email that keeps up with you."
-        newsletter={null}
-        status={null}
-        year={2026}
-        columns={[
-          { title: "Product", links: [{ label: "Features", href: "#features" }, { label: "Tour", href: "#screens" }, { label: "Keyboard", href: "#keyboard" }, { label: "FAQ", href: "#faq" }] },
-          { title: "Download", links: [{ label: "Latest release", href: links.releases, external: true }, { label: "What's new", href: links.changelog, external: true }] },
-          { title: "Project", links: [{ label: "Source code", href: links.repo, external: true }, { label: "Discussions", href: links.discussions, external: true }, { label: "Report a bug", href: links.issues, external: true }] },
-        ]}
-        legal={[{ label: "AGPL-3.0 license", href: links.license, external: true }]}
-        socials={[]}
-      />
+      <Footer />
     </div>
   );
 }

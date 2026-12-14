@@ -97,3 +97,12 @@
 @media (prefers-reduced-motion: reduce) {
   .keyButton[data-lit] kbd { animation: none; }
 }
+
+/* What's new */
+.changelogMain { padding-top: var(--space-8); }
+.changelogNote { max-width: 760px; margin: 0 auto; padding: var(--space-6) var(--space-8) var(--space-24); color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
+.changelogNote a { color: var(--text-secondary); text-underline-offset: 3px; }
+.follow { display: inline-flex; height: var(--control-height-md); align-items: center; gap: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 0 var(--space-4); background: var(--surface); color: var(--foreground); font-size: var(--text-sm); font-weight: 500; text-decoration: none; transition: background-color var(--duration-fast) var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) {
+  .follow:hover { background: var(--surface-muted); }
+}

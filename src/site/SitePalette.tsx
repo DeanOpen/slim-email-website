@@ -8,7 +8,7 @@ import styles from "./palette.module.css";
 
 const ICON = { size: 16, strokeWidth: 1.75 } as const;
 
-const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+const go = (id: string) => { const node = document.getElementById(id); if (node) node.scrollIntoView({ behavior: "smooth", block: "start" }); else window.location.href = `/#${id}`; };
 const open = (url: string) => window.open(url, "_blank", "noopener");
 
 function buildItems(platformName: string): (CommandItem & { run: () => void })[] {
@@ -23,7 +23,7 @@ function buildItems(platformName: string): (CommandItem & { run: () => void })[]
     { id: "compare", group: "Go to", label: "Compare with Superhuman and Spark", keywords: ["alternative", "vs"], icon: <Scale {...ICON} />, run: () => go("compare") },
     { id: "faq", group: "Go to", label: "Questions", keywords: ["faq", "rename", "comail"], icon: <MessagesSquare {...ICON} />, run: () => go("faq") },
     { id: "source", group: "Project", label: "Source code", keywords: ["github", "open source"], icon: <Code2 {...ICON} />, run: () => open(links.repo) },
-    { id: "changelog", group: "Project", label: "What's new", keywords: ["changelog", "release notes"], icon: <BookOpen {...ICON} />, run: () => open(links.changelog) },
+    { id: "changelog", group: "Project", label: "What's new", keywords: ["changelog", "release notes"], icon: <BookOpen {...ICON} />, run: () => { window.location.href = "/changelog/"; } },
     { id: "discuss", group: "Project", label: "Discussions", keywords: ["community", "help"], icon: <Users {...ICON} />, run: () => open(links.discussions) },
   ];
 }

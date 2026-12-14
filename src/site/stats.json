@@ -1,6 +1,6 @@
 {
-  "downloads": 1422,
-  "updates": 314,
+  "downloads": 1426,
+  "updates": 315,
   "stars": 207,
   "releases": 63,
   "recent": [
@@ -14,9 +14,9 @@
     6,
     22,
     8,
-    4,
-    0
+    6,
+    2
   ],
   "firstRelease": "2026-07-13T08:06:38Z",
-  "fetchedAt": "2026-12-14T10:51:33.938Z"
+  "fetchedAt": "2026-12-14T10:54:19.678Z"
 }

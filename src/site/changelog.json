@@ -1,0 +1,1450 @@
+[
+ {
+  "id": "0.2.65-new",
+  "version": "0.2.65",
+  "iso": "2026-12-14",
+  "kind": "new",
+  "title": "News from the project, inside the app",
+  "summary": "When there's something every user should know, such as a rename or a change to how the Mac app is signed, Comail shows it once as a notification. It checks along with the update check, and a notice can carry a \"Learn more\" link and parts meant only for Mac, Windows or Linux.",
+  "details": []
+ },
+ {
+  "id": "0.2.64-improved",
+  "version": "0.2.64",
+  "iso": "2026-12-14",
+  "kind": "improved",
+  "title": "Send errors say what's wrong and who can fix it",
+  "summary": "When a Microsoft 365 organization has turned off sending from mail apps (SMTP AUTH), Comail says so and links to the fix, instead of a wall of server codes and \"Sign in to your account again\", which can't help. Other send errors drop the codes, hostnames and request ids; \"Copy details\" keeps the full text for an admin or a bug report.",
+  "details": [
+   "Long notifications are easier to read. A title, the explanation, then the buttons on their own row. Short ones like \"Archived · Undo\" stay on one line.",
+   "New update button. It takes the layout's colors in light and dark, fills as the update downloads, turns solid when it's ready to restart, and shows the version on offer."
+  ]
+ },
+ {
+  "id": "0.2.64-fixed",
+  "version": "0.2.64",
+  "iso": "2026-12-14",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "A newer release that came out after an older one finished downloading replaces it. Restart & install no longer installs the older version and asks for another update straight after.",
+  "details": [
+   "An update download that stops receiving data gives up after 90 seconds and offers a retry, instead of showing \"Downloading…\" forever.",
+   "Update errors explain what happened (\"Couldn't reach the update server\") instead of showing the updater's raw message."
+  ]
+ },
+ {
+  "id": "0.2.63-fixed",
+  "version": "0.2.63",
+  "iso": "2026-12-14",
+  "kind": "fixed",
+  "title": "Microsoft 365 / Outlook accounts stay signed in",
+  "summary": "An account that had also allowed Teams meetings, calendar or photos was signed out about an hour after signing in, and again after every restart or update: renewing its access could return a token for those services instead of mail, which Outlook refused. Comail now asks for mail access by name when it renews. After updating, an account showing \"signed out\" for this reason should reconnect on its own.",
+  "details": [
+   "A dropped connection while signing in no longer signs an account out. A connection reset during login was taken for a wrong password; it now counts as offline and Comail retries."
+  ]
+ },
+ {
+  "id": "0.2.62-improved",
+  "version": "0.2.62",
+  "iso": "2026-12-12",
+  "kind": "improved",
+  "title": "A bundle with one email opens that email",
+  "summary": "A bundle with one email opens that email instead of a tab holding only it. When the last email of a bundled tab is done, deleted or moved, you're back on Important. (#234)",
+  "details": [
+   "With the tab bar hidden behind bundles,. opening a bundle shows that tab on its own, with a back arrow and its name, instead of bringing the tab bar back. Esc goes back to Important too. (#226)",
+   "Holding a key acts once. Holding E, #, H or any other action key no longer archives, deletes or snoozes one email after another. J, K and the arrows still repeat to move through mail."
+  ]
+ },
+ {
+  "id": "0.2.62-fixed",
+  "version": "0.2.62",
+  "iso": "2026-12-12",
+  "kind": "fixed",
+  "title": "Focus shows \"Sign in again\"",
+  "summary": "Focus shows \"Sign in again\" when an account needs it, like Classic and Three panes, instead of only a red icon in the top bar.",
+  "details": [
+   "Downloading older mail backs off when a folder keeps timing out or the server refuses to connect: from a minute, doubling, up to an hour, instead of reconnecting every minute. Constant reconnecting could get an Outlook account throttled until signing in failed."
+  ]
+ },
+ {
+  "id": "0.2.61-new",
+  "version": "0.2.61",
+  "iso": "2026-12-12",
+  "kind": "new",
+  "title": "Create an Archive folder when there is none",
+  "summary": "Accounts with neither an Archive nor an All Mail folder (163.com, 126.com, QQ Mail and similar) used to fail every archive. Comail now offers to create the folder on the server, named in your app language, and then archives.",
+  "details": [
+   "Update available button. in the top bar of every layout. Click once to download (the button fills as it goes), then Restart & install when you are ready. Settings > About > Automatically download updates downloads new versions by itself, without restarting."
+  ]
+ },
+ {
+  "id": "0.2.61-improved",
+  "version": "0.2.61",
+  "iso": "2026-12-12",
+  "kind": "improved",
+  "title": "Settings opens as its own page",
+  "summary": "Settings opens as its own page in Classic, Three panes and Focus. Back or Esc returns to where you were, with your open email and draft kept. Search sits at the top of the Settings menu.",
+  "details": [
+   "Three panes. the up and down arrows move through the mail list while an email is open, like left and right, J and K. N and P still step through the messages of a conversation.",
+   "The same error several times in a row shows once, with a count, instead of a stack of identical messages."
+  ]
+ },
+ {
+  "id": "0.2.61-fixed",
+  "version": "0.2.61",
+  "iso": "2026-12-12",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Deleting a draft that was only saved in Comail (never on the server) removes it right away. Before, the delete waited on the server and failed a day later with \"Could not verify remote move\", putting the draft back. Drafts that came back this way can be deleted again now. Archiving or moving such a draft files it in Comail without a server move.",
+  "details": [
+   "Focus. moving through the list with the keyboard keeps the selected email above the command bar, and going back to the first email scrolls all the way to the top."
+  ]
+ },
+ {
+  "id": "0.2.60-new",
+  "version": "0.2.60",
+  "iso": "2026-12-11",
+  "kind": "new",
+  "title": "Three panes layout",
+  "summary": "The menu, your mail list and the open email side by side. Pick it under Settings > App layout > Layout (Classic, Three panes or Focus), or with \"Toggle three panes\" in the command palette. Rows in the list show sender, subject and preview on three lines.",
+  "details": []
+ },
+ {
+  "id": "0.2.60-improved",
+  "version": "0.2.60",
+  "iso": "2026-12-11",
+  "kind": "improved",
+  "title": "Thread style in Focus",
+  "summary": "Thread style in Focus now changes only the open conversation. The mail list keeps your Inbox UI choice (Compact or Avatar).",
+  "details": []
+ },
+ {
+  "id": "0.2.60-fixed",
+  "version": "0.2.60",
+  "iso": "2026-12-11",
+  "kind": "fixed",
+  "title": "11 fixes",
+  "summary": "With an email open in three panes, Done, Delete and other actions apply to the rows you ticked, and acting on another row no longer jumps the reader to a different email.",
+  "details": [
+   "Switching layout while writing a reply asks first instead of losing unsaved text.",
+   "Switching inbox tab closes the open email, so J starts from the first row.",
+   "The contact pane in Focus sits on the right edge, fades with the email, and is no longer covered by the command bar.",
+   "The contact pane shows next to search results and for emails inside grouped tab rows.",
+   "The search box no longer gets squeezed in a narrow list.",
+   "The back arrow no longer covers the start of the subject.",
+   "The composer's send hint is no longer cut off; it hides when there's no room.",
+   "Grouped tab rows no longer show half-cut sender icons.",
+   "Move to tab only shows in the Inbox and no longer offers the current tab.",
+   "Split inbox settings: the colour dot saves straight away, shows a focus ring from the keyboard, the delete icon turns red on hover, and \"Auto\" no longer wraps in Vietnamese."
+  ]
+ },
+ {
+  "id": "0.2.59-new",
+  "version": "0.2.59",
+  "iso": "2026-12-11",
+  "kind": "new",
+  "title": "Contact pane in Focus",
+  "summary": "With Thread style set to Classic (Settings > App layout), an open conversation shows who it's with and your recent conversations with them on the right, as in the classic layout.",
+  "details": []
+ },
+ {
+  "id": "0.2.59-improved",
+  "version": "0.2.59",
+  "iso": "2026-12-11",
+  "kind": "improved",
+  "title": "Calmer Settings",
+  "summary": "Plain rows instead of cards inside cards, simple section titles, and the same grey for every section icon.",
+  "details": [
+   "Split inbox tab list. Each tab shows its position, a colour dot and its name. Reorder, Hide when empty, Edit and Delete appear when you hover a row or reach it with the keyboard. Click the dot to change a tab's colour.",
+   "Message details. list addresses as plain text; copy and search show on hover.",
+   "Composer footer. Send is the one solid button; Send later, Follow up, Attach, Proofread and the rest are quiet text buttons. The footer wraps instead of running past the edge of the draft.",
+   "The search indexing status in the classic top bar is plain text."
+  ]
+ },
+ {
+  "id": "0.2.58-new",
+  "version": "0.2.58",
+  "iso": "2026-12-10",
+  "kind": "new",
+  "title": "A refreshed classic layout",
+  "summary": "The inbox tabs sit in the top bar, rows are denser with a blue dot for unread mail, and a contact pane on the right shows who the conversation is with and your recent conversations with them. A conversation opens with Done, Snooze and previous/next buttons in its header, and its messages are cards.",
+  "details": [
+   "Thread style. for the Focus layout (Settings > App layout, under Focus layout): show conversations the classic way, with the same rows and message cards.",
+   "Move to tab. from the command bar: type a tab name (⌘K > \"Move to tab: Newsletter\") to file a conversation there, including straight into Important. It stays there whatever the rules or the AI decide. (#227)",
+   "Inter. is the default font in the classic layout, as in Focus. A font picked in Settings still replaces it."
+  ]
+ },
+ {
+  "id": "0.2.58-fixed",
+  "version": "0.2.58",
+  "iso": "2026-12-10",
+  "kind": "fixed",
+  "title": "8 fixes",
+  "summary": "The Set aside tray shows in the Focus layout: it now sits in the list header, where the command bar no longer covers it. (#225)",
+  "details": [
+   "Large \"All settings\" files import again: signatures with pictures made them too big and they were turned away as \"not a settings file\". (#204)",
+   "On Gmail, a message sent from Comail (a forward, a reply or a new email) no longer shows twice in Sent and search. (#228)",
+   "Compose sends to the address you typed and keeps recipients you hadn't finished. (#229)",
+   "Closing an edited calendar event asks before discarding the changes. (#230)",
+   "Closing the search filter help keeps your query. (#231)",
+   "The Settings dialog has a name for screen readers and returns focus when closed. (#232)",
+   "Screen readers can select and deselect conversations in the list. (#233)"
+  ]
+ },
+ {
+  "id": "0.2.57-new",
+  "version": "0.2.57",
+  "iso": "2026-12-08",
+  "kind": "new",
+  "title": "Outbox",
+  "summary": "A view in the mailbox menu and sidebar (or ⌘K > \"Go to Outbox\") with every email that's scheduled, being sent or failed to send, with a count while anything is waiting. (#218)",
+  "details": [
+   "More Send later options. Mark as done when scheduled archives a scheduled reply's conversation right away (remembered), and Don't schedule yet keeps the time on the draft: it shows in the footer, Send says Schedule, and × removes it. Opening a scheduled email to edit it keeps its time. (#218)",
+   "Set aside. Shift+H (or ⌘K > \"Set aside\") takes a conversation out of the inbox into a tray at its bottom, one click away. Shift+E brings it back. Kept on this computer, like snooze. (#212)",
+   "Date and time format. (Settings > Appearance > Language): follow the language or pick a region, and choose a 12- or 24-hour clock. Used in the list, conversations, calendar and every time picker. (#217)",
+   "Hide the tab bar. when other tabs show at the top as bundles. (#209)",
+   "Hide when empty. for each inbox tab (Settings > Split inbox): the tab leaves the bar while it holds no mail. (#211)",
+   "Recent searches. on the empty Search page, with × and Clear. Clearing search history in Settings clears them too. (#208)",
+   "Find mail by contact. A search button beside each address in a conversation's details finds mail from or to that person. to: now also matches Cc. (#207)"
+  ]
+ },
+ {
+  "id": "0.2.57-improved",
+  "version": "0.2.57",
+  "iso": "2026-12-08",
+  "kind": "improved",
+  "title": "7 changes",
+  "summary": "Bundle rows in the Focus layout show the first three people with their pictures, then \"+N\". (#210)",
+  "details": [
+   "Among equally good search matches, newer mail ranks first. (#206)",
+   "Esc in Starred, Snoozed, Drafts, Sent, Done, All mail or a folder goes back to the inbox. (#221)",
+   "Move to inbox (Shift+E) on a snoozed conversation also ends the snooze.",
+   "Remote images are off by default for new installs; existing choices are kept. (#214)",
+   "The search index ring fills in as the index builds. (#213)",
+   "CC and BCC are written in capitals. (#188)"
+  ]
+ },
+ {
+  "id": "0.2.57-fixed",
+  "version": "0.2.57",
+  "iso": "2026-12-08",
+  "kind": "fixed",
+  "title": "7 fixes",
+  "summary": "A quote in the middle of an email no longer hides the text after it, and a short signature after a quote stays visible. (#220, #222)",
+  "details": [
+   "Email written in Outlook no longer shows an empty line between every line. (#222)",
+   "Deleting a scheduled email, from All mail or anywhere, cancels its send instead of coming back. (#219)",
+   "Long addresses no longer break the folded recipients line, and its Cc and Bcc buttons line up. (#188)",
+   "Settings import applies per-account theme, colour and short name properly, and carries Open at login. (#204)",
+   "AI replies finish as soon as the response is complete. (#216)",
+   "The shortcuts dialog, Classic search focus ring, composer hints and calendar title look right again. (#223)"
+  ]
+ },
+ {
+  "id": "0.2.56-new",
+  "version": "0.2.56",
+  "iso": "2026-12-07",
+  "kind": "new",
+  "title": "Print or save as PDF",
+  "summary": "⌘P (Ctrl+P), Print… in a conversation's right-click menu, or Print this message… in ⌘K prints the conversation with its headers, through the system dialog, which can also save a PDF. Remote images stay out unless you load them. (#203)",
+  "details": [
+   "Create a rule from ⌘K. Create rule from sender… in the command bar opens a new automation rule for the open or highlighted conversation's sender, like the right-click menu. (#199)",
+   "Markdown while you type. bold, *italic*, italic and ~~struck~~ format as you close them, and > , # , ## and ### at the start of a line make a quote or heading. ⌘Z brings back the characters. (#174)",
+   "Account marker style. (Focus layout, Settings > Accounts): the account shows as a label (as before), a ring around the sender's picture, or a thin stripe on the row's edge. (#198)",
+   "Your accounts' pictures in the composer's From menu. (#173)",
+   "Drag recipient chips between To, Cc and Bcc while composing. Cc and Bcc appear as drop targets during the drag, and Escape cancels it.",
+   "The About page shows the result of an update check and can install the update, and the account menu shows when one is ready."
+  ]
+ },
+ {
+  "id": "0.2.56-improved",
+  "version": "0.2.56",
+  "iso": "2026-12-07",
+  "kind": "improved",
+  "title": "Recipients fold into one line while you write",
+  "summary": "A reply opens with To, Cc and Bcc as one line (\"To Ana, Ben · Cc Cleo\"); click or Tab to it to edit them, and they fold again when you move to the subject or body. (#188)",
+  "details": [
+   "An \"All settings\" export now brings everything along. Interface choices (layout, command bar, toolbar icons, shortcut hints, colours), snippets, labels, inbox tabs, and each account's colour, short name, theme and signatures. On import, labels and tabs are matched by name, rules and notification tabs point at this computer's labels, and account settings go only to the account with the same address. Nothing is deleted. (#204)"
+  ]
+ },
+ {
+  "id": "0.2.56-fixed",
+  "version": "0.2.56",
+  "iso": "2026-12-07",
+  "kind": "fixed",
+  "title": "A release no longer leaves a platform out of its update file. Two release builds that finished at the same moment could drop each other's entry: v0.2.55 left out Windows, so \"Check for updates\" showed an error on Windows. The release now rebuilds the file once every build is done. (#201)",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.55-new",
+  "version": "0.2.55",
+  "iso": "2026-12-04",
+  "kind": "new",
+  "title": "Colleagues' photos for Microsoft 365 accounts",
+  "summary": "People at your organization show their photo from its Microsoft 365 directory instead of initials, and so does your own account. Microsoft asks you to allow it once: Allow under the account in Settings > Accounts (if your organization already allowed it, photos just appear).",
+  "details": [
+   "Don't translate. Settings > AI > Translation lists the languages that never get a Translate offer, like English or Vietnamese, with Add language and a remove button on each. Never offer for… in the Translate bar adds to the same list.",
+   "Command bar setting. (Focus layout, Settings > Appearance): Full, Compact (a small pill with the key badges, names in the tooltips) or Hidden (⌘K still opens search)."
+  ]
+ },
+ {
+  "id": "0.2.55-improved",
+  "version": "0.2.55",
+  "iso": "2026-12-04",
+  "kind": "improved",
+  "title": "A clearer Stats page",
+  "summary": "Sent and received side by side for today, 7 days, 30 days and all time, each with a bar for the split. The activity grid has month labels and day labels that line up, and shows the year's total, the daily average and the busiest day.",
+  "details": []
+ },
+ {
+  "id": "0.2.55-fixed",
+  "version": "0.2.55",
+  "iso": "2026-12-04",
+  "kind": "fixed",
+  "title": "A shortcut no longer hits the email that slid under the mouse",
+  "summary": "After deleting or archiving the email under the pointer (or leaving an open email), the rows move up under a still mouse; the next # or E now acts on the highlighted email until you move the mouse.",
+  "details": [
+   "Rules and webhooks skip the Bin and Spam. Spam that arrives straight in Spam/Junk, mail deleted or marked as spam on another device, and mail moved there while a webhook waited for its body no longer run rules or post to webhooks. Your own nested folders, like Research/Spam, still run them. (#191)",
+   "RAG Search reaches 100%. Messages with nothing to index (no subject and a blank body) are left out of the total, so a finished index no longer stops short with the progress bar still animating. (#193)",
+   "A rule that reads the full email now runs when the email's text can't be downloaded. Such a rule waits up to a minute for the text, then uses the preview. But the minute was only checked when something else changed in the mailbox, and a failed download changes nothing, so on a quiet mailbox the rule (and its webhook) didn't run. After four quiet minutes the wait even started over. The rule now runs on the preview as soon as the minute is up."
+  ]
+ },
+ {
+  "id": "0.2.54-new",
+  "version": "0.2.54",
+  "iso": "2026-12-04",
+  "kind": "new",
+  "title": "Follow up if there's no reply",
+  "summary": "The composer's Follow up button sets a time; if nobody has replied by then, the conversation comes back to the inbox (under Important) marked No reply, and a notice offers to open it. A reply from anyone cancels it, Done dismisses it, and the open conversation shows the reminder with a Cancel follow-up link. It works with Send later and Send & Done. (#188)",
+  "details": [
+   "Send later button. in the composer, next to Send. A scheduled email shows Scheduled with its time until it goes out. (#178)",
+   "Send later and follow-ups run on this computer. Both pickers say so: Comail needs to be open and the computer awake at that time; if it isn't, the email goes out (or the reminder comes back) the next time Comail opens.",
+   "Create a rule from an email. Right-click a conversation and choose Create rule… to open a new rule already matching its sender. (#177)",
+   "Snippet placeholders. {first_name}, {last_name}, {full_name} and {email} fill in the first recipient, {my_first_name} and {my_name} fill in you, and anything else in braces, like {company}, is selected so you can type over it. Save this email as a snippet is in the snippet picker. (#167)",
+   "Markdown lists while writing. Start a line with - , * or 1. to begin a list; one undo brings the characters back. (#174)",
+   "Paste a link over selected text. to turn that text into a link. (#185)",
+   "See where a link goes. Hovering a link in an email shows its address in the bottom-left corner. (#186)",
+   "Click the sender's name. to open the message details. (#187)",
+   "Answer \"Keep this draft?\" with a key. S saves, D discards, K keeps writing (the letters are underlined). (#176)",
+   "New mail starts from the right account. Writing to someone picks the account you last wrote to them from, unless you choose one. (#184)",
+   "Mark read when archiving. (Settings > Reading): archiving or deleting a conversation also marks its unread mail read. Off by default. (#172)",
+   "Leave after replying. (Settings > Reading): after sending a reply, open the next conversation, or go back to the list when Auto-advance is off. (#181)",
+   "Your photo on your accounts. in the top bar and Settings, and any color for an account, not just the presets. (#173, #165)",
+   "Account tags on Focus rows. With several accounts shown together, each row shows its account's name and color. (#166)",
+   "The command bar understands instructions. Typing something like \"create meeting tmr 8pm with Hoang\" offers to do it, showing what it understood, instead of searching for the words.",
+   "Provider logos. on the AI connection card, tidier model options, and translation settings included in settings export and import."
+  ]
+ },
+ {
+  "id": "0.2.54-improved",
+  "version": "0.2.54",
+  "iso": "2026-12-04",
+  "kind": "improved",
+  "title": "Cc and Bcc each have their own button",
+  "summary": "Cc and Bcc each have their own button in the composer and stay hidden until used. (#188)",
+  "details": [
+   "Quieter translate bar. one line with a link to translate."
+  ]
+ },
+ {
+  "id": "0.2.54-fixed",
+  "version": "0.2.54",
+  "iso": "2026-12-04",
+  "kind": "fixed",
+  "title": "12 fixes",
+  "summary": "Gmail mail that reached All Mail before the inbox didn't show in the inbox. Missed mail comes back after updating. (#189)",
+  "details": [
+   "Send & Archive could fail when the reply was still waiting to send. (#180)",
+   "Send & Done didn't follow Auto-advance. (#182)",
+   "Esc in the link box closed the whole composer. (#175)",
+   "Unread messages in a conversation opened collapsed. (#183)",
+   "The list title didn't show the name of the Other tab or a custom tab. (#190)",
+   "The mailbox button in the top bar took keyboard focus from the list. (#171)",
+   "Emails meant for light mode could be unreadable in dark mode; they now show on a light page. (#192)",
+   "Settings import didn't refresh the AI settings until a restart.",
+   "Anthropic and other providers that use API-key headers failed to list models (\"anthropic-version header is required\").",
+   "White text on colored buttons could turn dark in light mode.",
+   "Detail labels with a recipient count weren't capitalized."
+  ]
+ },
+ {
+  "id": "0.2.53-new",
+  "version": "0.2.53",
+  "iso": "2026-12-03",
+  "kind": "new",
+  "title": "Ask AI is a chat assistant that can act for you",
+  "summary": "Chats are saved on this device and can be reopened, renamed and deleted. Searches and reads run on their own; drafts, replies, sending, archiving, labels, moves, events and RSVPs wait for your approval, and you can send a step back with a note instead. Answers cite their sources, and permanent delete is never offered.",
+  "details": [
+   "Reply with AI. Under a reply, pick a quick reply (or just Draft reply) and a full email streams in. Change its tone and length, edit it, and Insert (⌘↵) moves it into your reply. Your last tone and length are remembered.",
+   "Tone tuner. Voice chips and sliders for formality and detail rewrite the reply you have, and only the sentences that change fade to their new words.",
+   "Translate an email. Mail in another language gets a Translate offer. On a Mac with macOS 26 it translates on the device; otherwise your AI model does it, paragraph by paragraph, with Original / Translation and a language picker.",
+   "Find in conversation (⌘F). Highlights matches in the open email, including every message body. Enter and ⌘G go to the next match, Shift+Enter and ⇧⌘G to the previous one.",
+   "AI usage dashboard. in Settings: tokens for the last 30 days, 90 days or 12 months, compared with the period before, with a chart per day or week.",
+   "Google and Microsoft app setup in Settings. , one panel per provider with its status, client ID fields and steps. Adding an account opens the setup panel when the app isn't registered yet.",
+   "Attachment thumbnails. show the file itself: the first page of a PDF, the top of a sheet, the first slide, the start of a document or image.",
+   "Open email animation settings. In Settings > Appearance (Focus layout), set how long an opened email takes to grow in (Off to 600 ms) and a delay before it starts.",
+   "Show shortcut hints. in Settings > Appearance. Turn it off to hide key badges like ⌘1 on tabs and Esc next to Close. Shortcuts still work, and tooltips and the shortcuts list still show them.",
+   "Folders as a tree in Focus. In the view menu, subfolders sit under their parent and open or close with the arrow (or the Left and Right keys). The folder you're in opens its branch by itself. It can be turned off in Settings > Appearance to get the flat list back.",
+   "A tidier Focus view menu. Mailboxes, Labels and Folders are sections that fold open and closed with a short animation, and the menu remembers which ones you closed. Mailboxes start closed while the mailbox buttons are on screen. Type to filter: it finds any mailbox, label or folder, even inside a closed branch, and Enter opens the first match. Rows are shorter."
+  ]
+ },
+ {
+  "id": "0.2.53-improved",
+  "version": "0.2.53",
+  "iso": "2026-12-03",
+  "kind": "improved",
+  "title": "Opening an email is smoother",
+  "summary": "It grows out of the row you clicked once its content is ready, instead of swapping \"Loading…\" for the email partway through, and the page color change no longer repaints the whole window on every frame.",
+  "details": [
+   "Menus and popovers open faster. They settle in under 200 ms, and every row arrives with the menu instead of one after another.",
+   "Archiving, snoozing or deleting from the Focus list animates in two steps. the row slides out, then the rows below move up into its place.",
+   "The pop-out compose window is the composer itself. no card inside the window, the header and Send row stay put, and only the fields and body scroll. Cc / Bcc sits inside the To field, so To and Subject line up, and the Pop out button is icon-only.",
+   "AI settings are reorganized. into the chat model, models by task, and usage. Theme is chosen from picture cards, and zoom is one row of steps.",
+   "The settings screens have a lighter, more consistent look.",
+   "The Focus top bar pills are evenly spaced. , and the view menu's ⌘\\ hint looks like the ⌘1 hints on the inbox tabs.",
+   "The search bar lines up with the top bar. Its field, help button and Search / Ask AI switch are the same 36px pills as the top bar, and both rows share the same left and right edges.",
+   "Mailbox buttons in the Focus top bar are off by default. Turn them on in Settings > Appearance; the mailboxes are always in the view menu."
+  ]
+ },
+ {
+  "id": "0.2.53-fixed",
+  "version": "0.2.53",
+  "iso": "2026-12-03",
+  "kind": "fixed",
+  "title": "Arrow keys, letters and Enter in an open menu no longer also move or act on the mail list behind it",
+  "summary": ", and closing a menu hands the keyboard back to the list (#163, thanks @nicolasdmolina).",
+  "details": [
+   "The composer's shortcut hint no longer shows as a cut-off \"⌘…\". when the footer is narrow.",
+   "Adding an IMAP account from Settings no longer opens a second dialog on top of Settings. The form opens right on the Accounts page, and Back returns to the account choices. The Add account dialog (from the account menu) has its close button in the corner again and no longer pops a \"Close\" tooltip as it opens.",
+   "Opening an email scrolls to it and stays there. , also with every message expanded. The emails above it load and resize (and wide ones shrink to fit) for a while after opening; the reader now holds the email in place until that settles or you scroll, and it no longer switches to the newest message once the thread is marked read."
+  ]
+ },
+ {
+  "id": "0.2.52-new",
+  "version": "0.2.52",
+  "iso": "2026-12-03",
+  "kind": "new",
+  "title": "AI checks can read the full email",
+  "summary": "A rule's AI check sees the sender, subject and a short preview by default. Turn on Read the full email and it reads up to 4,000 characters of the text instead, for rules whose answer is in the body. Other rules on the same email keep reading the preview. It costs about 1,000 more tokens per check for an English email (several times that for Chinese, Japanese or Korean). If a new email's text hasn't downloaded yet, its rules run once it arrives (after a minute they use the preview), and other new mail is sorted in the meantime.",
+  "details": [
+   "Test a webhook before saving. Test next to the token sends one made-up email (\"event\": \"rule.test\") to the URL and shows what the receiver answered, with a hint for a wrong token, a wrong URL or a redirect. See docs/webhooks.md.",
+   "Subscriptions page. Every newsletter you get, busiest first, each with an Unsubscribe button, plus the ones you've left and whether they're still sending. Open it from the Inbox menu or the command bar.",
+   "Archive a sender's old mail after unsubscribing. The confirmation offers to archive that list's older inbox mail, and one Undo brings it all back.",
+   "Compose in a separate window. Pop out moves a draft into its own window, so you can keep reading mail while you write. Settings > Composing can open every new message and reply that way.",
+   "Start at sign-in. Settings > Appearance > Startup can start comail when you sign in, optionally minimized to the tray.",
+   "Unread count on the tray icon. (Windows and Linux), and in the tray tooltip everywhere. It can be turned off in Settings > Notifications.",
+   "Mailbox buttons in the Focus top bar. Inbox, Starred, Snoozed, Drafts, Sent, Done, All mail, Spam and Trash are one click away, with no sidebar.",
+   "Shortcuts act on the email under the mouse. With nothing selected, keys like E, S or # act on the row the mouse is over.",
+   "Drag to select in Focus. Press on an email and drag up or down to select a range, as in the classic layout.",
+   "Esc returns to Important. from another inbox tab.",
+   "RAG search model downloads are explained. Picking a model other than the bundled one says it will be downloaded and how big it is, and the status shows the download's progress.",
+   "Every new behaviour has a switch. in Settings: hover actions, drag to select, Esc to Important, the archive offer, mailbox buttons and the tray count."
+  ]
+ },
+ {
+  "id": "0.2.52-improved",
+  "version": "0.2.52",
+  "iso": "2026-12-03",
+  "kind": "improved",
+  "title": "The Focus toolbar is icon-only by default",
+  "summary": "Calendar, Compose and the account menu show their icons; Settings > Appearance > Icon-only toolbar brings the labels back.",
+  "details": [
+   "The From field shows the account's name and color. instead of the bare address.",
+   "Unread mail stands out in Focus. , with a dot and medium-weight sender and subject, and \"Show other tabs at the top\" now works in Focus."
+  ]
+ },
+ {
+  "id": "0.2.52-fixed",
+  "version": "0.2.52",
+  "iso": "2026-12-03",
+  "kind": "fixed",
+  "title": "Semantic search keeps indexing while an action waits to retry",
+  "summary": "Indexing pauses while you act on mail, but it also paused for actions that were only waiting for their next try. A move or delete that the server couldn't confirm (for example, a message already deleted on your phone) retries for about six hours, and indexing stopped for every account the whole time, one message short of 100%. A scheduled send did the same until it went out. Indexing now pauses only for actions that are running or due to run.",
+  "details": [
+   "Startup no longer re-downloads link-heavy mail. Comail checks cached messages for text that was never decoded, but it mistook the =12-style pairs in ordinary links (job alerts, newsletters) for undecoded text. Those messages were downloaded and indexed again at every launch, which kept the indexing progress from finishing. Links are now ignored by that check.",
+   "NetEase mail (163.com, 126.com) downloads its messages. These servers don't say where a folder's message numbers end, and they start numbering near 1.7 billion, so Comail counted up from 1 and would have taken months to reach the first message. It now asks the server for the folder's first and last message instead. An account already added catches up on its own.",
+   "Messages that never finished downloading. Some messages could hold the layout of a different message with the same Message-ID, saved by an older release, so their text never loaded and Comail retried them every hour, downloading attachments as text each time. When a download fails, Comail now checks the message's layout with the server, corrects it, and downloads the message again.",
+   "A second webhook in a rule claimed to have a saved token. A rule sends to one webhook, but the editor let a second action become one, and its token field showed the first webhook's token as saved. The token field now belongs to the first webhook, and the other actions cannot become one.",
+   "Pasting Bearer <token>. into a webhook's token field no longer fails for the space: the Bearer prefix is removed. The field shows an example token.",
+   "Add account opened behind Settings. The dialog now appears on top.",
+   "Long HTML emails no longer get their own scrollbar. The email is shown at its full height.",
+   "No dark band when closing an email in Focus. , and the window no longer jumps when one opens.",
+   "The composer's buttons stay still. while the draft saves.",
+   "Guest lists in Focus calendar events expand. to show everyone invited."
+  ]
+ },
+ {
+  "id": "0.2.51-improved",
+  "version": "0.2.51",
+  "iso": "2026-12-02",
+  "kind": "improved",
+  "title": "macOS builds",
+  "summary": "macOS builds now run on GitHub's Intel macOS 26 machines. The app is still a universal build for Apple silicon and Intel Macs.",
+  "details": []
+ },
+ {
+  "id": "0.2.50-new",
+  "version": "0.2.50",
+  "iso": "2026-12-02",
+  "kind": "new",
+  "title": "Move the data folder",
+  "summary": "Settings > Storage shows where Comail keeps your mail database, downloaded messages, attachments and search index, and can move them to another folder, for example on a larger drive. Comail restarts, copies the data before it opens, checks every file, and only then switches over and (if you choose) removes the old copy. If anything fails, nothing changes. Passwords and API keys stay in the system keychain, and logs stay in the default folder. If the chosen folder is missing at startup (an unplugged drive), Comail says so and uses the default folder instead of starting an empty mailbox there. \"Reset to default location\" moves the data back. (#134)",
+  "details": [
+   "Separate send sound and message previews. The new-mail sound and the send sound are now two switches in Settings > Notifications, and new-mail notifications can show the start of the message (off by default; never for spam or mail with a verification code). (#114)",
+   "Compact Focus toolbar. An option to show the Focus top bar's buttons as icons only, clearer sync status icons, and scroll arrows when the inbox tabs don't fit."
+  ]
+ },
+ {
+  "id": "0.2.50-fixed",
+  "version": "0.2.50",
+  "iso": "2026-12-02",
+  "kind": "fixed",
+  "title": "NetEase mail (163.com, 126.com) opens its folders",
+  "summary": "These servers accept the login, then refuse every folder with \"Unsafe Login\" unless the app has said which mail program it is. Comail now sends its name and version (the IMAP ID command) to any server that offers it, as Thunderbird does. Nothing about you, your account or your computer is sent.",
+  "details": [
+   "Unrelated conversations no longer merge into one thread. Mail with the same generic subject (for example \"Following up\") could be grouped with replies from years earlier during history sync, and mails like \"[Day 1 - ACME] Kickoff\" and \"[Day 1 - Globex] Kickoff\" were grouped together. Threads now join by subject only close in time and with a shared participant, a leading [tag] counts as part of the subject, and Gmail's own thread ids are used. Existing mailboxes are repaired once on update; no mail is removed. (#131)",
+   "No empty Space after closing in macOS full screen.",
+   "Composer buttons line up. Send, Attach, Proofread and the rest share one height, and the shortcut hint shortens instead of wrapping.",
+   "Notifications stay visible over Settings. and other dialogs instead of appearing blurred behind them.",
+   "Replying in the Focus layout. keeps the reply in view as it grows, and the command bar steps aside while you write.",
+   "Settings say \"this computer\". instead of \"this Mac\" on Windows and Linux. (#135)"
+  ]
+ },
+ {
+  "id": "0.2.49-fixed",
+  "version": "0.2.49",
+  "iso": "2026-12-01",
+  "kind": "fixed",
+  "title": "Sender photos can no longer write files",
+  "summary": "A crafted sender address could make the photo cache write outside its folder when the message was listed. Sender domains are now checked, and cached logos are stored under a hashed name.",
+  "details": [
+   "Links in an email stay out of the app window. Clicking a data:, relative or other non-web link in a message could replace Comail with a page the sender wrote. Only the app's own pages load in the window now; web and mail links open in your browser and mail handler as before.",
+   "Attachments that run code are not opened from an email. Programs, scripts, installers, disk images and link files (for example .app, .command, .jar, .desktop, .webloc, .exe) show a message instead. You can still save them.",
+   "No header injection through the subject. Line breaks in a subject, including encoded ones in mail you reply to, no longer reach outgoing headers.",
+   "Unsubscribe by email is limited. to one address and a short, single-line subject and body.",
+   "AI clients (MCP) can't widen their reach. With the Settings permission they can no longer change the AI or decision endpoints, the undo-send delay, remote images or code copying. Sending always leaves at least 10 seconds to undo. Creating or updating calendar events that email attendees needs the Send permission, and rules that archive, trash, mark or star mail need the Actions permission. Requests with an Origin: null header are refused.",
+   "API keys stay with their host. A key is never sent over plain http:// to another machine. Importing a settings file that points AI or a custom decision endpoint at a new host removes the stored key for it, and a file can no longer change MCP permissions. Settings exports are readable only by your user account, and a file with an out-of-range key-derivation count is refused.",
+   "Calendar and contact passwords are never sent unencrypted. CalDAV and CardDAV addresses with a password must use https:// (plain http:// is allowed for this computer only).",
+   "COMAIL_TLS_INSECURE now works in development builds only.",
+   "Updated dependencies with known vulnerabilities: lettre (SMTP), SQLite (via rusqlite), url, cookie and quinn-udp.",
+   "Sending. Drafts go out from the account they were written in, From and Reply-To are honored, forwarded files are kept, blind recipients stay private, and a send whose delivery is uncertain is held for review instead of sent twice.",
+   "Calendar edits. keep the event's dates, notes and guests. A calendar that fails to load shows the error and can be retried.",
+   "Mailbox recovery. Interrupted folder moves and older mailbox data are recovered without changing a message that only looks like the original.",
+   "New-mail dot in the Focus layout. Inbox tabs in the top bar now show a dot when mail arrives in them after you last opened them, as the classic tab bar does.",
+   "Threading. Old replies no longer join a much newer conversation that happens to share their subject.",
+   "Fixes in search, labels, keyboard navigation and settings in both layouts."
+  ]
+ },
+ {
+  "id": "0.2.49-new",
+  "version": "0.2.49",
+  "iso": "2026-12-01",
+  "kind": "new",
+  "title": "Webhook rule action",
+  "summary": "A rule can send the sender, recipients, subject and text of each new matching email to a URL as JSON, with an optional bearer token kept in the system keychain. It fires for new mail only, never for Run automations, and the AI rule drafting cannot propose one. See docs/webhooks.md.",
+  "details": [
+   "Gmail labels as inbox tabs. Turn on Settings → Split inbox → Use Gmail labels as tabs to show your Gmail labels in place of the automatic tabs."
+  ]
+ },
+ {
+  "id": "0.2.47-new",
+  "version": "0.2.47",
+  "iso": "2026-11-30",
+  "kind": "new",
+  "title": "Appearance settings",
+  "summary": "A reworked Theme section with custom colors and an option to hide message previews in the list.",
+  "details": [
+   "Labels and folders in the Focus view menu. Jump straight to any label or folder from the menu at the top left; its Cmd/Ctrl+\\ key now shows only while Cmd/Ctrl is held.",
+   "Smoother closing. Dialogs, menus, toasts and the calendar, compose and search popovers now fade out instead of vanishing."
+  ]
+ },
+ {
+  "id": "0.2.47-fixed",
+  "version": "0.2.47",
+  "iso": "2026-11-30",
+  "kind": "fixed",
+  "title": "Settings export password",
+  "summary": "A password that is too short now says so instead of silently keeping Export greyed out, and password fields keep their rounded corners when focused.",
+  "details": [
+   "Open emails in the Focus layout. scroll under the command bar and fade out behind it, instead of stopping at a hard edge above it."
+  ]
+ },
+ {
+  "id": "0.2.47-improved",
+  "version": "0.2.47",
+  "iso": "2026-11-30",
+  "kind": "improved",
+  "title": "One status dot in the Focus top bar",
+  "summary": "Sync and search indexing share a single small dot; hover it for details, or click it while indexing to open RAG Search settings.",
+  "details": [
+   "Attachments. show only their size under the file name.",
+   "Faster inbox and startup. The inbox loads details only for the page on screen, and startup skips needless checks on cached mail."
+  ]
+ },
+ {
+  "id": "0.2.46-new",
+  "version": "0.2.46",
+  "iso": "2026-11-30",
+  "kind": "new",
+  "title": "Focus layout (beta)",
+  "summary": "A new, calmer layout you can turn on in Settings > Appearance. One column with no sidebar: inbox tabs with unread counts sit in the top bar (hold Cmd/Ctrl to see their 1-9 keys), and a floating command bar shows the shortcuts that matter where you are. Opening an email gives it the whole window, J/K steps through conversations and Esc returns to the same place in the list. The calendar, compose, search, settings, onboarding and dialogs all take the new look while it's on, and you can switch back to the classic layout at any time. Classic users get a one-time invite to try it.",
+  "details": [
+   "Width options for the Focus layout. Choose separately whether the mail list and an open email use the whole window or a comfortable column.",
+   "Expand all messages. Press ; in a conversation to expand or collapse every message, or turn on Settings > Reading > Expand all messages to open conversations fully expanded.",
+   "Richer PDF previews. Links in a PDF open in your browser, links to other pages jump there, comments and highlights show their notes, and text can be selected and copied.",
+   "Indexing indicator. While semantic search is building its index, a small indicator in the top bar shows its progress, and Settings > RAG Search explains that indexing can use a lot of CPU until it finishes.",
+   "Settings export and import. Save your AI settings or all settings to a file, optionally with API keys and protected by a password, and load them on another computer.",
+   "More for AI apps over MCP. Connected AI apps can manage settings, labels, inbox tabs, snippets, rules and calendar events, each behind a new permission that is off until you turn it on.",
+   "Proton Mail Bridge. Connect Proton Mail through Bridge's local STARTTLS servers and its account certificate. See Connect Proton Mail Bridge."
+  ]
+ },
+ {
+  "id": "0.2.46-fixed",
+  "version": "0.2.46",
+  "iso": "2026-11-30",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "Folder names with non-Latin characters (for example on Yandex) show properly instead of encoded text, and Mark done finds Russian archive folders (#115).",
+  "details": [
+   "AI providers and gateways that require HTTP/1.1 no longer reject requests with \"426 Upgrade Required\" (#116).",
+   "Certificate trust for custom servers is explicit, and only the certificate itself is stored."
+  ]
+ },
+ {
+  "id": "0.2.46-improved",
+  "version": "0.2.46",
+  "iso": "2026-11-30",
+  "kind": "improved",
+  "title": "3 changes",
+  "summary": "Unread badges and inbox tab counts read an index instead of scanning every message, so large mailboxes stay responsive while syncing (#117).",
+  "details": [
+   "Scrolling the mail list is smoother.",
+   "The README shows the new layout with fresh screenshots."
+  ]
+ },
+ {
+  "id": "0.2.45-new",
+  "version": "0.2.45",
+  "iso": "2026-11-24",
+  "kind": "new",
+  "title": "Custom keyboard shortcuts",
+  "summary": "Settings > Shortcuts lists every command with its keys. Record new keys or sequences, add or remove keys, and reset a row or everything. Comail asks before taking a key another command uses, and your keys show up in the ? help, the palette and tooltips (#105).",
+  "details": [
+   "Contacts from CardDAV. Connect an address book server per account in Settings > Calendar > Contacts (CardDAV), reusing a CalDAV sign-in on the same server. Contacts feed autocomplete, contact search and sender names, and the contact pane shows title, organization, other addresses and phone numbers. Read-only for now (#106).",
+   "HTML signatures. The signature editor has a Rich text / HTML switch, and pasted HTML signatures keep their layout (#102).",
+   "Zoom and brighter dark-mode text. Settings > Appearance sets the zoom from 90% to 150%, also with Cmd/Ctrl +, - and 0, and an option makes text brighter in the dark theme (#110, thanks @ravitejarapolu).",
+   "Tab counts. Settings > Inbox layout chooses what the number beside each tab shows: unread conversations, every conversation, or nothing (#108).",
+   "Bundles mixed into the list. In the avatar inbox, a new \"Mix bundles into the list\" setting places each bundle among your Important mail by its newest message instead of pinning bundles on top. Clicking a bundle opens it in place, J/K walks into it, and its row previews the newest subjects in the bundle's label color. The tab bar is hidden on Important while it is on (#86, thanks @andy-n)."
+  ]
+ },
+ {
+  "id": "0.2.45-improved",
+  "version": "0.2.45",
+  "iso": "2026-11-24",
+  "kind": "improved",
+  "title": "2 changes",
+  "summary": "Adding a category label such as News, by hand or by a rule, moves the conversation into that tab and keeps it there. Removing the label sends it back to where your rules put it (#103).",
+  "details": [
+   "Run automations applies your rules to mail already in the inbox, not only to new mail. If a rule archives, trashes, marks read or uses an AI check, Comail asks first."
+  ]
+ },
+ {
+  "id": "0.2.45-fixed",
+  "version": "0.2.45",
+  "iso": "2026-11-24",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "Ctrl+, opens Settings, as its tooltip says (#104).",
+  "details": [
+   "Mouse back/forward buttons work while the pointer is over an email (#107).",
+   "CalDAV and CardDAV servers that write empty elements with end tags (such as go-webdav servers) no longer fail with \"no calendars found on the server\" (#113, thanks @chrisgoddard)."
+  ]
+ },
+ {
+  "id": "0.2.44-fixed",
+  "version": "0.2.44",
+  "iso": "2026-11-18",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Outlook and other accounts that aren't Gmail receive new mail again. 0.2.42 and 0.2.43 sent these servers a malformed request for message headers. Outlook answered it with no messages and no error, so new mail was skipped, and accounts added on those versions stayed empty. Updating fetches the mail that was skipped.",
+  "details": [
+   "Outlook meeting invites whose text part is empty load instead of staying unloaded and counting as failed."
+  ]
+ },
+ {
+  "id": "0.2.43-fixed",
+  "version": "0.2.43",
+  "iso": "2026-11-18",
+  "kind": "fixed",
+  "title": "4 fixes",
+  "summary": "Large Gmail mailboxes no longer get stuck syncing history. One message whose structure Gmail describes in a way the IMAP parser rejects used to fail the same 500-message batch forever and keep every other folder from starting. Sync now sets that message aside, saves its headers anyway and carries on, and a failing folder no longer holds up the rest (#101).",
+  "details": [
+   "New-mail checks and background body downloads get past such a message too. Its body is downloaded whole if it is small, or loads when you open it.",
+   "Messages with slightly malformed Base64 bodies (stray characters, padding in the middle) now load instead of retrying forever as \"1 failed\".",
+   "Failed message retries back off up to an hour instead of retrying every minute."
+  ]
+ },
+ {
+  "id": "0.2.42-new",
+  "version": "0.2.42",
+  "iso": "2026-11-17",
+  "kind": "new",
+  "title": "Manual sync and account switching in the sidebar",
+  "summary": "Check for new mail on demand, switch accounts from the sidebar, and jump to an account's settings from there (#85, thanks @hungcuong9125).",
+  "details": [
+   "Private AI routing on OpenRouter. With OpenRouter as the AI endpoint, requests go only to providers that keep no data (on by default; turn it off in Settings > AI if your model has no such provider) (#91, thanks @andy-n).",
+   "Quick replies can be turned off. A setting in Settings > AI stops the composer from sending the thread to the AI for reply suggestions (#92, thanks @andy-n)."
+  ]
+ },
+ {
+  "id": "0.2.42-improved",
+  "version": "0.2.42",
+  "iso": "2026-11-17",
+  "kind": "improved",
+  "title": "3 changes",
+  "summary": "The search field fills the row and lines up with the Search/Ask toggle, and no longer draws a second focus ring around the text.",
+  "details": [
+   "Inbox lists and unread badges load much faster on large mailboxes (#100, thanks @andy-n).",
+   "The log file records less: info level by default, no sender addresses, unsubscribe links or search text, and it is readable only by you (#96, thanks @andy-n)."
+  ]
+ },
+ {
+  "id": "0.2.42-fixed",
+  "version": "0.2.42",
+  "iso": "2026-11-17",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Deleting forever from Trash works for messages moved there by Comail, on Gmail, Microsoft and other IMAP servers (#84, thanks @hungcuong9125).",
+  "details": [
+   "Opening mail from the full-screen calendar leaves the calendar (#82, thanks @hungcuong9125).",
+   "A malformed calendar invite can no longer crash mail sync, the calendar or reminders; a part the parser can't read is skipped (#88, #89, #90, thanks @andy-n).",
+   "Attachment names can't disguise their file type with right-to-left characters, and on Windows can't write outside Comail's attachment folder (#93, thanks @andy-n).",
+   "Opened and saved attachments are marked as downloaded, so macOS Gatekeeper and Windows SmartScreen check them first (#94, thanks @andy-n).",
+   "Remote images in messages are fetched without a referrer (#95, thanks @andy-n).",
+   "Raw server responses, which can include message headers, no longer reach error messages or the log (#97, thanks @andy-n).",
+   "Dependency updates for published advisories in ammonia, calamine, pulldown-cmark, rustls-webpki and others (#87, thanks @andy-n)."
+  ]
+ },
+ {
+  "id": "0.2.41-new",
+  "version": "0.2.41",
+  "iso": "2026-10-22",
+  "kind": "new",
+  "title": "Pinned sidebar",
+  "summary": "A Pin button keeps the navigation sidebar docked next to your mail on windows 960px or wider; narrower windows fall back to the drawer without losing the setting (#80, thanks @hungcuong9125).",
+  "details": []
+ },
+ {
+  "id": "0.2.41-improved",
+  "version": "0.2.41",
+  "iso": "2026-10-22",
+  "kind": "improved",
+  "title": "Simpler IMAP sign-in",
+  "summary": "The form asks only for your address, password and an optional sender name. Pick Fastmail, iCloud, Gmail or Custom from a row of buttons; preset servers fold into one line you can edit, and Custom guesses the server names from your address.",
+  "details": []
+ },
+ {
+  "id": "0.2.41-fixed",
+  "version": "0.2.41",
+  "iso": "2026-10-22",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "Settings opened during onboarding can be scrolled again; grabbing its scrollbar used to drag the window instead.",
+  "details": [
+   "When Google or Microsoft sign-in isn't set up yet, the sign-in buttons now open Settings on Accounts, where the setup fields are, instead of the first Settings page.",
+   "Conversations moved to Trash or Spam no longer linger in All, Starred or Snoozed, and their unread mail no longer counts toward other badges (#79, thanks @hungcuong9125)."
+  ]
+ },
+ {
+  "id": "0.2.40-new",
+  "version": "0.2.40",
+  "iso": "2026-10-19",
+  "kind": "new",
+  "title": "Sender name",
+  "summary": "Each account's edit dialog has a new \"Sender name\" field, the name recipients see next to your address. It takes up to 60 characters, enough for a full name plus an organization. Changes apply to the next email you send.",
+  "details": []
+ },
+ {
+  "id": "0.2.40-improved",
+  "version": "0.2.40",
+  "iso": "2026-10-19",
+  "kind": "improved",
+  "title": "The old \"Display name\" field is now called \"Inbox label\", to make clear it only labels inbox rows and never shows to recipients.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.40-fixed",
+  "version": "0.2.40",
+  "iso": "2026-10-19",
+  "kind": "fixed",
+  "title": "Mail sent from Google and Microsoft accounts went out as the bare email address because sign-in never saved a name (#77). New sign-ins now pick up the name from your Google or Microsoft profile. For an account you already have, set the name under Settings › Accounts › Edit; signing in again also fills it in if it is still empty.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.39-new",
+  "version": "0.2.39",
+  "iso": "2026-10-18",
+  "kind": "new",
+  "title": "Splits can count every conversation",
+  "summary": "Each split rule has a new \"count every conversation\" option. When it is on, the tab badge counts everything the split holds, not only unread mail. Splits count unread only by default, as before.",
+  "details": []
+ },
+ {
+  "id": "0.2.39-fixed",
+  "version": "0.2.39",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Bulk actions on search results (for example selecting several is:unread results and pressing Read) now take effect. Before, they failed without reaching your mailbox (#75, thanks @knothhe).",
+  "details": [
+   "A bundled inbox row for a count-all split no longer looks unread when all of its mail has been read."
+  ]
+ },
+ {
+  "id": "0.2.38-new",
+  "version": "0.2.38",
+  "iso": "2026-10-18",
+  "kind": "new",
+  "title": "Forward with or without files",
+  "summary": "Forwarding a message now carries its attachments (not the images embedded in the body). An \"Include N attachments\" checkbox in the composer turns them off or back on. Files that haven't downloaded yet are fetched first, and Send waits for them.",
+  "details": []
+ },
+ {
+  "id": "0.2.38-fixed",
+  "version": "0.2.38",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "Opening an attachment in its default app no longer fails with \"Not allowed to open path\".",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.37-improved",
+  "version": "0.2.37",
+  "iso": "2026-10-18",
+  "kind": "improved",
+  "title": "AI model fields confirm saves",
+  "summary": "Picking a model from the list saves it right away and shows a short \"Saved\" check, on the main model and on every tier (Instant, Cheap, Intelligent).",
+  "details": []
+ },
+ {
+  "id": "0.2.37-fixed",
+  "version": "0.2.37",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "Saving an AI API key now loads the endpoint's model list immediately, so the model fields offer choices without reopening Settings.",
+  "details": [
+   "Picking a model from the dropdown no longer gets lost when Settings is closed right after (it used to save only on blur or Enter).",
+   "When the model list can't load, the hint says why (for example a rejected key or being offline) instead of waiting for a list that never comes."
+  ]
+ },
+ {
+  "id": "0.2.36-fixed",
+  "version": "0.2.36",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "Comail no longer stays stuck on \"Offline\" after the Mac wakes from a long sleep. Signing back in to the mail server now gives up after 30 seconds instead of waiting forever on a dead connection, and switching back to the Comail window while it shows Offline makes it reconnect right away.",
+  "details": [
+   "When the AI search filter fails because the AI provider rejected your API key, the error says so and offers an \"Open AI settings\" button.",
+   "The search bar no longer jumps sideways while you type: the loading spinner, AI filter button and result count keep fixed places."
+  ]
+ },
+ {
+  "id": "0.2.35-new",
+  "version": "0.2.35",
+  "iso": "2026-10-18",
+  "kind": "new",
+  "title": "AI filter in search",
+  "summary": "Describe the mail you want in plain words (\"all email from hoang with subject software update\") and press Cmd/Ctrl+O. The search box fills with the real filter, using your contacts' actual addresses. If a name fits several people, Comail asks which one: pick with 1-9 or a click, or type an answer.",
+  "details": [
+   "Keyboard navigation in the mailbox menu. The hamburger menu takes focus when it opens. Up/Down (or J/K) move through it, Enter opens a row, and Right/Left expand and collapse folders."
+  ]
+ },
+ {
+  "id": "0.2.35-improved",
+  "version": "0.2.35",
+  "iso": "2026-10-18",
+  "kind": "improved",
+  "title": "Ask AI reads more before answering",
+  "summary": "It can open whole conversations (including bodies that haven't downloaded yet), streams its answer as it writes, and no longer shows \"Let me search...\" filler as the answer.",
+  "details": []
+ },
+ {
+  "id": "0.2.35-fixed",
+  "version": "0.2.35",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "The Avatar inbox layout shows the hamburger menu icon again, instead of a home icon.",
+  "details": [
+   "The composer footer no longer wraps the shortcut hint and \"Draft saved\" onto several lines when space is tight.",
+   "A new search puts the highlight back on the first result."
+  ]
+ },
+ {
+  "id": "0.2.34-fixed",
+  "version": "0.2.34",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "macOS builds are back",
+  "summary": "The macOS builds of v0.2.31, v0.2.32 and v0.2.33 failed while compiling the new app icon, so those releases shipped only Windows and Linux installers and Macs were not offered the update. The icon is now compiled ahead of the build. This release includes the macOS .dmg and the auto-update, with everything from v0.2.31 to v0.2.33.",
+  "details": []
+ },
+ {
+  "id": "0.2.33-improved",
+  "version": "0.2.33",
+  "iso": "2026-10-18",
+  "kind": "improved",
+  "title": "Release pipeline change only (a first attempt at the macOS build fix). Its macOS build still failed, so it shipped Windows and Linux installers only.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.32-new",
+  "version": "0.2.32",
+  "iso": "2026-10-18",
+  "kind": "new",
+  "title": "Discard a draft any time",
+  "summary": "The composer has a Discard button and a Cmd/Ctrl+Shift+Backspace shortcut, so a saved draft can be thrown away even without unsaved edits.",
+  "details": [
+   "Delete draft. button on draft cards in a conversation."
+  ]
+ },
+ {
+  "id": "0.2.32-fixed",
+  "version": "0.2.32",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Trash in the Drafts view deletes only the drafts. The thread they reply to stays where it is instead of going to Trash with them.",
+  "details": [
+   "The From picker and other native dropdowns are readable on Windows and Linux (options use the theme's own colors instead of near-white text on white)."
+  ]
+ },
+ {
+  "id": "0.2.31-new",
+  "version": "0.2.31",
+  "iso": "2026-10-18",
+  "kind": "new",
+  "title": "AI clients over MCP",
+  "summary": "Comail can serve a local MCP endpoint (127.0.0.1 only, with a bearer token) so Claude Code, Claude Desktop, ChatGPT, Cursor, VS Code, Windsurf, Codex, Gemini CLI, Zed, LM Studio and other MCP clients can search, read and draft mail. Settings > AI clients (MCP) adds Comail to each app in one click or gives you a config to paste. Organizing and sending are separate permissions, both off by default, and recent tool calls are shown.",
+  "details": [
+   "Decision models. AI categories and the AI checks in rules and splits can go to a decision model that returns typed answers (yes/no with a confidence score, or one pick from a list) instead of chat text. Supported providers are TypeSafe Jev through OpenRouter, OpenAI's Decisions API, and any compatible endpoint. You can add backup providers, which are tried in order. Answers below a minimum confidence (60% by default) count as \"no\". If every provider fails, Comail falls back to the chat model, and with no AI at all, conditions and built-in sorting keep working. Set it up in Settings > AI > Decision model, where a Test button checks each provider.",
+   "Rules with conditions and AI checks. A new rules editor matches on sender, recipient, subject, label, automated mail, and attachments, combined with AND / OR / NOT, plus an optional yes/no AI check. The AI is only asked about mail that passes the condition. Split inbox tabs can use AI checks too, and \"Run automations\" re-applies everything to existing mail.",
+   "Avatar inbox. A second inbox style, alongside the classic dense list, with taller rows and sender pictures. You choose between them by clicking a preview in Settings. Each sender's picture is looked up once (Gravatar, then the company's BIMI brand logo, then the site icon), cached on disk, and can be turned off. Webmail domains never show the provider's logo.",
+   "Bundles. In the avatar inbox, the tabs other than Important collapse into single rows that preview their newest senders.",
+   "Inbox layout options. show or hide the bundles above Important mail, and turn the Today / Yesterday date headers on or off.",
+   "Accent color and fonts. Pick an accent color and a typeface from a curated set or any Google Font.",
+   "\"New mail\" dots on inbox tabs. for tabs that got mail since you last looked at them.",
+   "Verification codes. One-time codes (\"Your code is 482913\") are detected in incoming mail. They appear in the notification and can be copied to the clipboard automatically; on a Mac, Universal Clipboard makes them pasteable on your iPhone. Prices, phone numbers, dates, and order numbers are ignored.",
+   "Apple Intelligence (macOS 26+, Apple silicon). Choose Apple's on-device model as the AI provider. It needs no API key, costs nothing, works offline, and keeps everything on your Mac. Settings tells you why it's unavailable when it is (wrong hardware, Apple Intelligence turned off, model still downloading, or an older macOS).",
+   "Siri and Shortcuts (macOS). Six actions: Get Latest Verification Code, Check Unread Mail, Catch Up on Mail, Ask About My Email, Compose Email, and Search Mail.",
+   "Calendar day view and sidebar. A Day view next to Week and Month, a time grid with a live \"now\" line, a mini month for jumping between dates, per-calendar visibility toggles, and a popover listing every event on busy days.",
+   "Better attachment viewer. Dedicated viewers for PDF, images, Word, spreadsheets, slides, and plain text, with thumbnails.",
+   "Search learns from you. Threads and senders you open from search results rank higher next time. This history stays on your device and you can clear it in Settings.",
+   "Tips bar. A dismissible strip that teaches the core shortcuts (done, snooze, compose, search, command palette).",
+   "Signature preview. in the signature editor.",
+   "A search_eval example for testing search ranking offline against a copy of a real mailbox."
+  ]
+ },
+ {
+  "id": "0.2.31-improved",
+  "version": "0.2.31",
+  "iso": "2026-10-18",
+  "kind": "improved",
+  "title": "6 changes",
+  "summary": "A new onboarding flow (connect an account, sync, personalize, learn the shortcuts) replaces the cinematic first-run intro.",
+  "details": [
+   "New app icon.",
+   "The macOS .dmg opens to a branded window that shows where to drag Comail.",
+   "The Settings layout has been reorganized into grouped sections (Appearance, Notifications, Reading & sending, Models & provider, Advanced), and each page now has a one-line description.",
+   "New shared UI components (buttons, fields, menus, modals, icons) give screens a more consistent look.",
+   "Contact autocomplete now ranks the people you email most at the top. Recipients of mail sent from Comail were never counted, and a migration recounts them from the mail you've already sent."
+  ]
+ },
+ {
+  "id": "0.2.31-fixed",
+  "version": "0.2.31",
+  "iso": "2026-10-18",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "Inline images in sent mail (pasted screenshots, signature logos) now go in a proper multipart/related part, so Gmail, Apple Mail, and Outlook display them instead of showing a broken image or an extra attachment.",
+  "details": [
+   "Switching signatures on a saved draft replaces the old signature instead of adding a second one.",
+   "If a screen crashes while rendering, Comail now shows a recovery card instead of a blank window."
+  ]
+ },
+ {
+  "id": "0.2.30-new",
+  "version": "0.2.30",
+  "iso": "2026-09-02",
+  "kind": "new",
+  "title": "Create a split rule directly from an email message.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.30-fixed",
+  "version": "0.2.30",
+  "iso": "2026-09-02",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "U / Cmd+U no longer says \"No unsubscribe link\" for threads that aren't open, or for mail synced before v0.2.27.",
+  "details": [
+   "Toasts have been restyled."
+  ]
+ },
+ {
+  "id": "0.2.29-new",
+  "version": "0.2.29",
+  "iso": "2026-08-06",
+  "kind": "new",
+  "title": "3 additions",
+  "summary": "Comail remembers the window's size and position.",
+  "details": [
+   "A first-day-of-week setting.",
+   "Formatting shortcuts in compose, plus a Clear formatting command."
+  ]
+ },
+ {
+  "id": "0.2.29-fixed",
+  "version": "0.2.29",
+  "iso": "2026-08-06",
+  "kind": "fixed",
+  "title": "Exchange IMAP authentication glitches are now retried.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.28-improved",
+  "version": "0.2.28",
+  "iso": "2026-08-02",
+  "kind": "improved",
+  "title": "2 changes",
+  "summary": "Account markers are now colored dots, and you can turn them on or off.",
+  "details": [
+   "Each account can have its own color and short name, picked by default from a curated palette."
+  ]
+ },
+ {
+  "id": "0.2.27-new",
+  "version": "0.2.27",
+  "iso": "2026-08-02",
+  "kind": "new",
+  "title": "2 additions",
+  "summary": "One-click unsubscribe (RFC 8058), and unsubscribe for mailto: links, which sends the email for you.",
+  "details": [
+   "An unsubscribe button in the thread view."
+  ]
+ },
+ {
+  "id": "0.2.27-improved",
+  "version": "0.2.27",
+  "iso": "2026-08-02",
+  "kind": "improved",
+  "title": "Unsubscribe toasts now say what actually happened.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.26-new",
+  "version": "0.2.26",
+  "iso": "2026-08-02",
+  "kind": "new",
+  "title": "4 additions",
+  "summary": "A banner when an account needs to sign in again.",
+  "details": [
+   "Account markers in the inbox.",
+   "Calendar colors and local calendars.",
+   "Split exclusions."
+  ]
+ },
+ {
+  "id": "0.2.25-new",
+  "version": "0.2.25",
+  "iso": "2026-07-21",
+  "kind": "new",
+  "title": "Attach files by clicking to choose them or dragging them into compose.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.24-improved",
+  "version": "0.2.24",
+  "iso": "2026-07-20",
+  "kind": "improved",
+  "title": "You can delete any calendar event, including ones you didn't organize.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.23-fixed",
+  "version": "0.2.23",
+  "iso": "2026-07-20",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Deleted recurring calendar series no longer come back.",
+  "details": [
+   "Error toasts show the real reason."
+  ]
+ },
+ {
+  "id": "0.2.22-fixed",
+  "version": "0.2.22",
+  "iso": "2026-07-17",
+  "kind": "fixed",
+  "title": "3 fixes",
+  "summary": "Keyboard shortcuts keep working after clicking inside an email.",
+  "details": [
+   "Opening a thread scrolls reliably.",
+   "The send chime is quieter."
+  ]
+ },
+ {
+  "id": "0.2.21-new",
+  "version": "0.2.21",
+  "iso": "2026-07-17",
+  "kind": "new",
+  "title": "2 additions",
+  "summary": "A search operator guide that covers dates and sorting.",
+  "details": [
+   "Ask can be limited to one account."
+  ]
+ },
+ {
+  "id": "0.2.21-fixed",
+  "version": "0.2.21",
+  "iso": "2026-07-17",
+  "kind": "fixed",
+  "title": "Scrolling after auto-advance.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.20-new",
+  "version": "0.2.20",
+  "iso": "2026-07-16",
+  "kind": "new",
+  "title": "2 additions",
+  "summary": "A warning when a send is stuck waiting for you to sign in again.",
+  "details": [
+   "A Compose button."
+  ]
+ },
+ {
+  "id": "0.2.19-new",
+  "version": "0.2.19",
+  "iso": "2026-07-16",
+  "kind": "new",
+  "title": "3 additions",
+  "summary": "Activity heatmaps.",
+  "details": [
+   "Guidance for setting up Google Calendar.",
+   "A Gmail-style select-all toggle."
+  ]
+ },
+ {
+  "id": "0.2.18-new",
+  "version": "0.2.18",
+  "iso": "2026-07-16",
+  "kind": "new",
+  "title": "3 additions",
+  "summary": "AI thread summaries now stream in and suggest calendar events.",
+  "details": [
+   "An email activity dashboard.",
+   "Contact autocomplete per account."
+  ]
+ },
+ {
+  "id": "0.2.17-new",
+  "version": "0.2.17",
+  "iso": "2026-07-15",
+  "kind": "new",
+  "title": "2 additions",
+  "summary": "@-mentions in compose.",
+  "details": [
+   "Start and end times for calendar events."
+  ]
+ },
+ {
+  "id": "0.2.17-fixed",
+  "version": "0.2.17",
+  "iso": "2026-07-15",
+  "kind": "fixed",
+  "title": "Quoting of text in Unicode NFD form.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.16-new",
+  "version": "0.2.16",
+  "iso": "2026-07-15",
+  "kind": "new",
+  "title": "3 additions",
+  "summary": "Local AI usage tracking that records model, scenario, and token counts only, never prompts or responses.",
+  "details": [
+   "AI automations can add a subject prefix or a note that only you see. The original message is never modified.",
+   "Custom splits and auto-label tabs share one ordering that you can rearrange."
+  ]
+ },
+ {
+  "id": "0.2.16-fixed",
+  "version": "0.2.16",
+  "iso": "2026-07-15",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Signature logos that only declare a height no longer stretch to full width.",
+  "details": [
+   "Settings panels show a single, tidy scrollbar."
+  ]
+ },
+ {
+  "id": "0.2.15-new",
+  "version": "0.2.15",
+  "iso": "2026-07-15",
+  "kind": "new",
+  "title": "4 additions",
+  "summary": "Hybrid inbox routing: each email lands in exactly one tab. Your rules run first, then an optional AI classifier, then the built-in Marketing/News/Social/Pitch heuristics, then Important or Other.",
+  "details": [
+   "Split rules can route to any tab, match on To/Cc and attachments, and be dragged to reorder (priority numbers are shown).",
+   "\"Sort mail into categories\" with AI, with decisions cached by sender.",
+   "Auto categories can be deleted individually."
+  ]
+ },
+ {
+  "id": "0.2.15-fixed",
+  "version": "0.2.15",
+  "iso": "2026-07-15",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Automated mail no longer shows up in both Other and its category.",
+  "details": [
+   "RFC 2047-encoded attachment filenames are decoded."
+  ]
+ },
+ {
+  "id": "0.2.14-new",
+  "version": "0.2.14",
+  "iso": "2026-07-14",
+  "kind": "new",
+  "title": "3 additions",
+  "summary": "Two-way Microsoft 365 calendar sync through Microsoft Graph.",
+  "details": [
+   "Per-account themes, and a new Holiday theme.",
+   "One-click AI signature generation."
+  ]
+ },
+ {
+  "id": "0.2.13-new",
+  "version": "0.2.13",
+  "iso": "2026-07-14",
+  "kind": "new",
+  "title": "2 additions",
+  "summary": "A right-click menu on thread rows that works on the current selection.",
+  "details": [
+   "The left and right arrow keys move between threads, like J and K."
+  ]
+ },
+ {
+  "id": "0.2.12-fixed",
+  "version": "0.2.12",
+  "iso": "2026-07-14",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Remote images served over plain HTTP load by upgrading to HTTPS.",
+  "details": [
+   "Opening a thread scrolls to the first unread message."
+  ]
+ },
+ {
+  "id": "0.2.11-fixed",
+  "version": "0.2.11",
+  "iso": "2026-07-14",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Large Microsoft refresh tokens are split into chunks so they fit in Windows secure storage.",
+  "details": [
+   "Text in HTML emails, such as one-time codes, can be selected and copied."
+  ]
+ },
+ {
+  "id": "0.2.10-new",
+  "version": "0.2.10",
+  "iso": "2026-07-14",
+  "kind": "new",
+  "title": "4 additions",
+  "summary": "In-app update downloads with live progress.",
+  "details": [
+   "The command palette can jump to folders and search mail, and runs the AI action for queries that start with a verb.",
+   "Calendar quick-create recognizes online meetings and creates real Teams meetings.",
+   "subject: and body: operators with quoted phrases."
+  ]
+ },
+ {
+  "id": "0.2.10-fixed",
+  "version": "0.2.10",
+  "iso": "2026-07-14",
+  "kind": "fixed",
+  "title": "No white flash at launch.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.9-new",
+  "version": "0.2.9",
+  "iso": "2026-07-14",
+  "kind": "new",
+  "title": "4 additions",
+  "summary": "A flow for signing an account back in.",
+  "details": [
+   "Address chips in the thread view.",
+   "A redesigned calendar event form.",
+   "Notifications while the window is unfocused."
+  ]
+ },
+ {
+  "id": "0.2.9-fixed",
+  "version": "0.2.9",
+  "iso": "2026-07-14",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "Recovery from misdecoded MIME, and repair of the full-text index.",
+  "details": [
+   "Thread and message loading is faster thanks to batching."
+  ]
+ },
+ {
+  "id": "0.2.9-improved",
+  "version": "0.2.9",
+  "iso": "2026-07-14",
+  "kind": "improved",
+  "title": "One NSIS installer for Windows, and tidier release assets.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.8-new",
+  "version": "0.2.8",
+  "iso": "2026-07-14",
+  "kind": "new",
+  "title": "A cinematic first-run intro.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.8-fixed",
+  "version": "0.2.8",
+  "iso": "2026-07-14",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "The keyring prompt now appears after the intro, not during it.",
+  "details": [
+   "Sync handles failures better, and notifications have been improved."
+  ]
+ },
+ {
+  "id": "0.2.7-fixed",
+  "version": "0.2.7",
+  "iso": "2026-07-13",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "No more blip on the first click; audio is unlocked silently.",
+  "details": [
+   "Robot senders (noreply, alerts) never trigger the chime."
+  ]
+ },
+ {
+  "id": "0.2.6-fixed",
+  "version": "0.2.6",
+  "iso": "2026-07-13",
+  "kind": "fixed",
+  "title": "2 fixes",
+  "summary": "No chime for mail that arrived while Comail was closed.",
+  "details": [
+   "Hovering no longer selects rows in the thread list."
+  ]
+ },
+ {
+  "id": "0.2.5-new",
+  "version": "0.2.5",
+  "iso": "2026-07-13",
+  "kind": "new",
+  "title": "4 additions",
+  "summary": "Ask AI, with streamed reasoning and source previews.",
+  "details": [
+   "Search exclusions (exclude: and -term).",
+   "An unread badge on the dock.",
+   "Attachment previews."
+  ]
+ },
+ {
+  "id": "0.2.4-new",
+  "version": "0.2.4",
+  "iso": "2026-07-13",
+  "kind": "new",
+  "title": "2 additions",
+  "summary": "Header backfill that resumes from checkpoints.",
+  "details": [
+   "A dedicated connection for history sync, so new mail arrives instantly over IDLE."
+  ]
+ },
+ {
+  "id": "0.2.4-fixed",
+  "version": "0.2.4",
+  "iso": "2026-07-13",
+  "kind": "fixed",
+  "title": "Office 365 throttling.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.3-improved",
+  "version": "0.2.3",
+  "iso": "2026-07-13",
+  "kind": "improved",
+  "title": "Smarter search ranking, and a rate limit on the chime.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.3-fixed",
+  "version": "0.2.3",
+  "iso": "2026-07-13",
+  "kind": "fixed",
+  "title": "Shortcut routing.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.2-new",
+  "version": "0.2.2",
+  "iso": "2026-07-13",
+  "kind": "new",
+  "title": "Message details with \"via\", sender search, and sounds.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.2-improved",
+  "version": "0.2.2",
+  "iso": "2026-07-13",
+  "kind": "improved",
+  "title": "Improvements to sync and IMAP.",
+  "summary": "",
+  "details": []
+ },
+ {
+  "id": "0.2.1-fixed",
+  "version": "0.2.1",
+  "iso": "2026-07-12",
+  "kind": "fixed",
+  "title": "OAuth issues. Logs now persist, and the setup guide has been overhauled.",
+  "summary": "",
+  "details": []
+ }
+]

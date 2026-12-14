@@ -7,4 +7,12 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        changelog: fileURLToPath(new URL("./changelog/index.html", import.meta.url)),
+      },
+    },
+  },
 });
