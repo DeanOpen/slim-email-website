@@ -23,22 +23,29 @@ const features = [
 ];
 
 const faq = [
-  { id: "rename", question: "Is this the same app as Comail?", answer: "Yes. Comail becomes Slim.email on 31 December 2026. Your mail, accounts and settings stay as they are, and the app updates itself, so there's nothing to reinstall." },
-  { id: "keychain", question: "Will my Mac ask for my password after the update?", answer: "The Mac app will be signed by its new publisher. macOS may ask once for your Mac password so Slim.email can use its saved sign-ins. Choose Always Allow and you won't be asked again." },
+  { id: "rename", question: "Is this the same app as Comail?", answer: "Yes. Comail is becoming Slim Email with its next update. Your mail, accounts and settings stay as they are, the app updates itself, so there's nothing to reinstall, and searching for Comail on your computer still finds it." },
+  { id: "keychain", question: "Will my Mac ask for my password after the update?", answer: "The Mac app will be signed by its new publisher. macOS may ask once for your Mac password so Slim Email can use its saved sign-ins. Choose Always Allow and you won't be asked again." },
   { id: "price", question: "What does it cost?", answer: "The desktop app is free and open source under the AGPL-3.0 license, with no account and no subscription. Optional paid extras, starting with the mobile apps, are on the way." },
-  { id: "storage", question: "Where is my mail stored?", answer: "On your computer. Slim.email talks to your mail provider directly, with no server of ours in between, so everything opens instantly and keeps working offline." },
+  { id: "storage", question: "Where is my mail stored?", answer: "On your computer. Slim Email talks to your mail provider directly, with no server of ours in between, so everything opens instantly and keeps working offline." },
   { id: "accounts", question: "Which accounts work?", answer: "Gmail, Microsoft 365 and Outlook, iCloud, Fastmail, and any IMAP server, plus Proton Mail through Bridge. Calendars sync with Google, Microsoft 365 and any CalDAV server." },
   { id: "ai", question: "Do I need an AI subscription?", answer: "No. Search understands plain language on your computer without any AI service. Connecting an AI to ask questions across your mail is optional, and on a Mac with Apple Intelligence you can use Apple's on-device model with no key at all." },
-  { id: "mobile", question: "Is there a mobile app?", answer: "Not yet. Mobile apps are in the works, and they'll be the first paid part of Slim.email." },
+  { id: "mobile", question: "Is there a mobile app?", answer: "Not yet. Mobile apps are in the works, and they'll be the first paid part of Slim Email." },
 ];
 
 const number = new Intl.NumberFormat("en-US");
 const month = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const since = (iso: string | null) => (iso ? `Since ${month.format(new Date(iso))}` : "And counting");
 
-/** The rename happens on 31 December 2026: until then the pill announces it, after that it states it. */
-const RENAME_DAY = Date.UTC(2026, 11, 31);
-const renameLabel = (now = Date.now()) => now >= RENAME_DAY ? "Comail is now Slim.email" : "Comail becomes Slim.email on December 31";
+/** The rename ships in 0.2.68: until the latest release has it the pill announces it, after that it states it. */
+const RENAME_VERSION = [0, 2, 68];
+const renamed = (version?: string) => {
+  const parts = (version ?? "").split(".").map(Number);
+  for (let i = 0; i < RENAME_VERSION.length; i++) {
+    if ((parts[i] || 0) !== RENAME_VERSION[i]) return (parts[i] || 0) > RENAME_VERSION[i];
+  }
+  return true;
+};
+const renameLabel = (version?: string) => renamed(version) ? "Comail is now Slim Email" : "Comail is becoming Slim Email";
 
 export default function App() {
   const stats = useStats();
@@ -54,7 +61,7 @@ export default function App() {
       <Header />
       <main>
         <HeroSlim
-          announcement={{ label: renameLabel(), href: "#faq" }}
+          announcement={{ label: renameLabel(stats.installers?.mac?.version), href: "#faq" }}
           primaryAction={download}
           secondaryAction={{ label: "Take the tour", href: "#screens" }}
           downloads={stats.downloads}
@@ -86,7 +93,7 @@ export default function App() {
             title="A free alternative to Superhuman and Spark"
             description="Price, platforms, accounts and AI, side by side."
             columns={[
-              { id: "slim", name: "Slim.email", caption: "Free, open source", highlight: true },
+              { id: "slim", name: "Slim Email", caption: "Free, open source", highlight: true },
               { id: "superhuman", name: "Superhuman", caption: "Paid subscription" },
               { id: "spark", name: "Spark", caption: "Free, paid plans" },
             ]}
@@ -129,7 +136,7 @@ export default function App() {
         <div id="download">
           <CtaSection
             variant="split"
-            title="Get Slim.email"
+            title="Get Slim Email"
             description="Free for Mac, Windows and Linux. It checks for updates and asks before installing one."
             primaryAction={{ label: `Download for ${platformName}`, href: downloadUrl }}
             secondaryAction={{ label: "See what's new", href: "/changelog/" }}

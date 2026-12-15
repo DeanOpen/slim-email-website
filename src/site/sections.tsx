@@ -181,7 +181,7 @@ export function AiSection() {
           <p className={styles.lead}>It stays off until you turn it on. Use Apple's model on a Mac, or a key from the provider you already use. Answers link to the emails they came from.</p>
         </header>
         <div className={styles.aiGrid}>
-          <div className={styles.aiShot}><Screen name="ask" width={1620} height={1440} alt="Ask AI in Slim.email: a question about the roadmap deck and suggestions like What needs a reply from me today" /></div>
+          <div className={styles.aiShot}><Screen name="ask" width={1620} height={1440} alt="Ask AI in Slim Email: a question about the roadmap deck and suggestions like What needs a reply from me today" /></div>
           <ul className={styles.aiPoints}>
             {aiPoints.map(point => (
               <li key={point.title}>

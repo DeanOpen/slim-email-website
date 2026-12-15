@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 import { links } from "./links";
 import styles from "./site.module.css";
 
-const brand = { name: "Slim.email", href: "/", mark: <Logo className={styles.mark} /> };
+const brand = { name: "Slim Email", href: "/", mark: <Logo className={styles.mark} /> };
 
 /** The header both pages share. Section links point at the home page, so they work from What's new too. */
 export function Header({ current }: { current?: string }) {

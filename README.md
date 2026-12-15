@@ -1,6 +1,6 @@
 # slim.email website
 
-The landing page for Slim.email (formerly Comail). Vite, React and TypeScript, built with UIARC blocks.
+The landing page for Slim Email (formerly Comail). Vite, React and TypeScript, built with UIARC blocks.
 
 ## Develop
 

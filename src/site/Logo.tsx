@@ -1,4 +1,4 @@
-/** The Slim.email mark: an envelope drawn with one slim stroke. */
+/** The Slim Email mark: an envelope drawn with one slim stroke. */
 export function Logo({ className, size = 22 }: { className?: string; size?: number }) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">

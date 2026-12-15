@@ -2,7 +2,10 @@
  * Public numbers about the project, read from GitHub: downloads of the installers across every release, stars and releases.
  * Shared by the build (scripts/fetch-stats.ts writes a snapshot) and the Worker (/api/stats serves fresh numbers).
  */
-export const REPO_PATH = "NextOSP/comail";
+/** Where the releases live, newest home first. The repository is moving from NextOSP/comail to DeanOpen/slimemail:
+ *  until it does the new address answers 404, after it the old one redirects to the new. Both are asked at once and
+ *  the first in this order that answers is used, so nothing is counted twice. Keep in step with the app's updater. */
+export const REPO_PATHS = ["DeanOpen/slimemail", "NextOSP/comail"] as const;
 
 export interface Installer { url: string; version: string; size: number; name: string }
 
@@ -28,6 +31,8 @@ export interface ProjectStats {
   /** ISO date of the first release. */
   firstRelease: string | null;
   fetchedAt: string;
+  /** Which of REPO_PATHS answered. */
+  repo?: string;
 }
 
 interface Asset { name: string; download_count: number; browser_download_url: string; size: number }
@@ -72,12 +77,22 @@ export async function fetchStats(token?: string): Promise<ProjectStats> {
     if (!response.ok) throw new Error(`GitHub ${response.status} for ${path}`);
     return response.json() as Promise<T>;
   };
-  const repo = await get<{ stargazers_count: number }>(`repos/${REPO_PATH}`);
-  const releases: Release[] = [];
-  for (let page = 1; page <= 10; page++) {
-    const batch = await get<Release[]>(`repos/${REPO_PATH}/releases?per_page=100&page=${page}`);
-    releases.push(...batch);
-    if (batch.length < 100) break;
-  }
-  return summarize(releases, repo.stargazers_count);
+  const fromRepo = async (path: string): Promise<ProjectStats> => {
+    const repo = await get<{ stargazers_count: number }>(`repos/${path}`);
+    const releases: Release[] = [];
+    for (let page = 1; page <= 10; page++) {
+      const batch = await get<Release[]>(`repos/${path}/releases?per_page=100&page=${page}`);
+      releases.push(...batch);
+      if (batch.length < 100) break;
+    }
+    return { ...summarize(releases, repo.stargazers_count), repo: path };
+  };
+  return firstAnswer(await Promise.allSettled(REPO_PATHS.map(fromRepo)));
+}
+
+/** The first answer in list order; if none answered, the first failure. */
+export function firstAnswer<T>(results: PromiseSettledResult<T>[]): T {
+  const answer = results.find((result): result is PromiseFulfilledResult<T> => result.status === "fulfilled");
+  if (answer) return answer.value;
+  throw (results[0] as PromiseRejectedResult | undefined)?.reason ?? new Error("no repository answered");
 }

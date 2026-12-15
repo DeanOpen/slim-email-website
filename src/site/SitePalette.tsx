@@ -75,7 +75,7 @@ export function SitePalette({ platformName, downloadUrl = links.releases }: { pl
               <CommandPalette
                 items={items}
                 autoFocus
-                placeholder="Search Slim.email"
+                placeholder="Search Slim Email"
                 onClose={() => setOpen(false)}
                 onSelect={item => { setOpen(false); items.find(entry => entry.id === item.id)?.run(); }}
               />

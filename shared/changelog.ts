@@ -15,7 +15,23 @@ export interface ReleaseNote {
   details: string[];
 }
 
-export const CHANGELOG_URL = "https://raw.githubusercontent.com/NextOSP/comail/master/CHANGELOG.md";
+/** The app's CHANGELOG.md in each home of the repository, newest first (see REPO_PATHS in stats.ts). */
+export const CHANGELOG_URLS = [
+  "https://raw.githubusercontent.com/DeanOpen/slimemail/master/CHANGELOG.md",
+  "https://raw.githubusercontent.com/NextOSP/comail/master/CHANGELOG.md",
+] as const;
+
+/** CHANGELOG.md from whichever address has it: both are asked at once, the first in list order wins. */
+export async function fetchChangelog(): Promise<string> {
+  const results = await Promise.allSettled(CHANGELOG_URLS.map(async url => {
+    const response = await fetch(url, { headers: { "User-Agent": "slim-email-website" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+    return response.text();
+  }));
+  const answer = results.find((result): result is PromiseFulfilledResult<string> => result.status === "fulfilled");
+  if (answer) return answer.value;
+  throw (results[0] as PromiseRejectedResult).reason;
+}
 
 const KIND: Record<string, ReleaseKind> = { added: "new", changed: "improved", removed: "improved", deprecated: "improved", security: "fixed", fixed: "fixed" };
 

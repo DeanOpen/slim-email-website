@@ -1,5 +1,25 @@
 [
  {
+  "id": "0.2.67-improved",
+  "version": "0.2.67",
+  "iso": "2026-12-15",
+  "kind": "improved",
+  "title": "Up and down arrows scroll an open email",
+  "summary": "Open an email with Enter, read it with ↑ and ↓ (hold to keep scrolling), and go back with Esc, without clicking into the email first. N and P still move between the messages of a conversation, and Settings > Shortcuts can give the arrows back to Next and Previous message. In three panes the arrows still walk the list. (#241)",
+  "details": []
+ },
+ {
+  "id": "0.2.66-fixed",
+  "version": "0.2.66",
+  "iso": "2026-12-15",
+  "kind": "fixed",
+  "title": "Shortcuts act on the email under the mouse, as highlighted",
+  "summary": "Moving the mouse onto an email moves the keyboard cursor there, so E, #, H and the rest act on the row you point at, not on the email that was selected when Comail opened. Scrolling the list under a still mouse counts too. (#239)",
+  "details": [
+   "Shortcuts over a bundle act on its emails. With the mouse on a bundle row, a shortcut acts on the emails in that bundle, and never on a different email elsewhere in the list. A bundle with more emails than it shows is left alone; open it to act on them. (#239)"
+  ]
+ },
+ {
   "id": "0.2.65-new",
   "version": "0.2.65",
   "iso": "2026-12-14",

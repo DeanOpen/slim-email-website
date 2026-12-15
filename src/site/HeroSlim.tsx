@@ -32,7 +32,7 @@ export function HeroSlim({ announcement, primaryAction, secondaryAction, downloa
           </motion.a>
           <motion.h1 variants={heroRise} className={[shell.title, lumen.title, own.title].join(" ")}>Clear your inbox from the keyboard</motion.h1>
           <motion.p variants={heroRise} className={[shell.description, lumen.description].join(" ")}>
-            Slim.email is a free, open source mail app for Mac, Windows and Linux. It keeps your mail on your computer, so opening and searching never wait on a server.
+            Slim Email is a free, open source mail app for Mac, Windows and Linux. It keeps your mail on your computer, so opening and searching never wait on a server.
           </motion.p>
           <motion.div variants={heroRise} className={lumen.actions}>
             <ActionLink action={primaryAction} kind="primary" />
@@ -57,7 +57,7 @@ export function HeroSlim({ announcement, primaryAction, secondaryAction, downloa
             >
               <picture className={[lumen.window, own.window].join(" ")}>
                 <source media="(prefers-color-scheme: dark)" srcSet="/screens/inbox-dark.webp" />
-                <img src="/screens/inbox-light.webp" alt="Slim.email's inbox: tabs with unread counts, a calm list of mail and a command bar" width={2400} height={1500} fetchPriority="high" />
+                <img src="/screens/inbox-light.webp" alt="Slim Email's inbox: tabs with unread counts, a calm list of mail and a command bar" width={2400} height={1500} fetchPriority="high" />
               </picture>
             </motion.div>
           </div>
