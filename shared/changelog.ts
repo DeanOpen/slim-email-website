@@ -17,7 +17,7 @@ export interface ReleaseNote {
 
 /** The app's CHANGELOG.md in each home of the repository, newest first (see REPO_PATHS in stats.ts). */
 export const CHANGELOG_URLS = [
-  "https://raw.githubusercontent.com/DeanOpen/slimemail/master/CHANGELOG.md",
+  "https://raw.githubusercontent.com/DeanOpen/slim-email/master/CHANGELOG.md",
   "https://raw.githubusercontent.com/NextOSP/comail/master/CHANGELOG.md",
 ] as const;
 

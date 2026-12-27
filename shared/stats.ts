@@ -2,10 +2,10 @@
  * Public numbers about the project, read from GitHub: downloads of the installers across every release, stars and releases.
  * Shared by the build (scripts/fetch-stats.ts writes a snapshot) and the Worker (/api/stats serves fresh numbers).
  */
-/** Where the releases live, newest home first. The repository is moving from NextOSP/comail to DeanOpen/slimemail:
- *  until it does the new address answers 404, after it the old one redirects to the new. Both are asked at once and
+/** Where the releases live, newest home first. The repository moved from NextOSP/comail to DeanOpen/slim-email,
+ *  and the old address redirects there. Both are asked at once and
  *  the first in this order that answers is used, so nothing is counted twice. Keep in step with the app's updater. */
-export const REPO_PATHS = ["DeanOpen/slimemail", "NextOSP/comail"] as const;
+export const REPO_PATHS = ["DeanOpen/slim-email", "NextOSP/comail"] as const;
 
 export interface Installer { url: string; version: string; size: number; name: string }
 

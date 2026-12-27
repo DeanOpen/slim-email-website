@@ -1,7 +1,6 @@
 import type { Installer, Installers } from "../../shared/stats";
-/** Where the project lives. It is moving to DeanOpen/slimemail; GitHub sends this address there after the move, and
- *  the download buttons already follow whichever repository answers (REPO_PATHS in shared/stats.ts). */
-export const REPO = "https://github.com/NextOSP/comail";
+/** Where the project lives. GitHub still sends its first address, NextOSP/comail, here. */
+export const REPO = "https://github.com/DeanOpen/slim-email";
 
 export const links = {
   repo: REPO,
