@@ -15,7 +15,7 @@ function Render({ name, alt, width, height }: { name: string; alt: string; width
   );
 }
 
-const FRAMES = 32;
+const FRAMES = 48;
 const LAST = String(FRAMES - 1).padStart(2, "0");
 
 /** Resolves with the loaded picture, or null when it fails twice. */
@@ -77,7 +77,7 @@ function Unfold({ children }: { children: ReactNode }) {
     const load = async () => {
       const theme = dark.matches ? "dark" : "light";
       // Waits for the files only: decoding them all ahead takes 200 MB, and Chrome gives up on some when it is busy.
-      const next = await Promise.all(Array.from({ length: FRAMES }, (_, i) => fetchFrame(src(`pair-${String(i).padStart(2, "0")}`, theme))));
+      const next = await Promise.all(Array.from({ length: FRAMES }, (_, i) => fetchFrame(src(`unfold-${String(i).padStart(2, "0")}`, theme))));
       if (gone || theme !== (dark.matches ? "dark" : "light")) return;
       // One that never came is stood in for by the one before it.
       const first = next.find(image => image != null);
@@ -112,7 +112,7 @@ function Unfold({ children }: { children: ReactNode }) {
     <div className={styles.track} ref={track} data-calm={calm ? "" : undefined}>
       <div className={styles.stage} ref={stage}>
         <div className={styles.unfold} data-ready={ready ? "" : undefined}>
-          <Render name={`pair-${LAST}`} width={1900} height={817} alt="An iPhone Duo and a Galaxy Z Fold8 side by side, both open, with the inbox on the left half and an email on the right half" />
+          <Render name={`unfold-${LAST}`} width={1900} height={817} alt="An iPhone Duo and a Galaxy Z Fold8 side by side, both open, with the inbox on the left half and an email on the right half" />
           <canvas ref={canvas} aria-hidden="true" />
         </div>
         {children}

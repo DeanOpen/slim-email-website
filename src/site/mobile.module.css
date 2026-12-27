@@ -8,7 +8,7 @@
 
 /* The phones are held in the middle of the window for the length of ::after, which is the scrolling that opens them. */
 .track { margin-top: var(--space-6); }
-.track::after { display: block; height: 110svh; content: ""; }
+.track::after { display: block; height: 130svh; content: ""; }
 .track[data-calm]::after { content: none; }
 .stage { position: sticky; top: max(4.5rem, calc(50svh - 21rem)); }
 

@@ -45,7 +45,13 @@ await Promise.all(["light", "dark"].map(async theme => {
       <div class="g"><img src="data:image/webp;base64,${image}">${status}${cam ? `<div class="k" style="left:${cam[0]}px;top:${cam[1]}px;width:${cam[2]}px;height:${cam[3]}px"></div>` : ""}</div>`);
     await page.waitForFunction(() => document.images[0].complete && document.fonts.status === "loaded");
     // Clipped, not a small window: Chrome repeats the picture in windows under 500 px.
-    await page.screenshot({ path: `${out}/${name}-${theme}.png`, clip: { x: 0, y: 0, width: w + 2 * b, height: h + 2 * b } });
+    const clip = { x: 0, y: 0, width: w + 2 * b, height: h + 2 * b };
+    await page.screenshot({ path: `${out}/${name}-${theme}.png`, clip });
+    // Out of focus, for the display that is turning away or not flat yet. The border and the camera stay sharp.
+    if (/^(duo|fold8)-/.test(name)) for (const blur of [3, 9, 30]) {
+      await page.evaluate(px => { for (const e of document.querySelectorAll(".g > :not(.k)")) e.style.filter = `blur(${px}px)`; document.querySelector(".g > img").style.scale = 1 + px / 250; }, blur);
+      await page.screenshot({ path: `${out}/${name}-${theme}-blur${blur}.png`, clip });
+    }
   }
 }));
 await browser.close();

@@ -2,7 +2,7 @@
 
 blender -b --factory-startup -P render/phones.py -- <textures> <out> <scene> <light|dark> [--frames 0,10,35] [--width 1600] [--samples 96]
 
-Scenes: pair (an iPhone Duo and a Galaxy Z Fold8 side by side, 32 frames from closed to open), half, phones, desk. Sizes are centimetres of the real devices.
+Scenes: pair (an iPhone Duo and a Galaxy Z Fold8 side by side, 48 frames from closed to open), half, phones, desk. Sizes are centimetres of the real devices.
 """
 import bpy, math, sys, os
 from mathutils import Matrix, Vector
@@ -10,7 +10,8 @@ from mathutils import Matrix, Vector
 args = sys.argv[sys.argv.index("--") + 1:]
 TEX, OUT, SCENE, THEME = args[:4]
 opt = {args[i][2:]: args[i + 1] for i in range(4, len(args), 2)}
-FRAMES = 32
+FRAMES = 48
+LIT = 0.97  # a display that is on
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -39,7 +40,57 @@ def display(name):
     img.extension = "EXTEND"
     p = t.nodes["Principled BSDF"]
     t.links.new(img.outputs["Color"], p.inputs["Emission Color"])
-    p.inputs["Emission Strength"].default_value = 0.97
+    p.inputs["Emission Strength"].default_value = LIT
+    return m
+
+
+def folding_display(name, inner):
+    """A display that goes out of focus and into shade towards its moving edge, by the values "blur" and "shade"."""
+    m = display(name)
+    t = m.node_tree
+    p = t.nodes["Principled BSDF"]
+
+    def math_node(op, a, b=0.0, clamp=False):
+        n = t.nodes.new("ShaderNodeMath")
+        n.operation, n.use_clamp = op, clamp
+        for i, x in enumerate((a, b)):
+            if isinstance(x, (int, float)):
+                n.inputs[i].default_value = x
+            else:
+                t.links.new(x, n.inputs[i])
+        return n.outputs[0]
+
+    def value(label):
+        n = t.nodes.new("ShaderNodeValue")
+        n.name = label
+        return n.outputs[0]
+
+    def mix(f, a, b):
+        n = t.nodes.new("ShaderNodeMix")
+        n.data_type = "RGBA"
+        for i, x in ((0, f), (6, a), (7, b)):
+            t.links.new(x, n.inputs[i])
+        return n.outputs[2]
+
+    pictures = [next(n for n in t.nodes if n.type == "TEX_IMAGE").outputs[0]]
+    for blur in (3, 9, 30):
+        n = t.nodes.new("ShaderNodeTexImage")
+        n.image = bpy.data.images.load(os.path.join(TEX, f"{name}-{THEME}-blur{blur}.png"))
+        n.extension = "EXTEND"
+        pictures.append(n.outputs[0])
+    xyz = t.nodes.new("ShaderNodeSeparateXYZ")
+    t.links.new(t.nodes.new("ShaderNodeTexCoord").outputs["UV"], xyz.inputs[0])
+    u = xyz.outputs[0]
+    # 0 at the fold, 1 at the edge that moves. The other half of the inner display stays at 0.
+    away = math_node("SUBTRACT", 1.0, math_node("MULTIPLY", u, 2.0), True) if inner else u
+    blur, shade = value("blur"), value("shade")
+    level = math_node("MULTIPLY", blur, math_node("MULTIPLY", away, 4.0) if inner else math_node("ADD", math_node("MULTIPLY", away, 2.0), .5))
+    picture = pictures[0]
+    for i, softer in enumerate(pictures[1:]):
+        picture = mix(math_node("SUBTRACT", math_node("MULTIPLY", level, 1.5), float(i), True), picture, softer)
+    t.links.new(picture, p.inputs["Emission Color"])
+    dark = math_node("MULTIPLY", shade, math_node("POWER", away, 1.4) if inner else math_node("ADD", math_node("MULTIPLY", away, .6), .4))
+    t.links.new(math_node("MULTIPLY", math_node("POWER", math_node("SUBTRACT", 1.0, dark, True), 2.2), LIT), p.inputs["Emission Strength"])
     return m
 
 
@@ -158,8 +209,18 @@ class Foldable:
         # The spine that shows when it is closed.
         self.spine = slab("spine", 2 * t + .1, h - .12, .2, [.09] * 4, material("spine", tuple(c * .8 for c in tone), metal=1, rough=.3), .09)
         self.spine.parent = self.root
-        self.sheet_mat = inner
+        self.sheet_mat, self.cover_mat = inner, cover
         self.sheet = None
+
+    def power(self, theta):
+        """As on the real ones: the outer picture blurs and darkens while it turns away, the inner one is on from the
+        start, and its moving half comes into focus as it lies down."""
+        def ramp(a, b):
+            p = min(1, max(0, (math.degrees(theta) - a) / (b - a)))
+            return p * p * (3 - 2 * p)
+        for m, blur, shade in ((self.cover_mat, ramp(178, 125), ramp(178, 100)), (self.sheet_mat, ramp(3, 48), .92 * ramp(3, 70))):
+            m.node_tree.nodes["blur"].outputs[0].default_value = blur
+            m.node_tree.nodes["shade"].outputs[0].default_value = shade
 
     def fold(self, theta):
         """theta: 0 flat, pi closed. The right half stays where it is; the left one turns over it."""
@@ -260,8 +321,8 @@ if SCENE == "pair":
     W, H = 2000, 860
     frames = range(FRAMES)
     pair = [
-        (Foldable(16.6, 11.9, .48, 1.05, SILVER, display("duo-open"), display("duo-closed")), 16.6, 11.9, -10.2, 8),
-        (Foldable(16.14, 12.39, .45, .85, GRAPHITE, display("fold8-open"), display("fold8-closed")), 16.14, 12.39, 10.2, -8),
+        (Foldable(16.6, 11.9, .48, 1.05, SILVER, folding_display("duo-open", True), folding_display("duo-closed", False)), 16.6, 11.9, -9.9, 3),
+        (Foldable(16.14, 12.39, .45, .85, GRAPHITE, folding_display("fold8-open", True), folding_display("fold8-closed", False)), 16.14, 12.39, 9.9, -3),
     ]
 
     def pose(i):
@@ -269,14 +330,15 @@ if SCENE == "pair":
             # The second one follows a moment later.
             p = min(1, max(0, (i / (FRAMES - 1) * (1 + .14) - late)))
             e = p * p * (3 - 2 * p)
-            theta = math.radians(179.4 - (179.4 - 24) * e)
+            theta = math.radians(179.4 * (1 - e))
             f.fold(theta)
-            # The right half stays put while the left one turns over it; open, the two share what is left of the bend.
-            yaw = theta / 2 * (1 - e ** 3)
-            f.root.matrix_world = (Matrix.Translation((x, 0, 0)) @ Matrix.Rotation(math.radians(-22 * (1 - e) + face * e), 4, "Z")
+            f.power(theta)
+            # The right half keeps facing us; the left one turns over towards us.
+            yaw = theta / 2
+            f.root.matrix_world = (Matrix.Translation((x, 0, 0)) @ Matrix.Rotation(math.radians(-9 * (1 - e) + face * e), 4, "Z")
                                    @ Matrix.Translation((-w / 4 * (1 - e), 0, h / 2)) @ STAND @ Matrix.Rotation(yaw, 4, "Y"))
 
-    camera((0, -120, 19), (0, 0, 5.7), 104)
+    camera((0, -150, 15), (0, 0, 5.75), 130)
     light = THEME == "light"
     area((-34, -30, 44), (0, 0, 6), 26, 15000 if light else 8000)
     area((44, -8, 18), (0, 0, 6), 8, 5200, 34)

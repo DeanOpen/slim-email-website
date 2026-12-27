@@ -47,9 +47,9 @@ const writeReply = async page => {
 };
 const shots = {
   "duo-open": ["duo-open", openMail],
-  "duo-closed": ["duo-closed", async () => {}],
+  "duo-closed": ["duo-closed", openMail],
   "fold8-open": ["fold8-open", openMail],
-  "fold8-closed": ["fold8-closed", async () => {}],
+  "fold8-closed": ["fold8-closed", openMail],
   "ultra-open": ["ultra-open", openMail],
   "ultra-closed": ["ultra-closed", async () => {}],
   "fold-half": ["ultra-half", openMail],
