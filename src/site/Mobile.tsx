@@ -18,6 +18,14 @@ function Render({ name, alt, width, height }: { name: string; alt: string; width
 const FRAMES = 32;
 const LAST = String(FRAMES - 1).padStart(2, "0");
 
+/** Resolves with the loaded picture, or null when it fails twice. */
+const fetchFrame = (url: string, again = true) => new Promise<HTMLImageElement | null>(done => {
+  const image = new Image();
+  image.onload = () => done(image);
+  image.onerror = () => { if (again) setTimeout(() => done(fetchFrame(url, false)), 1000); else done(null); };
+  image.src = url;
+});
+
 /**
  * Both foldables open as the page scrolls past, and close again on the way back. The last frame is an ordinary picture;
  * the others load once the section is near, and people who asked for less motion only ever get the picture.
@@ -67,16 +75,13 @@ function Unfold() {
     const load = async () => {
       const theme = dark.matches ? "dark" : "light";
       // Waits for the files only: decoding them all ahead takes 200 MB, and Chrome gives up on some when it is busy.
-      const next = await Promise.all(Array.from({ length: FRAMES }, (_, i) => new Promise<HTMLImageElement | null>(done => {
-        const image = new Image();
-        image.onload = () => done(image);
-        image.onerror = () => done(null);
-        image.src = src(`pair-${String(i).padStart(2, "0")}`, theme);
-      })));
+      const next = await Promise.all(Array.from({ length: FRAMES }, (_, i) => fetchFrame(src(`pair-${String(i).padStart(2, "0")}`, theme))));
       if (gone || theme !== (dark.matches ? "dark" : "light")) return;
-      const loaded = next.filter(image => image != null);
-      if (loaded.length < FRAMES) return;
-      frames = loaded;
+      // One that never came is stood in for by the one before it.
+      const first = next.find(image => image != null);
+      if (!first) return;
+      let last = first;
+      frames = next.map(image => (last = image ?? last));
       shown = -1;
       draw();
       setReady(true);
