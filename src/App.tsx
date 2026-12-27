@@ -25,13 +25,14 @@ const features = [
 ];
 
 const faq = [
-  { id: "rename", question: "Is this the same app as Comail?", answer: "Yes. Comail is becoming Slim Email with its next update. Your mail, accounts and settings stay as they are, the app updates itself, so there's nothing to reinstall, and searching for Comail on your computer still finds it." },
-  { id: "keychain", question: "Will my Mac ask for my password after the update?", answer: "The Mac app will be signed by its new publisher. macOS may ask once for your Mac password so Slim Email can use its saved sign-ins. Choose Always Allow and you won't be asked again." },
-  { id: "price", question: "What does it cost?", answer: "The desktop app is free and open source under the AGPL-3.0 license, with no account and no subscription. Optional paid extras, starting with the mobile apps, are on the way." },
-  { id: "storage", question: "Where is my mail stored?", answer: "On your computer. Slim Email talks to your mail provider directly, with no server of ours in between, so everything opens instantly and keeps working offline." },
+  { id: "price", question: "What does Slim Email cost?", answer: "The desktop app is free and open source under the AGPL-3.0 license, with no account and no subscription. Optional paid extras, starting with the mobile apps, are on the way." },
+  { id: "platforms", question: "Which computers does it run on?", answer: "Mac, both Apple Silicon and Intel, Windows and Linux. Slim Email checks for new versions when it starts and installs them after asking you." },
   { id: "accounts", question: "Which accounts work?", answer: "Gmail, Microsoft 365 and Outlook, iCloud, Fastmail, and any IMAP server, plus Proton Mail through Bridge. Calendars sync with Google, Microsoft 365 and any CalDAV server." },
+  { id: "storage", question: "Where is my mail stored?", answer: "On your computer. Slim Email talks to your mail provider directly, with no server of ours in between, so everything opens instantly and keeps working offline." },
+  { id: "keyboard", question: "Can I do everything from the keyboard?", answer: "Nearly everything. J and K move through your mail, E marks it done, and Cmd or Ctrl+K finds any action by name. Press ? to see every shortcut, and change any of them in Settings." },
   { id: "ai", question: "Do I need an AI subscription?", answer: "No. Search understands plain language on your computer without any AI service. Connecting an AI to ask questions across your mail is optional, and on a Mac with Apple Intelligence you can use Apple's on-device model with no key at all." },
-  { id: "mobile", question: "Is there a mobile app?", answer: "Not in the stores yet. The app for iPhone and Android is being finished now, with layouts for foldables and full keyboard support, and it will be the first paid part of Slim Email. The desktop app stays free." },
+  { id: "mobile", question: "Is there a mobile app?", answer: "Not in the stores yet. Slim Email for iPhone and Android is being finished now, and it will be the first paid part. The desktop app stays free." },
+  { id: "foldables", question: "Will it work on foldables and Samsung DeX?", answer: "Yes. The mobile app is built for iPhone Duo, Galaxy Z Fold8 and Z Fold8 Ultra: open the phone and your inbox appears beside the email you were reading. On a monitor through Samsung DeX it spreads out like a desktop app, with the same keyboard shortcuts." },
 ];
 
 const number = new Intl.NumberFormat("en-US");
@@ -63,7 +64,7 @@ export default function App() {
       <Header />
       <main>
         <HeroSlim
-          announcement={{ label: renameLabel(stats.installers?.mac?.version), href: "#faq" }}
+          announcement={{ label: renameLabel(stats.installers?.mac?.version), href: "/changelog/" }}
           primaryAction={download}
           secondaryAction={{ label: "Take the tour", href: "#screens" }}
           downloads={stats.downloads}
@@ -130,9 +131,9 @@ export default function App() {
           <FaqSection
             variant="accordion"
             title="Questions"
-            description="About the app, the new name, and what comes next."
+            description="About Slim Email and what comes next."
             items={faq}
-            defaultValue={["rename"]}
+            defaultValue={["price"]}
             contact={{ label: "Ask on GitHub", description: "Can't find your answer? Start a discussion.", href: links.discussions }}
           />
         </div>

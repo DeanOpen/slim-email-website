@@ -23,7 +23,7 @@ function buildItems(platformName: string, downloadUrl: string): (CommandItem & {
     { id: "ai", group: "Go to", label: "AI", keywords: ["apple intelligence", "ask"], icon: <Bot {...ICON} />, run: () => go("ai") },
     { id: "keyboard", group: "Go to", label: "Try the keyboard demo", keywords: ["shortcuts", "keys"], icon: <Keyboard {...ICON} />, run: () => go("keyboard") },
     { id: "compare", group: "Go to", label: "Compare with Superhuman and Spark", keywords: ["alternative", "vs"], icon: <Scale {...ICON} />, run: () => go("compare") },
-    { id: "faq", group: "Go to", label: "Questions", keywords: ["faq", "rename", "comail"], icon: <MessagesSquare {...ICON} />, run: () => go("faq") },
+    { id: "faq", group: "Go to", label: "Questions", keywords: ["faq", "help", "price"], icon: <MessagesSquare {...ICON} />, run: () => go("faq") },
     { id: "source", group: "Project", label: "Source code", keywords: ["github", "open source"], icon: <Code2 {...ICON} />, run: () => open(links.repo) },
     { id: "changelog", group: "Project", label: "What's new", keywords: ["changelog", "release notes"], icon: <BookOpen {...ICON} />, run: () => { window.location.href = "/changelog/"; } },
     { id: "discuss", group: "Project", label: "Discussions", keywords: ["community", "help"], icon: <Users {...ICON} />, run: () => open(links.discussions) },
