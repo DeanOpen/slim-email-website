@@ -1,5 +1,27 @@
 [
  {
+  "id": "0.2.71-new",
+  "version": "0.2.71",
+  "iso": "2026-12-27",
+  "kind": "new",
+  "title": "Reply from the list",
+  "summary": "Reply is in the bar at the bottom, in the bar for a checked email, and in the right-click menu, next to Reply all and Forward.",
+  "details": []
+ },
+ {
+  "id": "0.2.71-fixed",
+  "version": "0.2.71",
+  "iso": "2026-12-27",
+  "kind": "fixed",
+  "title": "Reply no longer does nothing",
+  "summary": "Moving the mouse over another email while the one you were answering was still loading cancelled the reply silently.",
+  "details": [
+   "The list no longer runs away under the mouse. Moving the mouse near the bottom of the list selected one email after another and scrolled quickly. Moving the mouse no longer selects: a click or the keyboard does. Clicking or right-clicking a row at the bottom doesn't make the list jump either.",
+   "Calendars you turned off stay hidden. Their events no longer show on the grid or trigger reminders, and come back when you turn the calendar on. (#251)",
+   "Updated libraries with known security holes. They clean the HTML of received mail, send mail, preview spreadsheets and unpack Windows updates. The app also moves to a newer version of Tauri, the framework it runs on."
+  ]
+ },
+ {
   "id": "0.2.70-new",
   "version": "0.2.70",
   "iso": "2026-12-19",
