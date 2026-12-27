@@ -23,6 +23,10 @@ The stats band and the hero show real numbers from GitHub: installer downloads s
 
 `/changelog/` (its own entry, `changelog/index.html`) lists every release from the app's CHANGELOG.md, filterable by New, Improved and Fixed. `pnpm build` fetches and parses the changelog into `src/site/changelog.json` (`shared/changelog.ts`), so a deploy after each release picks it up. `pnpm data` refreshes both snapshots without building.
 
+## Privacy and terms
+
+`/privacy/` and `/terms/` share `src/site/LegalPages.tsx`. The privacy page lists every outside service the app contacts, so update it (and `UPDATED`) in the same release that adds or removes one. Mail, Google and Zoom reviews read these pages.
+
 ## Promo video
 
 A one minute 3D promo in `promo/`: a violet envelope opens, the app slides out as the letter and walks through every feature, then goes home for an undo send. It's WebGL (three.js) with the screenshots in `public/screens`.

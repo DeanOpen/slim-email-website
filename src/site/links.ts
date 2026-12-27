@@ -13,6 +13,9 @@ export const links = {
   proton: `${REPO}/blob/master/docs/proton-bridge.md`,
 };
 
+/** Where people write about privacy and the terms. */
+export const CONTACT_EMAIL = "hello@deanoss.com";
+
 export const brewCommand = "brew install --cask nextosp/comail/comail";
 
 export type Platform = "mac" | "windows" | "linux";

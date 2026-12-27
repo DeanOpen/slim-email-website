@@ -40,7 +40,7 @@ export function Footer() {
         { title: "Download", links: [{ label: "Latest release", href: links.releases, external: true }, { label: "What's new", href: "/changelog/" }] },
         { title: "Project", links: [{ label: "Source code", href: links.repo, external: true }, { label: "Discussions", href: links.discussions, external: true }, { label: "Report a bug", href: links.issues, external: true }] },
       ]}
-      legal={[{ label: "AGPL-3.0 license", href: links.license, external: true }]}
+      legal={[{ label: "Privacy", href: "/privacy/" }, { label: "Terms", href: "/terms/" }, { label: "AGPL-3.0 license", href: links.license, external: true }]}
       socials={[]}
     />
   );
