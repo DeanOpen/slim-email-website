@@ -12,7 +12,14 @@ const CACHE_SECONDS = 3600;
 export default {
   async fetch(request: Request, env: Env, ctx: { waitUntil(promise: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname !== "/api/stats") return env.ASSETS.fetch(request);
+    if (url.pathname !== "/api/stats") {
+      const response = await env.ASSETS.fetch(request);
+      if (response.status !== 404) return response;
+      // While a deploy spreads, a new script can be missing for a moment. public/_headers would have browsers keep that for a year.
+      const missing = new Response(response.body, response);
+      missing.headers.set("Cache-Control", "no-store");
+      return missing;
+    }
 
     const cache = (caches as unknown as { default: Cache }).default;
     const key = new Request(`${url.origin}/api/stats`);

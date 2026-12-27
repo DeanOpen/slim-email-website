@@ -25,6 +25,18 @@
         apply();
         dark.addEventListener("change", apply);
       })();
+      // A script can be missing for a moment while a new version is going out: try again instead of staying blank.
+      window.addEventListener("error", function (event) {
+        var node = event.target;
+        if (!node || node.tagName !== "SCRIPT" || !/\/assets\//.test(node.src)) return;
+        try {
+          var tries = Number(sessionStorage.getItem("retries") || 0);
+          if (tries >= 3) return;
+          sessionStorage.setItem("retries", String(tries + 1));
+          setTimeout(function () { location.reload(); }, 1500 * (tries + 1));
+        } catch (e) { /* no storage: no counting, so no retry */ }
+      }, true);
+      window.addEventListener("load", function () { try { if (document.getElementById("root").childElementCount) sessionStorage.removeItem("retries"); } catch (e) { /* no storage */ } });
     </script>
   </head>
   <body>
