@@ -1,201 +1,166 @@
-import { useState, type ReactNode } from "react";
-import { BatteryFull, Minus, Signal, Square, Wifi, X } from "lucide-react";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import site from "./site.module.css";
 import styles from "./mobile.module.css";
 
-/** Sizes of the screenshots, from scripts/mobile-shots.mjs. */
-const sizes = {
-  "duo-open": [1902, 1338], "duo-closed": [932, 1356],
-  "fold8-open": [1864, 1408], "fold8-closed": [952, 1504],
-  "ultra-open": [1500, 1664], "ultra-closed": [768, 1792], "ultra-half": [1664, 1500],
-  iphone: [804, 1748], dex: [2880, 1620],
-} as const;
-type Device = keyof typeof sizes;
+/** Rendered from 3D models by render/phones.py, with screenshots of the app on the displays. */
+const src = (name: string, theme: "light" | "dark") => `/mobile/${name}-${theme}.webp`;
 
-/** A screenshot that follows the light or dark theme, like the desktop ones. */
-function Shot({ name, alt, device }: { name: string; alt: string; device: Device }) {
-  const [width, height] = sizes[device];
+function Render({ name, alt, width, height }: { name: string; alt: string; width: number; height: number }) {
   return (
-    <picture className={styles.shot}>
-      <source media="(prefers-color-scheme: dark)" srcSet={`/screens/mobile/${name}-dark.webp`} />
-      <img src={`/screens/mobile/${name}-light.webp`} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+    <picture className={styles.render}>
+      <source media="(prefers-color-scheme: dark)" srcSet={src(name, "dark")} />
+      <img src={src(name, "light")} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
     </picture>
   );
 }
 
-/** The frame of a device: the metal, the glass, and what the system draws on top. */
-function Frame({ device, children }: { device: Device; children: ReactNode }) {
+const FRAMES = 32;
+const LAST = String(FRAMES - 1).padStart(2, "0");
+
+/**
+ * Both foldables open as the page scrolls past, and close again on the way back. The last frame is an ordinary picture;
+ * the others load once the section is near, and people who asked for less motion only ever get the picture.
+ */
+function Unfold() {
+  const calm = !!useReducedMotion();
+  const box = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const node = box.current;
+    const surface = canvas.current;
+    if (calm || !node || !surface) return;
+    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+    let frames: HTMLImageElement[] = [];
+    let gone = false;
+    let shown = -1;
+    let at: number | null = null;
+    let ticking = 0;
+
+    /** Closed as it comes up from the bottom of the window, open by the time it is in the middle. */
+    const wanted = () => {
+      const { top, height } = node.getBoundingClientRect();
+      const middle = (top + height / 2) / window.innerHeight;
+      return Math.min(1, Math.max(0, (1.02 - middle) / .46)) * (FRAMES - 1);
+    };
+    const draw = () => {
+      ticking = 0;
+      if (!frames.length) return;
+      const goal = wanted();
+      // Follows the scroll with a little weight, so a mouse wheel's steps don't show.
+      at = at == null ? goal : at + (goal - at) * .18;
+      if (Math.abs(goal - at) < .05) at = goal;
+      const index = Math.round(at);
+      if (index !== shown) {
+        shown = index;
+        const image = frames[index];
+        const pen = surface.getContext("2d");
+        if (surface.width !== image.naturalWidth) { surface.width = image.naturalWidth; surface.height = image.naturalHeight; }
+        pen?.clearRect(0, 0, surface.width, surface.height);
+        pen?.drawImage(image, 0, 0);
+      }
+      if (at !== goal) ticking = requestAnimationFrame(draw);
+    };
+    const nudge = () => { if (!ticking) ticking = requestAnimationFrame(draw); };
+    const load = async () => {
+      const theme = dark.matches ? "dark" : "light";
+      // Waits for the files only: decoding them all ahead takes 200 MB, and Chrome gives up on some when it is busy.
+      const next = await Promise.all(Array.from({ length: FRAMES }, (_, i) => new Promise<HTMLImageElement | null>(done => {
+        const image = new Image();
+        image.onload = () => done(image);
+        image.onerror = () => done(null);
+        image.src = src(`pair-${String(i).padStart(2, "0")}`, theme);
+      })));
+      if (gone || theme !== (dark.matches ? "dark" : "light")) return;
+      const loaded = next.filter(image => image != null);
+      if (loaded.length < FRAMES) return;
+      frames = loaded;
+      shown = -1;
+      draw();
+      setReady(true);
+    };
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      void load();
+      dark.addEventListener("change", load);
+    }, { rootMargin: "120% 0px" });
+    near.observe(node);
+    window.addEventListener("scroll", nudge, { passive: true });
+    window.addEventListener("resize", nudge);
+    return () => {
+      gone = true;
+      near.disconnect();
+      cancelAnimationFrame(ticking);
+      dark.removeEventListener("change", load);
+      window.removeEventListener("scroll", nudge);
+      window.removeEventListener("resize", nudge);
+      setReady(false);
+    };
+  }, [calm]);
+
   return (
-    <div className={styles.device} data-device={device}>
-      <div className={styles.glass}>
-        {children}
-        <Status />
-        {/* The iPhone Duo's inner camera is under the display. */}
-        {device !== "duo-open" && <span className={styles.camera} aria-hidden="true" />}
-        {device.endsWith("-open") && <span className={styles.crease} aria-hidden="true" />}
-      </div>
+    <div className={styles.unfold} ref={box} data-ready={ready ? "" : undefined}>
+      <Render name={`pair-${LAST}`} width={1900} height={817} alt="An iPhone Duo and a Galaxy Z Fold8 side by side, both open, with the inbox on the left half and an email on the right half" />
+      <canvas ref={canvas} aria-hidden="true" />
     </div>
   );
 }
 
-function Status() {
-  return (
-    <span className={styles.status} aria-hidden="true">
-      <span>19:20</span>
-      <span className={styles.statusIcons}><Signal /><Wifi /><BatteryFull /></span>
-    </span>
-  );
-}
-
-const foldables = [
-  { value: "duo", label: "iPhone Duo", caption: "On iPhone Duo the buttons run down the edge, under the clock, so mail gets the full height.", open: "An unfolded iPhone Duo with the inbox on the left half, an email on the right half and the buttons down the right edge", closed: "A closed iPhone Duo showing the inbox" },
-  { value: "fold8", label: "Galaxy Z Fold8", caption: "The wide inner screen of the Galaxy Z Fold8 has room for a side bar, the list and the email.", open: "An unfolded Galaxy Z Fold8 with a side bar, the inbox and an open email", closed: "A closed Galaxy Z Fold8 showing the inbox" },
-  { value: "ultra", label: "Z Fold8 Ultra", caption: "On the taller Galaxy Z Fold8 Ultra, the list and the email each get exactly half.", open: "An unfolded Galaxy Z Fold8 Ultra with the inbox on the left half and an email on the right half", closed: "A closed Galaxy Z Fold8 Ultra showing the inbox on its narrow cover screen" },
-] as const;
-
-const phones = [
-  { name: "iphone-inbox", title: "Inbox", text: "Your tabs, with live counts", alt: "The inbox on an iPhone, with tabs for Important, GitHub and News" },
-  { name: "iphone-reading", title: "Reading", text: "Actions within reach", alt: "An email with attachments on an iPhone, with archive, delete, snooze and reply at the bottom" },
-  { name: "iphone-compose", title: "Writing", text: "Send now or later", alt: "A new message on an iPhone" },
-  { name: "iphone-search", title: "Search", text: "Across every account", alt: "Search results for roadmap on an iPhone" },
-  { name: "iphone-calendar", title: "Calendar", text: "Agenda, day, week or month", alt: "The calendar agenda on an iPhone" },
-];
-
-const keyViews = [
-  { value: "next", keys: ["J"], label: "Next email", alt: "The next email opened beside the list" },
-  { value: "reply", keys: ["R"], label: "Reply", alt: "A reply opened beside the email it answers" },
-  { value: "menu", keys: ["Ctrl", "K"], label: "Command menu", alt: "The command menu listing snooze commands with their shortcuts" },
-  { value: "help", keys: ["?"], label: "All shortcuts", alt: "The list of keyboard shortcuts for triage and navigation" },
-];
-
-const keyRows = [
-  ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
-  ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
-  ["Shift", "Z", "X", "C", "V", "B", "N", "M", "?"],
-  ["Ctrl", "Alt", "Space", "Esc", "Enter"],
-];
-
 export function Mobile() {
-  const [device, setDevice] = useState<string>("duo");
-  const [pressed, setPressed] = useState("next");
-  const current = foldables.find(entry => entry.value === device) ?? foldables[0];
-  const lit = keyViews.find(view => view.value === pressed)?.keys ?? [];
   return (
     <section id="mobile" className={site.section} aria-labelledby="mobile-title">
-      <div className={site.inner}>
+      <div className={[site.inner, styles.inner].join(" ")}>
         <header className={site.headerCentered}>
-          <h2 id="mobile-title" className={site.title}>Built for phones, and phones that fold</h2>
-          <p className={site.lead}>Slim Email is coming to iPhone and Android, redrawn for touch. On a foldable it uses both screens and the fold between them, and your draft carries over when you open or close the phone.</p>
+          <h2 id="mobile-title" className={site.title}>Coming to iPhone and Android, and the ones that fold</h2>
+          <p className={site.lead}>Open the phone and the email you were reading moves over beside your inbox. Close it and you're back to one screen, draft included.</p>
         </header>
 
-        <div className={site.viewSwitch}>
-          <SegmentedControl label="Foldable phone" options={foldables.map(({ value, label }) => ({ value, label }))} value={device} onValueChange={setDevice} />
-        </div>
-        <figure className={site.viewFigure}>
-          <div className={styles.views}>
-            {foldables.map(entry => (
-              <div key={entry.value} className={site.view} data-active={entry.value === device ? "" : undefined} aria-hidden={entry.value === device ? undefined : true}>
-                <div className={styles.foldStage} data-model={entry.value}>
-                  <div className={styles.cover}><Frame device={`${entry.value}-closed`}><Shot device={`${entry.value}-closed`} name={`${entry.value}-closed`} alt={entry.closed} /></Frame></div>
-                  <Frame device={`${entry.value}-open`}><Shot device={`${entry.value}-open`} name={`${entry.value}-open`} alt={entry.open} /></Frame>
-                </div>
-              </div>
-            ))}
+        <Unfold />
+        <div className={styles.pairText}>
+          <div>
+            <h3>iPhone Duo</h3>
+            <p>Buttons run down the edge, under the clock, so mail gets the full height.</p>
           </div>
-          <figcaption className={site.caption} aria-live="polite">{current.caption}</figcaption>
-        </figure>
+          <div>
+            <h3>Galaxy Z Fold8 and Z Fold8 Ultra</h3>
+            <p>List and email meet at the fold. The wide screen adds a side bar.</p>
+          </div>
+        </div>
 
-        <ul className={styles.points}>
-          <li>
-            <div className={styles.pointShot}><Frame device="fold8-open"><Shot device="fold8-open" name="fold-reply" alt="An unfolded phone with an email on the left and the reply to it on the right" /></Frame></div>
-            <h3>Reply beside the email</h3>
-            <p>What you're answering stays in view while you write. Drag the divider to give either side more room.</p>
-          </li>
-          <li>
-            <div className={styles.pointShot}><HalfOpen alt="A half-open phone with an email on the upper half and large Reply, Archive and Snooze buttons on the lower half" /></div>
-            <h3>Set it down half open</h3>
-            <p>The email stands up, and large buttons lie flat under your thumbs. Nothing sits on the fold.</p>
-          </li>
-          <li>
-            <div className={styles.pointShot}><Frame device="fold8-open"><Shot device="fold8-open" name="fold-calendar" alt="An unfolded phone showing a week in the calendar" /></Frame></div>
-            <h3>See the whole week</h3>
-            <p>The calendar opens up with the phone: an agenda when it's closed, a full week when it's open.</p>
-          </li>
-        </ul>
+        <div className={styles.row}>
+          <Render name="half" width={1600} height={1109} alt="A Galaxy Z Fold8 Ultra half open on a table: the email stands upright and large Reply, Forward and Archive buttons lie flat" />
+          <div className={site.header}>
+            <h3 className={site.title}>Set it down half open</h3>
+            <p className={site.lead}>The email stands up in front of you. Reply, archive and snooze become large buttons on the half that lies flat.</p>
+          </div>
+        </div>
 
-        <h3 className={styles.subtitle}>On iPhone</h3>
-        <ul className={styles.phones} tabIndex={0} aria-label="iPhone screenshots">
-          {phones.map(phone => (
-            <li key={phone.name}>
-              <Frame device="iphone"><Shot device="iphone" name={phone.name} alt={phone.alt} /></Frame>
-              <p className={styles.phoneText}><b>{phone.title}</b><span>{phone.text}</span></p>
-            </li>
-          ))}
-        </ul>
+        <div className={styles.row} data-flip="">
+          <Render name="phones" width={1600} height={1477} alt="An iPhone showing the calendar beside an Android phone showing the inbox" />
+          <div className={site.header}>
+            <h3 className={site.title}>The same app on both</h3>
+            <p className={site.lead}>Tabs and New email sit at the bottom, where your thumb is. Swipe a row to archive or snooze it. Mail, search and calendar work the same on iPhone and Android.</p>
+          </div>
+        </div>
 
-        <div className={[styles.keyboard, styles.dex].join(" ")}>
-          <div className={styles.monitor}>
-            <div className={styles.monitorGlass}>
-              <div className={styles.windowBar} aria-hidden="true"><span>Slim Email</span><Minus /><Square /><X /></div>
-              <Shot device="dex" name="dex" alt="Slim Email in a window on a monitor through Samsung DeX, with a side bar, the inbox and an open email" />
+        <div className={styles.desk}>
+          <Render name="desk" width={1600} height={1160} alt="Slim Email on a monitor through Samsung DeX, with a keyboard in front and the phone it runs on beside it" />
+          <div className={styles.deskText}>
+            <div className={site.header}>
+              <h3 className={site.title}>A desktop with Samsung DeX</h3>
+              <p className={site.lead}>Connect your Galaxy to a monitor and Slim Email spreads out: right-click menus, buttons on hover, and panes you can resize.</p>
             </div>
-            <div className={styles.stand} aria-hidden="true" />
-          </div>
-          <header className={site.header}>
-            <h3 className={site.title}>On a monitor with Samsung DeX</h3>
-            <p className={site.lead}>Plug your Galaxy into a display and Slim Email lays itself out like a desktop app, with right-click menus, buttons that appear on hover, and panes you can resize.</p>
-          </header>
-        </div>
-
-        <div className={styles.keyboard}>
-          <div className={site.keyboardCopy}>
-            <header className={site.header}>
+            <div className={site.header}>
               <h3 className={site.title}>Full keyboard support</h3>
-              <p className={site.lead}>Connect a keyboard to any phone, foldable or tablet, or use the one on your DeX desk. The shortcuts are the ones you know from the desktop app, and you can change any of them in Settings.</p>
-            </header>
-            <div className={site.keyPad} role="group" aria-label="Shortcuts to try">
-              {keyViews.map(view => (
-                <button key={view.value} type="button" className={site.keyButton} aria-pressed={view.value === pressed} data-lit={view.value === pressed ? "" : undefined} onClick={() => setPressed(view.value)}>
-                  {view.keys.map(key => <kbd key={key}>{key}</kbd>)}
-                  <span>{view.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className={styles.desk}>
-            <div className={styles.views}>
-              {keyViews.map(view => (
-                <div key={view.value} className={site.view} data-active={view.value === pressed ? "" : undefined} aria-hidden={view.value === pressed ? undefined : true}>
-                  <Frame device="fold8-open"><Shot device="fold8-open" name={view.value === "reply" ? "fold-reply" : `keys-${view.value}`} alt={view.alt} /></Frame>
-                </div>
-              ))}
-            </div>
-            <div className={styles.board} aria-hidden="true">
-              {keyRows.map(row => (
-                <div key={row[0]} className={styles.boardRow}>
-                  {row.map(key => <span key={key} data-key={key} data-lit={lit.includes(key) ? "" : undefined}>{key === "Space" ? "" : key}</span>)}
-                </div>
-              ))}
+              <p className={site.lead}>Any phone, foldable or tablet with a keyboard gets the desktop app's shortcuts, and you can change them. <a href="#keyboard">Try them here</a></p>
             </div>
           </div>
         </div>
         <p className={styles.note}>iPhone is a trademark of Apple Inc. Galaxy, Galaxy Z Fold and Samsung DeX are trademarks of Samsung Electronics.</p>
       </div>
     </section>
-  );
-}
-
-/** One screenshot across two halves: the upper one stands, the lower one lies on the table. */
-function HalfOpen({ alt }: { alt: string }) {
-  return (
-    <div className={styles.half}>
-      <div className={styles.halfTop}>
-        <div className={styles.halfGlass}><Shot device="ultra-half" name="fold-half" alt={alt} /><Status /><span className={styles.camera} aria-hidden="true" /></div>
-      </div>
-      <div className={styles.halfBottom}>
-        <div className={styles.halfGlass}><Shot device="ultra-half" name="fold-half" alt="" /></div>
-      </div>
-    </div>
   );
 }

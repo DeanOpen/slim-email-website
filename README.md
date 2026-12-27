@@ -58,5 +58,5 @@ Then add the custom domain `slim.email` in the Cloudflare dashboard. `public/_he
 - Copy and sections: `src/App.tsx` and `src/site/`.
 - Links (repository, releases, Homebrew): `src/site/links.ts`. Change `REPO` there when the project moves.
 - Screenshots: `public/screens/<name>-light.webp` and `-dark.webp`, 2400 px wide.
-- Phone and foldable screenshots: `public/screens/mobile/`, made by `scripts/mobile-shots.mjs` from the mobile app's demo mailbox. The device frames are CSS, in `src/site/mobile.module.css`.
+- Phones, foldables and the desk (`public/mobile/`) are Blender renders. `scripts/mobile-shots.mjs` takes the screenshots from the mobile app's demo into `render/shots/`, `render/screens.mjs <textures>` adds the clock and camera, `render/phones.py` renders the scenes (usage at the top of the file), and `render/encode.sh <renders>` writes the WebP files.
 - UIARC blocks live in `src/components/arc/`. Pro blocks need `ARC_PRO_TOKEN` to reinstall; never commit it.

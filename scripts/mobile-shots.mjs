@@ -1,6 +1,6 @@
-// Takes the phone and foldable screenshots of the mobile section: node scripts/mobile-shots.mjs [name…]
+// Takes the screenshots that render/phones.py puts on its devices: node scripts/mobile-shots.mjs [name…]
 // Run the mobile app first (in slimmail-mobile: pnpm dev) and give its address in APP_URL. It opens the app's own demo
-// mailbox, so no real mail shows, and writes public/screens/mobile/<name>-light.webp and -dark.webp. Needs cwebp.
+// mailbox, so no real mail shows, and writes render/shots/<name>-light.webp and -dark.webp. Needs cwebp.
 // PLAYWRIGHT_CORE and CHROME work as in promo/render.mjs.
 import { execFile } from "node:child_process";
 import { mkdirSync, rmSync } from "node:fs";
@@ -11,7 +11,7 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 const APP = process.env.APP_URL ?? "http://localhost:1430/";
 const { chromium } = await import(process.env.PLAYWRIGHT_CORE ?? "playwright-core");
-const out = fileURLToPath(new URL("../public/screens/mobile/", import.meta.url));
+const out = fileURLToPath(new URL("../render/shots/", import.meta.url));
 mkdirSync(out, { recursive: true });
 
 const ANDROID = "Mozilla/5.0 (Linux; Android 16; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36";
@@ -39,6 +39,12 @@ const openMail = async page => {
   await page.waitForTimeout(700);
 };
 const key = (page, ...keys) => keys.reduce((before, k) => before.then(() => page.keyboard.press(k)).then(() => page.waitForTimeout(350)), Promise.resolve());
+const writeReply = async page => {
+  await openMail(page);
+  await key(page, "r");
+  await page.waitForTimeout(500);
+  await page.keyboard.type("Hi Ana,\n\nThe deck looks great. For slide 7, let's go with one hire plus contractor budget.\n\nThe March numbers are still current.");
+};
 const shots = {
   "duo-open": ["duo-open", openMail],
   "duo-closed": ["duo-closed", async () => {}],
@@ -46,18 +52,9 @@ const shots = {
   "fold8-closed": ["fold8-closed", async () => {}],
   "ultra-open": ["ultra-open", openMail],
   "ultra-closed": ["ultra-closed", async () => {}],
-  "fold-reply": ["fold8-open", async page => { await openMail(page); await key(page, "r"); }],
-  "fold-calendar": ["fold8-open", async page => { await key(page, "0"); await page.getByText("Week", { exact: true }).first().tap(); await page.waitForTimeout(500); await key(page, "="); }],
   "fold-half": ["ultra-half", openMail],
-  "iphone-inbox": ["iphone", async () => {}],
-  "iphone-reading": ["iphone", openMail],
   "iphone-calendar": ["iphone", page => key(page, "0")],
-  "iphone-search": ["iphone", async page => { await key(page, "/"); await page.locator("input:visible").first().fill("roadmap"); }],
-  "iphone-compose": ["iphone", page => key(page, "c")],
-  "dex": ["dex", openMail],
-  "keys-next": ["fold8-open", async page => { await openMail(page); await key(page, "j"); }],
-  "keys-menu": ["fold8-open", async page => { await openMail(page); await key(page, "Control+k"); await page.keyboard.type("sno"); }],
-  "keys-help": ["fold8-open", page => key(page, "?")],
+  "dex-reply": ["dex", writeReply],
 };
 
 const asked = process.argv.slice(2);
@@ -67,16 +64,28 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME ?? un
 async function take({ name, theme, shot: [device, act] }) {
   const { width, height, top, bottom, query, userAgent, desktop = false } = devices[device];
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, isMobile: !desktop, hasTouch: !desktop, colorScheme: theme, locale: "en-US", userAgent });
-  await context.addInitScript(() => sessionStorage.setItem("slimmail.demo", "1"));
+  await context.addInitScript(() => sessionStorage.setItem("slimemail.demo", "1"));
   // Key names follow the platform: Ctrl on Android, ⌘ on an iPhone.
   await context.addInitScript(name => Object.defineProperty(navigator, "platform", { get: () => name }), userAgent === IPHONE ? "iPhone" : "Linux armv8l");
+  // The room the phone's own bars take, in place before the app measures it. The bar that says "Demo" makes way for it.
+  // The Duo's simulator sets some of these itself, and that has to win.
+  const force = query.includes("bars") ? "" : " !important";
+  // The calendar covers the tab bar in app 0.0.2, hence the z-index.
+  const css = `:root:root { --safe-top: ${top}px${force}; --safe-bottom: ${bottom}px${force}; } .demo-bar { display: none !important; } nav[aria-label="Main"] { z-index: 5; } * { caret-color: transparent !important; }`;
+  await context.addInitScript(text => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(text);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  }, css);
   const page = await context.newPage();
   page.setDefaultTimeout(10_000);
+  // The simulator paints a 20 px hinge. These displays are one sheet, and the phones report a fold without a width.
+  if (query.includes("tabletop")) await page.route("**/layout/posture.ts*", async route => {
+    const answer = await route.fetch();
+    await route.fulfill({ response: answer, body: (await answer.text()).replace(/SIM_HINGE = 20/, "SIM_HINGE = 0") });
+  });
   await page.goto(`${APP}?${query}`);
   await page.getByText("Ana Moreau").first().waitFor({ timeout: 30_000 });
-  // The bar that says "Demo" makes way for the room the phone's own status bar takes.
-  await page.addStyleTag({ content: `:root[data-demo] { --safe-top: ${top}px; --safe-bottom: ${bottom}px; } .demo-bar { display: none !important; } * { caret-color: transparent !important; }` });
-  await page.evaluate(() => window.dispatchEvent(new Event("resize")));
   await page.waitForTimeout(600);
   await act(page);
   await page.waitForTimeout(1800);
