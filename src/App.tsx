@@ -6,6 +6,7 @@ import { CtaSection } from "@/components/arc/blocks/cta-section/cta-section";
 import { Footer, Header } from "@/site/Chrome";
 import { detectPlatform, installerFor, links, platforms, type Platform } from "@/site/links";
 import { AiSection, DownloadCard, Keyboard, Screens, WorksWith } from "@/site/sections";
+import { Mobile } from "@/site/Mobile";
 import { ComparisonTable } from "@/components/arc/blocks/comparison-table/comparison-table";
 import { HeroSlim } from "@/site/HeroSlim";
 import { useStats } from "@/site/useStats";
@@ -29,7 +30,7 @@ const faq = [
   { id: "storage", question: "Where is my mail stored?", answer: "On your computer. Slim Email talks to your mail provider directly, with no server of ours in between, so everything opens instantly and keeps working offline." },
   { id: "accounts", question: "Which accounts work?", answer: "Gmail, Microsoft 365 and Outlook, iCloud, Fastmail, and any IMAP server, plus Proton Mail through Bridge. Calendars sync with Google, Microsoft 365 and any CalDAV server." },
   { id: "ai", question: "Do I need an AI subscription?", answer: "No. Search understands plain language on your computer without any AI service. Connecting an AI to ask questions across your mail is optional, and on a Mac with Apple Intelligence you can use Apple's on-device model with no key at all." },
-  { id: "mobile", question: "Is there a mobile app?", answer: "Not yet. Mobile apps are in the works, and they'll be the first paid part of Slim Email." },
+  { id: "mobile", question: "Is there a mobile app?", answer: "Not in the stores yet. The app for iPhone and Android is being finished now, with layouts for foldables and full keyboard support, and it will be the first paid part of Slim Email. The desktop app stays free." },
 ];
 
 const number = new Intl.NumberFormat("en-US");
@@ -85,6 +86,7 @@ export default function App() {
           />
         </div>
         <Screens />
+        <Mobile />
         <AiSection />
         <Keyboard />
         <WorksWith />

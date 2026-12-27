@@ -16,6 +16,7 @@ export function Header({ current }: { current?: string }) {
       items={[
         { value: "features", label: "Features", href: "/#features" },
         { value: "screens", label: "Tour", href: "/#screens" },
+        { value: "mobile", label: "Mobile", href: "/#mobile" },
         { value: "ai", label: "AI", href: "/#ai" },
         { value: "compare", label: "Compare", href: "/#compare" },
         { value: "changelog", label: "What's new", href: "/changelog/" },
@@ -36,7 +37,7 @@ export function Footer() {
       status={null}
       year={2026}
       columns={[
-        { title: "Product", links: [{ label: "Features", href: "/#features" }, { label: "Tour", href: "/#screens" }, { label: "AI", href: "/#ai" }, { label: "Compare", href: "/#compare" }, { label: "FAQ", href: "/#faq" }] },
+        { title: "Product", links: [{ label: "Features", href: "/#features" }, { label: "Tour", href: "/#screens" }, { label: "Mobile", href: "/#mobile" }, { label: "AI", href: "/#ai" }, { label: "Compare", href: "/#compare" }, { label: "FAQ", href: "/#faq" }] },
         { title: "Download", links: [{ label: "Latest release", href: links.releases, external: true }, { label: "What's new", href: "/changelog/" }] },
         { title: "Project", links: [{ label: "Source code", href: links.repo, external: true }, { label: "Discussions", href: links.discussions, external: true }, { label: "Report a bug", href: links.issues, external: true }] },
       ]}

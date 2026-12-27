@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowDownToLine, BookOpen, Bot, Code2, Copy, Users, Keyboard, LayoutGrid, MessagesSquare, Scale, Search, Sparkles } from "lucide-react";
+import { ArrowDownToLine, BookOpen, Bot, Code2, Copy, Users, Keyboard, LayoutGrid, MessagesSquare, Scale, Search, Smartphone, Sparkles } from "lucide-react";
 import { CommandPalette, type CommandItem } from "@/components/arc/command-palette/command-palette";
 import { motionTokens } from "@/components/arc/lib/motion-tokens";
 import { brewCommand, links } from "./links";
@@ -19,6 +19,7 @@ function buildItems(platformName: string, downloadUrl: string): (CommandItem & {
     { id: "releases", group: "Get it", label: "Releases on GitHub", keywords: ["release", "older versions"], icon: <Code2 {...ICON} />, run: () => open(links.releases) },
     { id: "features", group: "Go to", label: "Features", icon: <Sparkles {...ICON} />, run: () => go("features") },
     { id: "screens", group: "Go to", label: "Take the tour", keywords: ["screenshots", "calendar"], icon: <Search {...ICON} />, run: () => go("screens") },
+    { id: "mobile", group: "Go to", label: "Phones and foldables", keywords: ["mobile", "iphone", "android", "fold", "ios"], icon: <Smartphone {...ICON} />, run: () => go("mobile") },
     { id: "ai", group: "Go to", label: "AI", keywords: ["apple intelligence", "ask"], icon: <Bot {...ICON} />, run: () => go("ai") },
     { id: "keyboard", group: "Go to", label: "Try the keyboard demo", keywords: ["shortcuts", "keys"], icon: <Keyboard {...ICON} />, run: () => go("keyboard") },
     { id: "compare", group: "Go to", label: "Compare with Superhuman and Spark", keywords: ["alternative", "vs"], icon: <Scale {...ICON} />, run: () => go("compare") },
