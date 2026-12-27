@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Footer, Header } from "./Chrome";
+import { Header } from "./Chrome";
+import { Footer } from "./Footer";
 import { CONTACT_EMAIL, detectPlatform, installerFor, links, platforms, type Platform } from "./links";
 import { SitePalette } from "./SitePalette";
 import { useStats } from "./useStats";
@@ -27,7 +28,7 @@ function LegalPage({ title, children }: { title: string; children: ReactNode }) 
         platformName={platforms.find(entry => entry.id === platform)?.name ?? "macOS"}
         downloadUrl={installerFor(stats.installers, platform)?.url}
       />
-      <Footer />
+      <Footer installers={stats.installers} />
     </div>
   );
 }

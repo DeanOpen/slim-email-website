@@ -2,7 +2,8 @@ import { Rss } from "lucide-react";
 import { ChangelogFeed, type ChangelogEntry, type ChangelogMonth } from "@/components/arc/blocks/changelog-feed/changelog-feed";
 import type { ReleaseNote } from "../../shared/changelog";
 import notes from "./changelog.json";
-import { Footer, Header } from "./Chrome";
+import { Header } from "./Chrome";
+import { Footer } from "./Footer";
 import { useEffect, useState } from "react";
 import { detectPlatform, installerFor, links, platforms, type Platform } from "./links";
 import { useStats } from "./useStats";
@@ -63,7 +64,7 @@ export function ChangelogPage() {
         </p>
       </main>
       <SitePalette platformName={platformName} downloadUrl={installer?.url} />
-      <Footer />
+      <Footer installers={stats.installers} />
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { StatsBand } from "@/components/arc/blocks/stats-band/stats-band";
 import { FeatureBento } from "@/components/arc/blocks/feature-bento/feature-bento";
 import { FaqSection } from "@/components/arc/blocks/faq-section/faq-section";
 import { CtaSection } from "@/components/arc/blocks/cta-section/cta-section";
-import { Footer, Header } from "@/site/Chrome";
+import { Header } from "@/site/Chrome";
+import { Footer } from "@/site/Footer";
 import { detectPlatform, installerFor, links, platforms, type Platform } from "@/site/links";
 import { AiSection, DownloadCard, Keyboard, Screens, WorksWith } from "@/site/sections";
 import { Mobile } from "@/site/Mobile";
@@ -148,7 +149,7 @@ export default function App() {
         </div>
       </main>
       <SitePalette platformName={platformName} downloadUrl={downloadUrl} />
-      <Footer />
+      <Footer installers={stats.installers} />
     </div>
   );
 }
