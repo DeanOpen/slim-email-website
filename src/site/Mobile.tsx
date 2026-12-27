@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
 import site from "./site.module.css";
 import styles from "./mobile.module.css";
@@ -27,19 +27,21 @@ const fetchFrame = (url: string, again = true) => new Promise<HTMLImageElement |
 });
 
 /**
- * Both foldables open as the page scrolls past, and close again on the way back. The last frame is an ordinary picture;
+ * The two foldables stay in the middle of the window while the page scrolls on, and that scrolling opens them; back up, they close. The last frame is an ordinary picture;
  * the others load once the section is near, and people who asked for less motion only ever get the picture.
  */
-function Unfold() {
+function Unfold({ children }: { children: ReactNode }) {
   const calm = !!useReducedMotion();
-  const box = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const node = box.current;
+    const node = track.current;
+    const held = stage.current;
     const surface = canvas.current;
-    if (calm || !node || !surface) return;
+    if (calm || !node || !held || !surface) return;
     const dark = window.matchMedia("(prefers-color-scheme: dark)");
     let frames: HTMLImageElement[] = [];
     let gone = false;
@@ -47,11 +49,11 @@ function Unfold() {
     let at: number | null = null;
     let ticking = 0;
 
-    /** Closed as it comes up from the bottom of the window, open by the time it is in the middle. */
+    /** Closed until they are held in place, open a little before they are let go. */
     const wanted = () => {
-      const { top, height } = node.getBoundingClientRect();
-      const middle = (top + height / 2) / window.innerHeight;
-      return Math.min(1, Math.max(0, (1.02 - middle) / .46)) * (FRAMES - 1);
+      const from = parseFloat(getComputedStyle(held).top);
+      const scrolled = (from - node.getBoundingClientRect().top) / (node.offsetHeight - held.offsetHeight);
+      return Math.min(1, Math.max(0, (scrolled - .06) / .74)) * (FRAMES - 1);
     };
     const draw = () => {
       ticking = 0;
@@ -107,9 +109,14 @@ function Unfold() {
   }, [calm]);
 
   return (
-    <div className={styles.unfold} ref={box} data-ready={ready ? "" : undefined}>
-      <Render name={`pair-${LAST}`} width={1900} height={817} alt="An iPhone Duo and a Galaxy Z Fold8 side by side, both open, with the inbox on the left half and an email on the right half" />
-      <canvas ref={canvas} aria-hidden="true" />
+    <div className={styles.track} ref={track} data-calm={calm ? "" : undefined}>
+      <div className={styles.stage} ref={stage}>
+        <div className={styles.unfold} data-ready={ready ? "" : undefined}>
+          <Render name={`pair-${LAST}`} width={1900} height={817} alt="An iPhone Duo and a Galaxy Z Fold8 side by side, both open, with the inbox on the left half and an email on the right half" />
+          <canvas ref={canvas} aria-hidden="true" />
+        </div>
+        {children}
+      </div>
     </div>
   );
 }
@@ -123,17 +130,18 @@ export function Mobile() {
           <p className={site.lead}>Open the phone and the email you were reading moves over beside your inbox. Close it and you're back to one screen, draft included.</p>
         </header>
 
-        <Unfold />
-        <div className={styles.pairText}>
-          <div>
-            <h3>iPhone Duo</h3>
-            <p>Buttons run down the edge, under the clock, so mail gets the full height.</p>
+        <Unfold>
+          <div className={styles.pairText}>
+            <div>
+              <h3>iPhone Duo</h3>
+              <p>Buttons run down the edge, under the clock, so mail gets the full height.</p>
+            </div>
+            <div>
+              <h3>Galaxy Z Fold8 and Z Fold8 Ultra</h3>
+              <p>List and email meet at the fold. The wide screen adds a side bar.</p>
+            </div>
           </div>
-          <div>
-            <h3>Galaxy Z Fold8 and Z Fold8 Ultra</h3>
-            <p>List and email meet at the fold. The wide screen adds a side bar.</p>
-          </div>
-        </div>
+        </Unfold>
 
         <div className={styles.row}>
           <Render name="half" width={1600} height={1109} alt="A Galaxy Z Fold8 Ultra half open on a table: the email stands upright and large Reply, Forward and Archive buttons lie flat" />
