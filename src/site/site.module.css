@@ -1,6 +1,6 @@
 /* Page sections that sit between the blocks. They follow the blocks' rhythm: 1120px content, the same gutters and type. */
 .page { min-height: 100vh; background: var(--background); color: var(--foreground); font-family: var(--font-body); letter-spacing: var(--tracking-body); }
-.mark { width: 22px; height: 22px; flex: none; color: var(--accent); }
+.mark { display: block; width: 26px; height: 26px; flex: none; }
 
 .heroShot { position: relative; margin-top: var(--space-12); }
 .screen { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-floating); }

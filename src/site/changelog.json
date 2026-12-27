@@ -1,5 +1,58 @@
 [
  {
+  "id": "0.2.70-new",
+  "version": "0.2.70",
+  "iso": "2026-12-19",
+  "kind": "new",
+  "title": "Sign in with Emayler",
+  "summary": "Mailboxes hosted at Emayler connect from the welcome screen or Settings > Accounts, with no server settings to enter. This needs a paid Emayler plan: its free plan has no IMAP or SMTP, so it can't be used in mail apps. (#250)",
+  "details": []
+ },
+ {
+  "id": "0.2.70-improved",
+  "version": "0.2.70",
+  "iso": "2026-12-19",
+  "kind": "improved",
+  "title": "Subjects without the \"Re:\" and \"Fwd:\" pile-up",
+  "summary": "Lists, search results and open conversations show \"Termin\" instead of \"Re: AW: Re: AW: Termin\", whatever language the other mail app writes its markers in. Only what's shown changes: Details still has the full subject, and replies keep theirs, so conversations stay together. (#248)",
+  "details": []
+ },
+ {
+  "id": "0.2.70-fixed",
+  "version": "0.2.70",
+  "iso": "2026-12-19",
+  "kind": "fixed",
+  "title": "Search finds recent mail for common words",
+  "summary": "When a word matched hundreds of conversations, search only looked at the shortest emails among them, often years old, so searching for \"ebay\" missed this week's order. The newest matches are now always considered, and newer mail ranks higher among equally good matches. sort:newest and sort:oldest had the same gap. (#249)",
+  "details": [
+   "Replying in French no longer stacks \"Re :\". Replies and forwards now recognize the markers the app itself adds in French and Spanish.",
+   "Move to Inbox works from the Trash. Move to Inbox (Shift+E, or from the command bar) brought mail back only from Archive and All Mail. It now also brings it back from the Trash, Spam and your own folders; sent mail stays in Sent. (#243)",
+   "Undo brings deleted mail back. With \"Mark as read when archiving or deleting\" on, undoing a delete or archive of unread mail only marked it unread again and left it in the Trash. Undo now reverts the whole action. (#244)",
+   "\"Tonight 8\" means 8 PM. Snooze, Send later and Follow-up read it as a morning time. A \"today\" time that has already passed is no longer accepted, so a scheduled email can't go out at once by mistake. (#246)",
+   "Addresses with a \"+\" survive email links and Unsubscribe. An email link to bill+ietf@example.org could open a message to \"bill ietf@example.org\", and lists with a \"+\" in their unsubscribe address, such as Google Groups, couldn't be unsubscribed from by email. (#245, #247)"
+  ]
+ },
+ {
+  "id": "0.2.69-new",
+  "version": "0.2.69",
+  "iso": "2026-12-15",
+  "kind": "new",
+  "title": "About says what Slim Email is",
+  "summary": "Settings > About opens with a short introduction and links to the website, what's new, the source code and the issue tracker. On a Mac, Slim Email > About Slim Email shows the introduction and links to the website and GitHub too.",
+  "details": []
+ },
+ {
+  "id": "0.2.69-fixed",
+  "version": "0.2.69",
+  "iso": "2026-12-15",
+  "kind": "fixed",
+  "title": "Windows: the Start menu shortcut is back",
+  "summary": "The update from Comail removed the Comail shortcut and added no Slim Email one, so the app couldn't be started from the Start menu once quit. Updating adds it again, and the desktop shortcut too when Comail had one. A shortcut pinned to the taskbar or Start can't be restored by an installer: pin Slim Email again. (#242)",
+  "details": [
+   "Mac: the app now shows as Slim Email after updating from Comail. An update keeps the app's file, so the Dock, Finder and Launchpad still said Comail. On its first launch the app renames itself to Slim Email and restarts once."
+  ]
+ },
+ {
   "id": "0.2.68-improved",
   "version": "0.2.68",
   "iso": "2026-12-15",

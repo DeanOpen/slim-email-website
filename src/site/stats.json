@@ -1,49 +1,49 @@
 {
   "installers": {
     "mac": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.68/Slim.Email_0.2.68_universal.dmg",
-      "version": "0.2.68",
-      "size": 124220263,
-      "name": "Slim.Email_0.2.68_universal.dmg"
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_universal.dmg",
+      "version": "0.2.70",
+      "size": 124247868,
+      "name": "Slim.Email_0.2.70_universal.dmg"
     },
     "windows": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.68/Slim.Email_0.2.68_x64-setup.exe",
-      "version": "0.2.68",
-      "size": 76382038,
-      "name": "Slim.Email_0.2.68_x64-setup.exe"
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_x64-setup.exe",
+      "version": "0.2.70",
+      "size": 76410855,
+      "name": "Slim.Email_0.2.70_x64-setup.exe"
     },
     "deb": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.68/Slim.Email_0.2.68_amd64.deb",
-      "version": "0.2.68",
-      "size": 99150396,
-      "name": "Slim.Email_0.2.68_amd64.deb"
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_amd64.deb",
+      "version": "0.2.70",
+      "size": 99162780,
+      "name": "Slim.Email_0.2.70_amd64.deb"
     },
     "appImage": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.68/Slim.Email_0.2.68_amd64.AppImage",
-      "version": "0.2.68",
-      "size": 178108920,
-      "name": "Slim.Email_0.2.68_amd64.AppImage"
+      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_amd64.AppImage",
+      "version": "0.2.70",
+      "size": 178129400,
+      "name": "Slim.Email_0.2.70_amd64.AppImage"
     }
   },
-  "downloads": 1463,
-  "updates": 334,
-  "stars": 207,
-  "releases": 66,
+  "downloads": 1607,
+  "updates": 373,
+  "stars": 209,
+  "releases": 68,
   "recent": [
-    28,
-    12,
     8,
     12,
     6,
     22,
     9,
     7,
-    16,
+    17,
     6,
-    12,
-    3
+    13,
+    25,
+    36,
+    77
   ],
   "firstRelease": "2026-07-13T08:06:38Z",
-  "fetchedAt": "2026-12-15T12:17:35.920Z",
+  "fetchedAt": "2026-12-27T11:09:02.586Z",
   "repo": "NextOSP/comail"
 }

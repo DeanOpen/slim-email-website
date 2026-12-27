@@ -1,9 +1,9 @@
-/** The Slim Email mark: an envelope drawn with one slim stroke. */
-export function Logo({ className, size = 22 }: { className?: string; size?: number }) {
+/** The Slim Email mark: the app's icon, light or dark with the system theme (which the whole site follows). */
+export function Logo({ className, size = 26 }: { className?: string; size?: number }) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2.75" y="5.25" width="18.5" height="13.5" rx="3.25" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M3.5 7.25 12 13l8.5-5.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <picture style={{ display: "contents" }}>
+      <source srcSet="/logo-dark.png" media="(prefers-color-scheme: dark)" />
+      <img className={className} src="/logo-light.png" width={size} height={size} alt="" />
+    </picture>
   );
 }
