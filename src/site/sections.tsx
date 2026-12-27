@@ -1,9 +1,9 @@
 import { useCallback, useRef, useState } from "react";
 import { InboxDemo, demoKeys } from "./InboxDemo";
-import { ArrowDownToLine, Laptop, Monitor, Terminal } from "lucide-react";
+import { ArrowDownToLine, Laptop, Monitor, Smartphone, Terminal } from "lucide-react";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import { CopyButton } from "@/components/arc/copy-button/copy-button";
-import { brewCommand, links, megabytes, type Platform } from "./links";
+import { brewCommand, downloadFor, megabytes, type Platform } from "./links";
 import type { Installer, Installers } from "../../shared/stats";
 import styles from "./site.module.css";
 
@@ -22,6 +22,7 @@ const views = [
   { value: "conversation", label: "Reading", alt: "An open email from Ana Moreau with six attachments and the reply shortcuts underneath", caption: "Open an email and it gets the whole window. Attachments preview right where they are." },
   { value: "command", label: "Commands", alt: "The command menu finding Snooze, Go to Snoozed and a search for snooze", caption: "Press Cmd K and type what you want. Every action, view and setting is there." },
   { value: "calendar", label: "Calendar", alt: "A week calendar with a mini month, calendar list and events", caption: "A real calendar, built in. Invites become events, and it syncs both ways." },
+  { value: "panes", label: "Three panes", alt: "The Three panes layout: the mail list on the left and an open conversation beside it", caption: "Like your list and email side by side? Pick Three panes or Classic in Settings." },
 ];
 
 export function Screens() {
@@ -32,7 +33,7 @@ export function Screens() {
       <div className={styles.inner}>
         <header className={styles.headerCentered}>
           <h2 id="screens-title" className={styles.title}>See the app</h2>
-          <p className={styles.lead}>Four screens from the current app, in light or dark to match your system.</p>
+          <p className={styles.lead}>Five screens from the current app, in light or dark to match your system.</p>
         </header>
         <div className={styles.viewSwitch}>
           <SegmentedControl label="Screen" options={views.map(({ value, label }) => ({ value, label }))} value={view} onValueChange={setView} />
@@ -123,7 +124,7 @@ export function WorksWith() {
   );
 }
 
-const platformIcon: Record<Platform, typeof Laptop> = { mac: Laptop, windows: Monitor, linux: Terminal };
+const platformIcon: Record<Platform, typeof Laptop> = { mac: Laptop, windows: Monitor, linux: Terminal, android: Smartphone };
 
 /** The download card beside the closing call to action: each platform links straight to its installer. */
 export function DownloadCard({ platform, installers }: { platform: Platform; installers?: Installers }) {
@@ -131,6 +132,7 @@ export function DownloadCard({ platform, installers }: { platform: Platform; ins
     { id: "mac", name: "macOS", files: [{ label: "Universal .dmg for Apple silicon and Intel", installer: installers?.mac }] },
     { id: "windows", name: "Windows", files: [{ label: "Setup .exe", installer: installers?.windows }] },
     { id: "linux", name: "Linux", files: [{ label: ".AppImage", installer: installers?.appImage }, { label: ".deb", installer: installers?.deb }] },
+    { id: "android", name: "Android (beta)", files: [{ label: ".apk for Android 8 or newer", installer: installers?.android }] },
   ];
   return (
     <div className={styles.downloadCard}>
@@ -140,7 +142,7 @@ export function DownloadCard({ platform, installers }: { platform: Platform; ins
           const [main, ...more] = row.files;
           return (
             <li key={row.id} className={styles.platformRow} data-current={row.id === platform ? "" : undefined}>
-              <a className={styles.platform} href={main.installer?.url ?? links.releases} download>
+              <a className={styles.platform} href={downloadFor(installers, row.id)} download>
                 <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
                 <span className={styles.platformText}>
                   <span>{row.name}</span>

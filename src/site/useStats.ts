@@ -10,7 +10,7 @@ export function useStats(): ProjectStats {
     fetch("/api/stats", { signal: controller.signal })
       .then(response => (response.ok ? response.json() : null))
       .then((fresh: ProjectStats | null) => {
-        if (fresh && typeof fresh.downloads === "number" && fresh.downloads >= snapshot.downloads) setStats(fresh);
+        if (fresh && typeof fresh.downloads === "number" && fresh.downloads >= snapshot.downloads) setStats({ ...fresh, installers: { ...snapshot.installers, ...fresh.installers } });
       })
       .catch(() => {});
     return () => controller.abort();

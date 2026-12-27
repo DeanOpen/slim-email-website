@@ -1,36 +1,41 @@
 {
   "installers": {
     "mac": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_universal.dmg",
-      "version": "0.2.70",
-      "size": 124247868,
-      "name": "Slim.Email_0.2.70_universal.dmg"
+      "url": "https://github.com/DeanOpen/slim-email/releases/download/v0.2.71/Slim.Email_0.2.71_universal.dmg",
+      "version": "0.2.71",
+      "size": 124835112,
+      "name": "Slim.Email_0.2.71_universal.dmg"
     },
     "windows": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_x64-setup.exe",
-      "version": "0.2.70",
-      "size": 76410855,
-      "name": "Slim.Email_0.2.70_x64-setup.exe"
+      "url": "https://github.com/DeanOpen/slim-email/releases/download/v0.2.71/Slim.Email_0.2.71_x64-setup.exe",
+      "version": "0.2.71",
+      "size": 76627241,
+      "name": "Slim.Email_0.2.71_x64-setup.exe"
     },
     "deb": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_amd64.deb",
-      "version": "0.2.70",
-      "size": 99162780,
-      "name": "Slim.Email_0.2.70_amd64.deb"
+      "url": "https://github.com/DeanOpen/slim-email/releases/download/v0.2.71/Slim.Email_0.2.71_amd64.deb",
+      "version": "0.2.71",
+      "size": 99812646,
+      "name": "Slim.Email_0.2.71_amd64.deb"
     },
     "appImage": {
-      "url": "https://github.com/NextOSP/comail/releases/download/v0.2.70/Slim.Email_0.2.70_amd64.AppImage",
-      "version": "0.2.70",
-      "size": 178129400,
-      "name": "Slim.Email_0.2.70_amd64.AppImage"
+      "url": "https://github.com/DeanOpen/slim-email/releases/download/v0.2.71/Slim.Email_0.2.71_amd64.AppImage",
+      "version": "0.2.71",
+      "size": 178764280,
+      "name": "Slim.Email_0.2.71_amd64.AppImage"
+    },
+    "android": {
+      "url": "https://github.com/DeanOpen/slim-email-mobile/releases/download/v0.0.9/slim-email-0.0.9-android.apk",
+      "version": "0.0.9",
+      "size": 43886809,
+      "name": "slim-email-0.0.9-android.apk"
     }
   },
-  "downloads": 1607,
-  "updates": 373,
+  "downloads": 1613,
+  "updates": 374,
   "stars": 209,
-  "releases": 68,
+  "releases": 69,
   "recent": [
-    8,
     12,
     6,
     22,
@@ -41,9 +46,10 @@
     13,
     25,
     36,
-    77
+    79,
+    4
   ],
   "firstRelease": "2026-07-13T08:06:38Z",
-  "fetchedAt": "2026-12-27T12:24:03.668Z",
-  "repo": "NextOSP/comail"
+  "fetchedAt": "2026-12-27T16:15:48.911Z",
+  "repo": "DeanOpen/slim-email"
 }

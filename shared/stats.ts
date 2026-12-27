@@ -7,6 +7,9 @@
  *  the first in this order that answers is used, so nothing is counted twice. Keep in step with the app's updater. */
 export const REPO_PATHS = ["DeanOpen/slim-email", "NextOSP/comail"] as const;
 
+/** The mobile app's releases. Its betas are pre-releases, so GitHub's "latest" address doesn't lead to them. */
+export const MOBILE_REPO_PATH = "DeanOpen/slim-email-mobile";
+
 export interface Installer { url: string; version: string; size: number; name: string }
 
 /** The newest installer for each platform. Each comes from the newest release that has it, so a release still
@@ -16,6 +19,8 @@ export interface Installers {
   windows?: Installer;
   deb?: Installer;
   appImage?: Installer;
+  /** The Android beta's .apk. Not part of the download count. */
+  android?: Installer;
 }
 
 export interface ProjectStats {
@@ -69,6 +74,16 @@ export function summarize(releases: Release[], stars: number, now = new Date()):
   };
 }
 
+/** The newest .apk, pre-releases included. */
+export function newestApk(releases: Release[]): Installer | undefined {
+  const newest = releases.filter(release => !release.draft && release.published_at).sort((a, b) => b.published_at!.localeCompare(a.published_at!));
+  for (const release of newest) {
+    const asset = release.assets.find(entry => /\.apk$/i.test(entry.name));
+    if (asset) return { url: asset.browser_download_url, version: release.tag_name.replace(/^v/, ""), size: asset.size, name: asset.name };
+  }
+  return undefined;
+}
+
 export async function fetchStats(token?: string): Promise<ProjectStats> {
   const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "slim-email-website" };
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -87,7 +102,10 @@ export async function fetchStats(token?: string): Promise<ProjectStats> {
     }
     return { ...summarize(releases, repo.stargazers_count), repo: path };
   };
-  return firstAnswer(await Promise.allSettled(REPO_PATHS.map(fromRepo)));
+  // The desktop numbers don't depend on the mobile app: without an answer the page links to its releases instead.
+  const apk = get<Release[]>(`repos/${MOBILE_REPO_PATH}/releases?per_page=30`).then(newestApk).catch(() => undefined);
+  const stats = firstAnswer(await Promise.allSettled(REPO_PATHS.map(fromRepo)));
+  return { ...stats, installers: { ...stats.installers, android: await apk } };
 }
 
 /** The first answer in list order; if none answered, the first failure. */

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
+import { ArrowDownToLine } from "lucide-react";
+import type { Installers } from "../../shared/stats";
+import { downloadFor, megabytes } from "./links";
 import site from "./site.module.css";
 import styles from "./mobile.module.css";
 
@@ -121,13 +124,18 @@ function Unfold({ children }: { children: ReactNode }) {
   );
 }
 
-export function Mobile() {
+export function Mobile({ installers }: { installers?: Installers }) {
+  const apk = installers?.android;
   return (
     <section id="mobile" className={site.section} aria-labelledby="mobile-title">
       <div className={[site.inner, styles.inner].join(" ")}>
         <header className={site.headerCentered}>
-          <h2 id="mobile-title" className={site.title}>Coming to iPhone and Android, and the ones that fold</h2>
+          <h2 id="mobile-title" className={site.title}>On Android now, iPhone next, and the ones that fold</h2>
           <p className={site.lead}>Open the phone and the email you were reading moves over beside your inbox. Close it and you're back to one screen, draft included.</p>
+          <div className={styles.beta}>
+            <a href={downloadFor(installers, "android")} download><ArrowDownToLine size={16} strokeWidth={1.75} aria-hidden="true" />Download the Android beta</a>
+            <p>{apk ? `Version ${apk.version}, ${megabytes(apk.size)} .apk` : "An .apk file"} for Android 8 or newer</p>
+          </div>
         </header>
 
         <Unfold>

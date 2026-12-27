@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Installers } from "../../shared/stats";
 import { Logo } from "./Logo";
-import { CONTACT_EMAIL, installerFor, links, platforms } from "./links";
+import { CONTACT_EMAIL, downloadFor, links, platforms } from "./links";
 import snapshot from "./stats.json";
 import styles from "./footer.module.css";
 
@@ -20,8 +20,8 @@ export function Footer({ installers = snapshot.installers }: { installers?: Inst
       { label: "Compare", href: "/#compare" },
     ] },
     { title: "Download", items: [
-      ...platforms.map(platform => ({ label: platform.name, href: installerFor(installers, platform.id)?.url ?? links.releases })),
-      { label: "Mobile apps", note: "Coming" },
+      ...platforms.map(platform => ({ label: platform.name, href: downloadFor(installers, platform.id) })),
+      { label: "iPhone", note: "Coming" },
       { label: "All releases", href: `${links.repo}/releases`, external: true },
     ] },
     { title: "Help", items: [

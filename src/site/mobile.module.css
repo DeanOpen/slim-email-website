@@ -17,6 +17,12 @@
 .unfold[data-ready] canvas { opacity: 1; }
 .unfold[data-ready] .render { opacity: 0; }
 
+/* The Android beta */
+.beta { display: grid; justify-items: center; gap: var(--space-3); margin-top: var(--space-3); }
+.beta a { display: inline-flex; min-height: 44px; align-items: center; gap: var(--space-2); border-radius: 999px; padding: 0 1.25rem; background: var(--foreground); color: var(--background); font-size: var(--text-base); font-weight: 500; text-decoration: none; }
+.beta p { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); text-wrap: balance; }
+@media (hover: hover) { .beta a:hover { opacity: .88; } }
+
 .pairText { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
 .pairText > div { max-width: 21rem; margin: 0 auto; text-align: center; }
 .pairText h3 { margin: 0; font-size: var(--text-lg); font-weight: 500; }

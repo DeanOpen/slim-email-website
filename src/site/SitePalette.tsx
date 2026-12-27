@@ -11,7 +11,7 @@ const ICON = { size: 16, strokeWidth: 1.75 } as const;
 const go = (id: string) => { const node = document.getElementById(id); if (node) node.scrollIntoView({ behavior: "smooth", block: "start" }); else window.location.href = `/#${id}`; };
 const open = (url: string) => window.open(url, "_blank", "noopener");
 
-function buildItems(platformName: string, downloadUrl: string): (CommandItem & { run: () => void })[] {
+function buildItems(platformName: string, downloadUrl: string, androidUrl: string): (CommandItem & { run: () => void })[] {
   return [
     { id: "download", group: "Get it", label: `Download for ${platformName}`, description: "Starts the download", keywords: ["install", "dmg", "exe", "deb", "appimage"], icon: <ArrowDownToLine {...ICON} />, run: () => { window.location.href = downloadUrl; } },
     { id: "downloads", group: "Get it", label: "Go to downloads", description: "Every platform", keywords: ["windows", "linux", "mac"], icon: <LayoutGrid {...ICON} />, shortcut: "D", run: () => go("download") },
@@ -19,6 +19,7 @@ function buildItems(platformName: string, downloadUrl: string): (CommandItem & {
     { id: "releases", group: "Get it", label: "Releases on GitHub", keywords: ["release", "older versions"], icon: <Code2 {...ICON} />, run: () => open(links.releases) },
     { id: "features", group: "Go to", label: "Features", icon: <Sparkles {...ICON} />, run: () => go("features") },
     { id: "screens", group: "Go to", label: "Take the tour", keywords: ["screenshots", "calendar"], icon: <Search {...ICON} />, run: () => go("screens") },
+    { id: "android", group: "Get it", label: "Download the Android beta", description: "An .apk file", keywords: ["apk", "phone", "mobile", "samsung", "fold"], icon: <Smartphone {...ICON} />, run: () => { window.location.href = androidUrl; } },
     { id: "mobile", group: "Go to", label: "Phones and foldables", keywords: ["mobile", "iphone", "android", "fold", "ios"], icon: <Smartphone {...ICON} />, run: () => go("mobile") },
     { id: "ai", group: "Go to", label: "AI", keywords: ["apple intelligence", "ask"], icon: <Bot {...ICON} />, run: () => go("ai") },
     { id: "keyboard", group: "Go to", label: "Try the keyboard demo", keywords: ["shortcuts", "keys"], icon: <Keyboard {...ICON} />, run: () => go("keyboard") },
@@ -34,10 +35,10 @@ function buildItems(platformName: string, downloadUrl: string): (CommandItem & {
  * Cmd K (Ctrl K) anywhere on the page opens a command palette, like the app's. The floating bar at the bottom opens it too,
  * and D jumps to the downloads.
  */
-export function SitePalette({ platformName, downloadUrl = links.releases }: { platformName: string; downloadUrl?: string }) {
+export function SitePalette({ platformName, downloadUrl = links.releases, androidUrl = links.mobileReleases }: { platformName: string; downloadUrl?: string; androidUrl?: string }) {
   const [isOpen, setOpen] = useState(false);
   const reduced = !!useReducedMotion();
-  const items = buildItems(platformName, downloadUrl);
+  const items = buildItems(platformName, downloadUrl, androidUrl);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

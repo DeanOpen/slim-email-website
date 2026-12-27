@@ -5,7 +5,7 @@ import { FaqSection } from "@/components/arc/blocks/faq-section/faq-section";
 import { CtaSection } from "@/components/arc/blocks/cta-section/cta-section";
 import { Header } from "@/site/Chrome";
 import { Footer } from "@/site/Footer";
-import { detectPlatform, installerFor, links, platforms, type Platform } from "@/site/links";
+import { detectPlatform, downloadFor, links, platforms, type Platform } from "@/site/links";
 import { AiSection, DownloadCard, Keyboard, Screens, WorksWith } from "@/site/sections";
 import { Mobile } from "@/site/Mobile";
 import { ComparisonTable } from "@/components/arc/blocks/comparison-table/comparison-table";
@@ -31,7 +31,7 @@ const faq = [
   { id: "storage", question: "Where is my mail stored?", answer: "On your computer. Slim Email talks to your mail provider directly, with no server of ours in between, so everything opens instantly and keeps working offline." },
   { id: "keyboard", question: "Can I do everything from the keyboard?", answer: "Nearly everything. J and K move through your mail, E marks it done, and Cmd or Ctrl+K finds any action by name. Press ? to see every shortcut, and change any of them in Settings." },
   { id: "ai", question: "Do I need an AI subscription?", answer: "No. Search understands plain language on your computer without any AI service. Connecting an AI to ask questions across your mail is optional, and on a Mac with Apple Intelligence you can use Apple's on-device model with no key at all." },
-  { id: "mobile", question: "Is there a mobile app?", answer: "Not in the stores yet. Slim Email for iPhone and Android is being finished now, and it will be the first paid part. The desktop app stays free." },
+  { id: "mobile", question: "Is there a mobile app?", answer: "Yes, a beta for Android: download the .apk from this page. The iPhone app comes later. The mobile apps will be the first paid part, and the desktop app stays free." },
   { id: "foldables", question: "Will it work on foldables and Samsung DeX?", answer: "Yes. The mobile app is built for iPhone Duo, Galaxy Z Fold8 and Z Fold8 Ultra: open the phone and your inbox appears beside the email you were reading. On a monitor through Samsung DeX it spreads out like a desktop app, with the same keyboard shortcuts." },
 ];
 
@@ -55,8 +55,7 @@ export default function App() {
   const [platform, setPlatform] = useState<Platform>("mac");
   useEffect(() => setPlatform(detectPlatform()), []);
   const platformName = platforms.find(entry => entry.id === platform)?.name ?? "macOS";
-  const installer = installerFor(stats.installers, platform);
-  const downloadUrl = installer?.url ?? links.releases;
+  const downloadUrl = downloadFor(stats.installers, platform);
   const download = { label: `Download for ${platformName}`, href: downloadUrl };
 
   return (
@@ -88,7 +87,7 @@ export default function App() {
           />
         </div>
         <Screens />
-        <Mobile />
+        <Mobile installers={stats.installers} />
         <AiSection />
         <Keyboard />
         <WorksWith />
@@ -110,7 +109,7 @@ export default function App() {
               { id: "platforms", title: "Platforms", rows: [
                 { id: "mac", feature: "Mac and Windows", values: { slim: true, superhuman: true, spark: true } },
                 { id: "linux", feature: "Linux", values: { slim: true, superhuman: false, spark: false } },
-                { id: "mobile", feature: "iPhone and Android", values: { slim: "Coming soon", superhuman: true, spark: true } },
+                { id: "mobile", feature: "iPhone and Android", values: { slim: "Android beta", superhuman: true, spark: true } },
               ] },
               { id: "accounts", title: "Accounts", rows: [
                 { id: "gmail", feature: "Gmail and Microsoft 365", values: { slim: true, superhuman: true, spark: true } },
@@ -141,7 +140,7 @@ export default function App() {
           <CtaSection
             variant="split"
             title="Get Slim Email"
-            description="Free for Mac, Windows and Linux. It checks for updates and asks before installing one."
+            description="Free for Mac, Windows and Linux, with a beta for Android. It checks for updates and asks before installing one."
             primaryAction={{ label: `Download for ${platformName}`, href: downloadUrl }}
             secondaryAction={{ label: "See what's new", href: "/changelog/" }}
             points={["No account to create", "Source code on GitHub under AGPL-3.0"]}
@@ -149,7 +148,7 @@ export default function App() {
           />
         </div>
       </main>
-      <SitePalette platformName={platformName} downloadUrl={downloadUrl} />
+      <SitePalette platformName={platformName} downloadUrl={downloadUrl} androidUrl={downloadFor(stats.installers, "android")} />
       <Footer installers={stats.installers} />
     </div>
   );
